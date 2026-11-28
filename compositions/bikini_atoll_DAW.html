@@ -298,7 +298,7 @@
             <button type="button" id="printFullBtn" class="inline-flex items-center gap-1.5 bg-midnight-950 hover:bg-midnight-900 border border-gold-500/50 text-gold-400 px-3 py-1.5 font-bold uppercase tracking-wider rounded-sm transition-colors cursor-pointer">⚡ Print 96-Bar Song</button>
           </div>
         </div>
-        <div id="dawTrackGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 mb-4 font-mono"></div>
+        <div id="dawTrackGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 mb-4 font-mono"></div>
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-3 border-t border-midnight-850/80">
           <div class="lg:col-span-5 bg-midnight-950 border border-midnight-850 p-3 rounded-sm flex flex-col justify-between gap-2.5 font-mono">
             <div class="flex items-center justify-between gap-2">
@@ -456,18 +456,20 @@
     };
 
     const SCORE_PARTS = [
-      { id: 'part1', num: 'TRK 01', title: 'THEREMIN & CHROMATIC BASS', spec: 'ATOMIC AGE THEREMIN + BOOK I P-01 SUB-OCTAVE',            color: '#fb923c', rgb: '251, 146, 60',  voices: ['bass', 'theremin'], gain: 1.0, muted: false, solo: false },
-      { id: 'part2', num: 'TRK 02', title: 'MS-10 LOG-DRUM & BEGUINE',  spec: 'BOOK I P-04 & P-05 // TUNED TOM-KICK + 3-2 CLAVE WOODBLOCK', color: '#facc15', rgb: '250, 204, 21',  voices: ['kick', 'snare', 'hat'], gain: 1.0, muted: false, solo: false },
-      { id: 'part3', num: 'TRK 03', title: 'SQ-10 POLYMETRIC KALIMBA',  spec: 'BOOK II P-07 // 5/7/11-STEP RESET IN + DOTTED-8TH ECHO',      color: '#2dd4bf', rgb: '45, 212, 191',  voices: ['arp'], gain: 1.0, muted: false, solo: false },
-      { id: 'part5', num: 'TRK 04', title: 'VC-10 SCAT HORNS & MONSOON',spec: 'BOOK III V-03 & V-05 // CHEEKY HORN CHORDS + PINK SURF',      color: '#e879f9', rgb: '232, 121, 249', voices: ['vcHorn', 'surf'], gain: 1.0, muted: false, solo: false }
+      { id: 'part1',    num: 'TRK 01', title: 'ATOMIC AGE THEREMIN',       spec: 'DUAL-HETERODYNE THEREMIN // AERIAL GLIDES, VIBRATO & BIRD CALLS', color: '#fb923c', rgb: '251, 146, 60',  voices: ['theremin'], gain: 1.0, muted: false, solo: false },
+      { id: 'partBass', num: 'TRK 02', title: 'MS-10 CHROMATIC BASS',      spec: 'BOOK I P-01 SUB-OCTAVE // KORG35 SATURATED LOW END',              color: '#22d3ee', rgb: '34, 211, 238',  voices: ['bass'], gain: 1.0, muted: false, solo: false },
+      { id: 'part2',    num: 'TRK 03', title: 'MS-10 LOG-DRUM & BEGUINE',  spec: 'BOOK I P-04 & P-05 // TUNED TOM-KICK + 3-2 CLAVE WOODBLOCK',      color: '#facc15', rgb: '250, 204, 21',  voices: ['kick', 'snare', 'hat'], gain: 1.0, muted: false, solo: false },
+      { id: 'part3',    num: 'TRK 04', title: 'SQ-10 POLYMETRIC KALIMBA',  spec: 'BOOK II P-07 // 5/7/11-STEP RESET IN + DOTTED-8TH ECHO',          color: '#2dd4bf', rgb: '45, 212, 191',  voices: ['arp'], gain: 1.0, muted: false, solo: false },
+      { id: 'part5',    num: 'TRK 05', title: 'VC-10 SCAT HORNS & MONSOON',spec: 'BOOK III V-03 & V-05 // CHEEKY HORN CHORDS + PINK SURF',          color: '#e879f9', rgb: '232, 121, 249', voices: ['vcHorn', 'surf'], gain: 1.0, muted: false, solo: false }
     ];
 
     const DAW_TRACK_DEFS = [
-      { id: 'master', num: 'MST', name: 'Master_Mix',             fileSlug: '00_Master_Mix',             channels: 2, color: '#2dd4bf', armed: true },
-      { id: 'part1',  num: 'T01', name: 'Theremin_Chromatic_Bass',fileSlug: '01_Theremin_Chromatic_Bass',channels: 1, color: '#fb923c', armed: true },
-      { id: 'part2',  num: 'T02', name: 'MS10_LogDrum_Beguine',   fileSlug: '02_MS10_LogDrum_Beguine',   channels: 1, color: '#facc15', armed: true },
-      { id: 'part3',  num: 'T03', name: 'SQ10_Poly_Kalimba',      fileSlug: '03_SQ10_Poly_Kalimba',      channels: 1, color: '#2dd4bf', armed: true },
-      { id: 'part5',  num: 'T04', name: 'VC10_ScatHorns_Monsoon', fileSlug: '04_VC10_ScatHorns_Monsoon', channels: 1, color: '#e879f9', armed: true }
+      { id: 'master',   num: 'MST', name: 'Master_Mix',              fileSlug: '00_Master_Mix',              channels: 2, color: '#2dd4bf', armed: true },
+      { id: 'part1',    num: 'T01', name: 'Atomic_Theremin',         fileSlug: '01_Atomic_Theremin',         channels: 1, color: '#fb923c', armed: true },
+      { id: 'partBass', num: 'T02', name: 'MS10_Chromatic_Bass',     fileSlug: '02_MS10_Chromatic_Bass',     channels: 1, color: '#22d3ee', armed: true },
+      { id: 'part2',    num: 'T03', name: 'MS10_LogDrum_Beguine',    fileSlug: '03_MS10_LogDrum_Beguine',    channels: 1, color: '#facc15', armed: true },
+      { id: 'part3',    num: 'T04', name: 'SQ10_Poly_Kalimba',       fileSlug: '04_SQ10_Poly_Kalimba',       channels: 1, color: '#2dd4bf', armed: true },
+      { id: 'part5',    num: 'T05', name: 'VC10_ScatHorns_Monsoon',  fileSlug: '05_VC10_ScatHorns_Monsoon',  channels: 1, color: '#e879f9', armed: true }
     ];
 
     // =========================================================================
@@ -950,24 +952,24 @@
         const r = chord.rootMidi;
         if (b === 95) {
           events.push({
-            type: 'note', partId: 'part1', voiceId: 'bass', rawBeatOff: 0.00, durBeats: 3.60,
+            type: 'note', partId: 'partBass', voiceId: 'bass', rawBeatOff: 0.00, durBeats: 3.60,
             midi: 41, cutoffHz: 300, envPeakHz: 680, glideSec: 0.02, vel: 0.96, customRelease: 0.45, label: 'P-01 END'
           });
         } else if (isVacuumBar) {
           events.push({
-            type: 'note', partId: 'part1', voiceId: 'bass', rawBeatOff: 0.00, durBeats: 0.40,
+            type: 'note', partId: 'partBass', voiceId: 'bass', rawBeatOff: 0.00, durBeats: 0.40,
             midi: r, cutoffHz: 240, envPeakHz: 620, glideSec: 0, vel: 1.0, cleanMonoBreath: true, label: 'P-01 STOP'
           });
           events.push({
-            type: 'note', partId: 'part1', voiceId: 'bass', rawBeatOff: 2.25, durBeats: 0.30,
+            type: 'note', partId: 'partBass', voiceId: 'bass', rawBeatOff: 2.25, durBeats: 0.30,
             midi: r + 6, cutoffHz: 310, envPeakHz: 780, glideSec: 0.02, vel: 0.92, cleanMonoBreath: true, label: 'P-01 #4'
           });
           events.push({
-            type: 'note', partId: 'part1', voiceId: 'bass', rawBeatOff: 3.00, durBeats: 0.30,
+            type: 'note', partId: 'partBass', voiceId: 'bass', rawBeatOff: 3.00, durBeats: 0.30,
             midi: r + 10, cutoffHz: 340, envPeakHz: 840, glideSec: 0.02, vel: 0.94, cleanMonoBreath: true, label: 'P-01 b7'
           });
           events.push({
-            type: 'note', partId: 'part1', voiceId: 'bass', rawBeatOff: 3.50, durBeats: 0.38,
+            type: 'note', partId: 'partBass', voiceId: 'bass', rawBeatOff: 3.50, durBeats: 0.38,
             midi: r + 12, cutoffHz: 380, envPeakHz: 920, glideSec: 0.025, vel: 0.96, cleanMonoBreath: true, label: 'P-01 OCT'
           });
         } else if (sec.id === 'VELVET_BEGUINE' || sec.id === 'MONSOON_SILENCE') {
@@ -987,7 +989,7 @@
               ];
           beguineBass.forEach(n => {
             events.push({
-              type: 'note', partId: 'part1', voiceId: 'bass', rawBeatOff: n.off, durBeats: n.dur,
+              type: 'note', partId: 'partBass', voiceId: 'bass', rawBeatOff: n.off, durBeats: n.dur,
               midi: n.midi, cutoffHz: n.cut, envPeakHz: n.envPeak, glideSec: n.glide,
               vel: n.vel, cleanMonoBreath: true, label: 'P-01 BEG'
             });
@@ -1014,7 +1016,7 @@
               ];
           afroBass.forEach(n => {
             events.push({
-              type: 'note', partId: 'part1', voiceId: 'bass', rawBeatOff: n.off, durBeats: n.dur,
+              type: 'note', partId: 'partBass', voiceId: 'bass', rawBeatOff: n.off, durBeats: n.dur,
               midi: n.midi, cutoffHz: n.cut, envPeakHz: n.envPeak, glideSec: n.glide,
               vel: n.vel, cleanMonoBreath: true, label: 'P-01 BAS'
             });
@@ -1609,7 +1611,7 @@
             const evWidthPct = Math.max(0.18, (durBeats / 4) * barWidthPct * 0.94);
 
             let topPct = 34, heightPct = 52;
-            if (part.id === 'part1') {
+            if (part.id === 'part1' || part.id === 'partBass') {
               if (ev.voiceId === 'theremin') {
                 const norm = Math.max(0, Math.min(1, (ev.midi - 64) / 28));
                 topPct = Math.round(48 - norm * 26);
