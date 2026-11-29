@@ -66,10 +66,9 @@
       <div class="flex flex-wrap justify-between items-center py-2.5 gap-3">
         <div class="flex items-center gap-3">
           <a href="../index.html" aria-label="Voltage &amp; Wave home" class="flex items-center gap-3 group">
-            <!-- Totem Cabaret Eyeball-Idol Emblem -->
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true" class="text-gold-400 w-6 h-6 shrink-0 group-hover:text-plum-400 transition-colors">
-              <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/>
-              <circle cx="12" cy="12" r="2.5" fill="currentColor"/>
+            <!-- Voltage & Wave Pulse Logo -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true" class="text-gold-400 w-6 h-6 shrink-0 group-hover:text-plum-400 transition-colors">
+              <path d="M2 12h4v-7h6v14h6v-7h4"/>
             </svg>
             <div>
               <div class="flex items-center gap-2">
@@ -260,7 +259,8 @@
             <div class="pt-1.5 border-t border-midnight-850 flex flex-wrap items-center justify-between gap-1.5 font-mono text-[9px]">
               <span class="text-plum-300 uppercase">SQ-10 RESET IN:</span>
               <div class="inline-flex rounded-sm border border-plum-900 bg-midnight-900 p-0.5" role="group" aria-label="SQ-10 Reset Step Length">
-                <button type="button" data-sq-steps="5" aria-pressed="true" class="sq-step-btn px-2 py-0.5 rounded-sm bg-gold-500/20 text-gold-400 font-bold cursor-pointer transition-colors">5-Step</button>
+                <button type="button" data-sq-steps="auto" aria-pressed="true" title="Follow the score: 5 steps (Acts I-III, V), 7 (Act IV), 11 (Act VI)" class="sq-step-btn px-2 py-0.5 rounded-sm bg-gold-500/20 text-gold-400 font-bold cursor-pointer transition-colors">Auto</button>
+                <button type="button" data-sq-steps="5" aria-pressed="false" class="sq-step-btn px-2 py-0.5 rounded-sm text-plum-300 hover:text-white cursor-pointer transition-colors">5-Step</button>
                 <button type="button" data-sq-steps="7" aria-pressed="false" class="sq-step-btn px-2 py-0.5 rounded-sm text-plum-300 hover:text-white cursor-pointer transition-colors">7-Step</button>
                 <button type="button" data-sq-steps="11" aria-pressed="false" class="sq-step-btn px-2 py-0.5 rounded-sm text-plum-300 hover:text-white cursor-pointer transition-colors">11-Step</button>
                 <button type="button" data-sq-steps="8" aria-pressed="false" class="sq-step-btn px-2 py-0.5 rounded-sm text-plum-300 hover:text-white cursor-pointer transition-colors">8-Step</button>
@@ -462,7 +462,16 @@
     // =========================================================================
     // 3. KORG MS-10, SQ-10 & VC-10 + AERIAL THEREMIN CIRCUIT EMULATION
     // =========================================================================
-    let masterOut = null, masterBus = null, masterAnalyser = null;
+    let masterOut = null, masterBus = null, masterAnalyser = null, masterLimiter = null, masterTrim = null, masterSoftClip = null;
+    const TRIM_GAIN = 0.5;
+    function makeSoftClipCurve() {
+      const n = 2049, curve = new Float32Array(n), ceil = 0.97;
+      for (let i = 0; i < n; i++) {
+        const x = (i / (n - 1)) * 2 - 1;
+        curve[i] = ceil * Math.tanh(x * 1.1) / Math.tanh(1.1);
+      }
+      return curve;
+    }
     let partBuses = {}, partAnalysers = {}, tracks = {};
     let nW = null, nP = null, arpDelay = null, arpDelayGain = null, thereminDelay = null;
     let scopeMode = 'WAVE';
@@ -484,12 +493,27 @@
       masterOut.gain.value = masterGainValue;
       masterBus = ac.createGain();
       masterBus.gain.value = 1.0;
+      masterBus.channelCount = 2;
+      masterBus.channelCountMode = 'explicit';
+      masterBus.channelInterpretation = 'speakers';
+
+      masterLimiter = ac.createDynamicsCompressor();
+      masterLimiter.threshold.value = -2.0;
+      masterLimiter.knee.value = 0;
+      masterLimiter.ratio.value = 20;
+      masterLimiter.attack.value = 0.002;
+      masterLimiter.release.value = 0.09;
+
+      masterTrim = ac.createGain();
+      masterTrim.gain.value = TRIM_GAIN;
+      masterSoftClip = ac.createWaveShaper();
+      masterSoftClip.curve = makeSoftClipCurve();
+      masterSoftClip.oversample = '4x';
 
       masterAnalyser = ac.createAnalyser();
       masterAnalyser.fftSize = 1024;
       masterAnalyser.smoothingTimeConstant = 0.74;
 
-      // Dotted-eighth exotica echo on TRK 03 (SQ-10 Bamboo Marimba)
       arpDelay = ac.createDelay(1.0);
       arpDelay.delayTime.value = BEAT_SEC * 0.75;
       const arpDelayFilter = ac.createBiquadFilter();
@@ -506,7 +530,6 @@
       arpDelayFilter.connect(arpDelayGain);
       arpDelayGain.connect(comp);
 
-      // Slapback jungle echo on TRK 04 (Aerial Theremin & VC-10 Spectral)
       thereminDelay = ac.createDelay(1.0);
       thereminDelay.delayTime.value = BEAT_SEC * 0.375;
       const thFilter = ac.createBiquadFilter();
@@ -538,7 +561,10 @@
       });
 
       comp.connect(masterOut);
-      masterOut.connect(masterBus);
+      masterOut.connect(masterTrim);
+      masterTrim.connect(masterLimiter);
+      masterLimiter.connect(masterSoftClip);
+      masterSoftClip.connect(masterBus);
       masterBus.connect(masterAnalyser);
       masterBus.connect(ac.destination);
       ac.cp = comp;
@@ -604,7 +630,6 @@
       const vca = G(0);
 
       if (id === 'vcNoise') {
-        // Book III V-03 & V-05: VC-10 20-Band Filter Bank gating Pink/White Noise into Talking Tribal Droplets
         const pinkGain = G(0.72);
         const whiteGain = G(0.36);
         nz(nP).connect(pinkGain); pinkGain.connect(pre);
@@ -624,7 +649,6 @@
           v.vcBands.push({ hz: centerHz, bp, gain: bandVca });
         });
       } else if (id === 'snare') {
-        // Book I P-05: Metallic ring-mod woodblock + crisp snare noise
         const wn = G(0.24);
         nz(nW).connect(wn);
         wn.connect(pre);
@@ -647,7 +671,6 @@
         pre.connect(v.vcf);
         v.vcf.connect(vca);
       } else if (id === 'bass') {
-        // Book I P-01: Elastic MS-10 Saw + Pulse sub-octave with tanh saturation & Korg35 bite
         v.osc = src('sawtooth', 110);
         v.osc2 = src('square', 55);
         const sawGain = G(0.64);
@@ -668,7 +691,6 @@
         sat.connect(lowShelf);
         lowShelf.connect(vca);
       } else if (id === 'arp') {
-        // Book II P-07 & Book I P-06: MS-10 Pulse/Triangle Bamboo-Marimba Oscillator Pair
         v.osc = src('square', 440);
         v.osc2 = src('triangle', 622.25);
         const sqBlend = G(0.54);
@@ -683,7 +705,6 @@
         arpHpf.connect(v.vcf);
         v.vcf.connect(vca);
       } else if (id === 'theremin') {
-        // Book I P-08 & P-10: MS-10 Self-Oscillating Aerial Theremin Emulation
         v.osc = src('sine', 440);
         v.osc2 = src('triangle', 440);
         const sineGain = G(0.76);
@@ -691,7 +712,6 @@
         v.osc.connect(sineGain); sineGain.connect(pre);
         v.osc2.connect(triGain); triGain.connect(pre);
 
-        // Dedicated 6.8 Hz Hand-Vibrato MG LFO modulating both oscillators in Hz
         v.vibOsc = src('sine', 6.8);
         v.vibGain = G(0);
         v.vibOsc.connect(v.vibGain);
@@ -711,7 +731,6 @@
         tube.connect(thLowpass);
         thLowpass.connect(vca);
       } else {
-        // Book I P-04: Punchy Tom-Kick voice
         v.osc = src('triangle', 200);
         v.osc.connect(pre);
         pre.connect(v.vcf);
@@ -840,11 +859,9 @@
         const localBar = b - sec.startBar;
         const isAnswerBar = (localBar % 2 === 1);
         const isLastBarOfAct = (b === sec.endBar);
-        // Dramatic Stop-Time Vacuum Bars where the groove cuts out for theatrical tension!
         const isVacuumBar = (b === 11 || b === 35 || b === 55 || b === 67 || b === 85);
         const events = [];
 
-        // Dynamic SQ-10 Reset step length per act (5 -> 7 -> 11) unless locked by user
         const defaultActSteps = sec.id === 'EYEBALL_WALTZ' ? 7 : (sec.id === 'EXOTICA_RIOT' ? 11 : 5);
         const effectiveSqSteps = sq10UserLocked ? sq10ResetSteps : defaultActSteps;
 
@@ -852,14 +869,12 @@
         // TRK 02: MS-10 RITUAL PERCUSSION (Book I P-04 & P-05)
         // ---------------------------------------------------------------------
         if (isVacuumBar) {
-          // Stop-time vacuum drop: punchy downbeat hit, then sudden silence for beat 2–4!
           events.push({ type: 'kick', partId: 'part2', voiceId: 'kick',  rawBeatOff: 0.00, durSec: 0.16, vel: 1.0,  label: 'STOP TOM' });
           events.push({ type: 'hit',  partId: 'part2', voiceId: 'snare', rawBeatOff: 0.00, durSec: 0.14, vel: 0.92, label: 'STOP BLK' });
           if (b === 11 || b === 85) {
             events.push({ type: 'hit', partId: 'part2', voiceId: 'snare', rawBeatOff: 3.75, durSec: 0.09, vel: 0.88, label: 'SNAP BLK' });
           }
         } else if (sec.id === 'VOODOO_VACUUM') {
-          // Act V (Bars 60–73): fractured syncopated tom-kick + woodblock rimshots + Bar 73 roll
           [0, 1.75, 2.5].forEach(off => {
             if (b === 73 && off > 1.0) return;
             events.push({ type: 'kick', partId: 'part2', voiceId: 'kick', rawBeatOff: off, durSec: 0.15, vel: 0.94, label: 'TOTEM TOM' });
@@ -881,7 +896,6 @@
           events.push({ type: 'kick', partId: 'part2', voiceId: 'kick',  rawBeatOff: 0.0, durSec: 0.18, vel: 1.0,  label: 'END TOM' });
           events.push({ type: 'hit',  partId: 'part2', voiceId: 'snare', rawBeatOff: 1.0, durSec: 0.16, vel: 0.95, label: 'END BLK' });
         } else {
-          // Inviting four-on-the-floor ritual pulse with syncopated pickup on answer bars
           [0, 1, 2, 3].forEach(off => {
             events.push({ type: 'kick', partId: 'part2', voiceId: 'kick', rawBeatOff: off, durSec: 0.14, vel: 1.0, label: 'P-04 TOM' });
           });
@@ -1221,8 +1235,7 @@
       const vel = ev.vel !== undefined ? ev.vel : 1.0;
 
       if (ev.type === 'note') {
-        const scaleMult = (v.P.s[0] === 32 ? 0.25 : (v.P.s[0] === 16 ? 0.5 : 1));
-        const freq = midiToFreq(ev.midi, ev.cents || 0) * scaleMult;
+        const freq = midiToFreq(ev.midi, ev.cents || 0);
         if (v.osc) {
           v.osc.frequency.cancelScheduledValues(at);
           if (ev.glideSec && ev.glideSec > 0) v.osc.frequency.setTargetAtTime(freq, at, ev.glideSec);
@@ -2216,10 +2229,12 @@
 
       document.querySelectorAll('.sq-step-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          sq10UserLocked = true;
-          sq10ResetSteps = parseInt(btn.dataset.sqSteps, 10) || 5;
+          const isAuto = btn.dataset.sqSteps === 'auto';
+          sq10UserLocked = !isAuto;
+          if (!isAuto) sq10ResetSteps = parseInt(btn.dataset.sqSteps, 10) || 5;
           document.querySelectorAll('.sq-step-btn').forEach(b => {
-            const active = parseInt(b.dataset.sqSteps, 10) === sq10ResetSteps;
+            const bAuto = b.dataset.sqSteps === 'auto';
+            const active = isAuto ? bAuto : (!bAuto && parseInt(b.dataset.sqSteps, 10) === sq10ResetSteps);
             b.setAttribute('aria-pressed', String(active));
             b.className = active
               ? 'sq-step-btn px-2 py-0.5 rounded-sm bg-gold-500/20 text-gold-400 font-bold cursor-pointer transition-colors'
@@ -2229,7 +2244,9 @@
           renderScoreLanes(displayedSystem);
           const cueText = document.getElementById('protocolCueText');
           if (cueText) {
-            cueText.textContent = `BOOK II // P-07 PATCHED: SQ-10 TRIG OUT ${sq10ResetSteps} -> RESET IN locked across all 96 bars (cycles every ${sq10ResetSteps} steps).`;
+            cueText.textContent = isAuto
+              ? 'BOOK II // P-07 AUTO: SQ-10 RESET IN follows the score (5 steps in Acts I-III & V, 7 in Act IV, 11 in Act VI).'
+              : `BOOK II // P-07 PATCHED: SQ-10 TRIG OUT ${sq10ResetSteps} -> RESET IN locked across all 96 bars (cycles every ${sq10ResetSteps} steps).`;
           }
         });
       });
