@@ -40,7 +40,10 @@
       background-size: 40px 40px;
     }
     .glow-text { text-shadow: 0 0 14px rgba(249, 115, 22, 0.72); }
-    button:focus-visible, a:focus-visible { outline: 2px solid #fb923c; outline-offset: 2px; }
+    input[type="range"].vw-slider { -webkit-appearance: none; appearance: none; background: #431407; height: 4px; border-radius: 2px; outline: none; }
+    input[type="range"].vw-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 12px; height: 16px; background: #fb923c; border: 1px solid #080604; border-radius: 2px; cursor: pointer; box-shadow: 0 0 8px rgba(251, 146, 60, 0.7); }
+    input[type="range"].vw-slider::-moz-range-thumb { width: 12px; height: 16px; background: #fb923c; border: 1px solid #080604; border-radius: 2px; cursor: pointer; }
+    button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid #fb923c; outline-offset: 2px; }
     @media (prefers-reduced-motion: reduce) {
       *, ::before, ::after { animation: none !important; transition: none !important; }
     }
@@ -78,186 +81,80 @@
     </div>
   </header>
 
-  <main class="flex-1 relative z-10 py-8 sm:py-12">
+  <main class="flex-1 relative z-10 py-6 sm:py-10">
     <div class="fixed inset-0 bg-synth-grid pointer-events-none [mask-image:linear-gradient(to_bottom,white,transparent)] -z-10" aria-hidden="true"></div>
 
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-6">
 
-      <!-- Demotape Spec Sheet -->
-      <section class="bg-midnight-900/90 border border-midnight-850 rounded-sm p-5 sm:p-6 shadow-2xl">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-midnight-850">
-          <div>
-            <div class="flex items-center gap-2 font-mono text-[11px] text-gold-400 uppercase tracking-widest mb-1">
-              <span class="w-2 h-2 rounded-full bg-plum-400"></span>
-              <span>COMPOSITIONS / EP / DEMOTAPE</span>
+      <!-- Master Tape Deck & Live Spectrogram Player -->
+      <section aria-label="EP Master Tape Deck" class="bg-midnight-900/95 border border-plum-500/45 rounded-sm p-4 sm:p-5 shadow-2xl">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 mb-4 border-b border-midnight-850 font-mono">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 text-[10px] uppercase tracking-widest text-gold-400">
+              <span id="deckStatusLed" class="w-2 h-2 rounded-full bg-plum-600"></span>
+              <span id="deckEngineBadge">NATIVE KORG35 SYNTHESIS DECK // READY</span>
             </div>
-            <h1 class="font-mono text-xl sm:text-2xl font-bold text-white tracking-wider uppercase">Afro-Electronic Protocol EP</h1>
+            <h1 id="deckTrackTitle" class="text-base sm:text-xl font-bold text-white uppercase tracking-wide mt-0.5 truncate">01. SHRINE PROTOCOL (114 BPM · E DORIAN)</h1>
+            <p id="deckMovementLabel" class="text-[11px] text-emerald-400 truncate mt-0.5">I. YABA ROLL CALL · BAR 01/96</p>
           </div>
-          <div class="font-mono text-[11px] text-plum-300 sm:text-right">
-            <div>ENGINE: WEB AUDIO API (LIVE SYNTHESIS)</div>
-            <div>EXPORT: 24-BIT PCM WAV STEMS</div>
+
+          <div class="flex flex-wrap items-center gap-2 shrink-0 text-xs">
+            <button type="button" id="deckPrevBtn" aria-label="Previous Track" class="px-2.5 py-2 bg-midnight-950 hover:bg-midnight-850 border border-plum-900 text-plum-200 font-bold rounded-sm cursor-pointer transition-colors">⏮</button>
+            <button type="button" id="deckPlayBtn" class="inline-flex items-center gap-1.5 bg-plum-400 hover:bg-plum-300 text-midnight-950 px-4 py-2 font-bold uppercase tracking-wider rounded-sm cursor-pointer transition-all shadow-[0_0_15px_rgba(251,146,60,0.38)]">
+              <span id="deckPlayIcon" aria-hidden="true">▶</span> <span id="deckPlayLabel">Play Track</span>
+            </button>
+            <button type="button" id="deckStopBtn" class="px-3 py-2 bg-midnight-950 hover:bg-midnight-850 border border-plum-900 text-plum-300 font-bold uppercase rounded-sm cursor-pointer transition-colors disabled:opacity-40" disabled>■ Stop</button>
+            <button type="button" id="deckNextBtn" aria-label="Next Track" class="px-2.5 py-2 bg-midnight-950 hover:bg-midnight-850 border border-plum-900 text-plum-200 font-bold rounded-sm cursor-pointer transition-colors">⏭</button>
+            <button type="button" id="deckAutoBtn" aria-pressed="true" title="Automatically advance through all 5 EP tracks" class="px-2.5 py-2 border border-emerald-500/50 bg-emerald-500/15 text-emerald-300 font-bold text-[10px] uppercase tracking-wider rounded-sm cursor-pointer transition-colors">Auto-Next: On</button>
           </div>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 font-mono text-xs">
-          <div class="bg-midnight-950 border border-midnight-850 px-3 py-2 rounded-sm">
-            <span class="text-[9px] text-plum-400 block uppercase tracking-widest">Hardware Arsenal</span>
-            <span class="text-white font-bold">MS-10 · SQ-10 · VC-10</span>
+        <!-- Live Spectrogram / Oscilloscope Screen -->
+        <div class="relative h-44 sm:h-52 bg-midnight-950 border border-midnight-850 rounded-sm overflow-hidden mb-3">
+          <canvas id="specCanvas" role="img" aria-label="Live spectrogram and waveform analyzer" class="absolute inset-0 w-full h-full block"></canvas>
+
+          <div class="absolute top-2.5 left-3 right-3 flex items-center justify-between pointer-events-none font-mono text-[10px]">
+            <div class="flex items-center gap-2 bg-midnight-950/85 border border-midnight-850 px-2 py-1 rounded-sm">
+              <span class="text-plum-400">CHORD:</span>
+              <span id="deckChord" class="text-gold-400 font-bold">Em9</span>
+              <span class="text-plum-700">|</span>
+              <span class="text-plum-400">BAR:</span>
+              <span id="deckBar" class="text-white font-bold">01/96</span>
+            </div>
+            <div class="flex items-center gap-1.5 pointer-events-auto">
+              <button type="button" id="vizSpecBtn" aria-pressed="true" class="px-2 py-1 rounded-sm border border-plum-400 bg-plum-500/25 text-plum-200 font-bold uppercase cursor-pointer">Spectrogram</button>
+              <button type="button" id="vizWaveBtn" aria-pressed="false" class="px-2 py-1 rounded-sm border border-midnight-850 bg-midnight-950/90 text-plum-400 hover:text-white uppercase cursor-pointer">Scope</button>
+            </div>
           </div>
-          <div class="bg-midnight-950 border border-midnight-850 px-3 py-2 rounded-sm">
-            <span class="text-[9px] text-plum-400 block uppercase tracking-widest">Saturation Stage</span>
-            <span class="text-plum-300 font-bold">Korg35 OTA Diode Clip</span>
+
+          <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between pointer-events-none font-mono text-[10px]">
+            <span id="deckSourceFile" class="bg-midnight-950/85 border border-midnight-850 px-2 py-0.5 rounded-sm text-plum-300">FILE: 1_afrobeat_DAW.html</span>
+            <span id="deckClock" class="bg-midnight-950/85 border border-midnight-850 px-2 py-0.5 rounded-sm text-gold-400 font-bold">00:00.0 / 03:22.1</span>
           </div>
-          <div class="bg-midnight-950 border border-midnight-850 px-3 py-2 rounded-sm">
-            <span class="text-[9px] text-plum-400 block uppercase tracking-widest">Structure</span>
-            <span class="text-white font-bold">5 × 96 Bars (480 Bars)</span>
+        </div>
+
+        <!-- Scrubber & Master Output Row -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center font-mono text-[10px]">
+          <div class="md:col-span-8 flex items-center gap-2.5 bg-midnight-950 border border-midnight-850 px-3 py-2 rounded-sm">
+            <span class="text-plum-400 uppercase shrink-0">SEEK BAR</span>
+            <input id="deckSeekSlider" type="range" min="0" max="95" step="1" value="0" aria-label="Seek bar in current track" class="vw-slider w-full">
+            <span id="deckSeekVal" class="text-gold-400 font-bold w-11 text-right">01/96</span>
           </div>
-          <div class="bg-midnight-950 border border-midnight-850 px-3 py-2 rounded-sm">
-            <span class="text-[9px] text-plum-400 block uppercase tracking-widest">Harmonic Arc</span>
-            <span class="text-emerald-400 font-bold">E → C → F → D → E</span>
+          <div class="md:col-span-4 flex items-center gap-2.5 bg-midnight-950 border border-midnight-850 px-3 py-2 rounded-sm">
+            <span class="text-plum-400 uppercase shrink-0">MASTER</span>
+            <input id="deckGainSlider" type="range" min="0" max="1.4" step="0.01" value="0.92" aria-label="Master output volume" class="vw-slider w-full">
+            <span id="deckGainVal" class="text-gold-400 font-bold w-9 text-right">92%</span>
           </div>
         </div>
       </section>
 
       <!-- Tracklist (1 → 3 → 2 → 4 → 5 Sequence) -->
-      <section aria-label="EP Tracklist" class="flex flex-col gap-3">
+      <section aria-label="EP Tracklist" class="flex flex-col gap-3" id="trackListContainer"></section>
 
-        <!-- Track 01 (1_afrobeat_DAW.html) -->
-        <a href="1_afrobeat_DAW.html" class="group block bg-midnight-900/90 hover:bg-midnight-900 border border-midnight-850 hover:border-plum-400/70 rounded-sm p-4 sm:p-5 transition-all shadow-lg">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="flex items-start gap-3.5 min-w-0">
-              <span class="font-mono text-sm font-bold text-plum-400 bg-midnight-950 border border-plum-900 px-2.5 py-1.5 rounded-sm shrink-0">01</span>
-              <div class="min-w-0">
-                <div class="flex flex-wrap items-center gap-2">
-                  <h2 class="font-mono text-base sm:text-lg font-bold text-white group-hover:text-plum-300 transition-colors uppercase tracking-wide">Shrine Protocol</h2>
-                  <span class="font-mono text-[10px] text-plum-300 bg-midnight-950 border border-midnight-850 px-2 py-0.5 rounded-sm">1_afrobeat_DAW.html</span>
-                </div>
-                <p class="font-mono text-xs text-plum-200 mt-1">Lagos 1974 Afrobeat: Tony Allen displaced snare/rimshots, 2-bar Em9 ↔ A13 bass ostinato, muted chicken-scratch tenor guitar, growling Korg35 bari-sax, and VC-10 unison brass.</p>
-              </div>
-            </div>
-            <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 font-mono text-xs shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-midnight-850">
-              <div class="text-right">
-                <span class="text-gold-400 font-bold">114 BPM</span>
-                <span class="text-plum-600 mx-1">·</span>
-                <span class="text-emerald-400">E Dorian</span>
-                <span class="text-plum-600 mx-1">·</span>
-                <span class="text-white">03:22</span>
-              </div>
-              <span class="inline-flex items-center gap-1.5 bg-plum-400 group-hover:bg-plum-300 text-midnight-950 px-3 py-1 font-bold text-[11px] uppercase tracking-wider rounded-sm transition-colors">▶ Launch DAW</span>
-            </div>
-          </div>
-        </a>
-
-        <!-- Track 02 (3_midnight_dub_DAW.html) -->
-        <a href="3_midnight_dub_DAW.html" class="group block bg-midnight-900/90 hover:bg-midnight-900 border border-midnight-850 hover:border-plum-400/70 rounded-sm p-4 sm:p-5 transition-all shadow-lg">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="flex items-start gap-3.5 min-w-0">
-              <span class="font-mono text-sm font-bold text-emerald-400 bg-midnight-950 border border-emerald-900/60 px-2.5 py-1.5 rounded-sm shrink-0">02</span>
-              <div class="min-w-0">
-                <div class="flex flex-wrap items-center gap-2">
-                  <h2 class="font-mono text-base sm:text-lg font-bold text-white group-hover:text-emerald-300 transition-colors uppercase tracking-wide">Lagos Midnight Dub</h2>
-                  <span class="font-mono text-[10px] text-plum-300 bg-midnight-950 border border-midnight-850 px-2 py-0.5 rounded-sm">3_midnight_dub_DAW.html</span>
-                </div>
-                <p class="font-mono text-xs text-plum-200 mt-1">Sub-aquatic Afro-Dub: pillowy 32' Korg35 sub-bass, half-time one-drop spring rimshots, BBD tape-echo melodica, 5-step offbeat skank chops, and pitch-sweeping dub sirens.</p>
-              </div>
-            </div>
-            <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 font-mono text-xs shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-midnight-850">
-              <div class="text-right">
-                <span class="text-gold-400 font-bold">98 BPM</span>
-                <span class="text-plum-600 mx-1">·</span>
-                <span class="text-emerald-400">C Dorian</span>
-                <span class="text-plum-600 mx-1">·</span>
-                <span class="text-white">03:55</span>
-              </div>
-              <span class="inline-flex items-center gap-1.5 bg-plum-400 group-hover:bg-plum-300 text-midnight-950 px-3 py-1 font-bold text-[11px] uppercase tracking-wider rounded-sm transition-colors">▶ Launch DAW</span>
-            </div>
-          </div>
-        </a>
-
-        <!-- Track 03 (2_afromotorik_DAW.html) -->
-        <a href="2_afromotorik_DAW.html" class="group block bg-midnight-900/90 hover:bg-midnight-900 border border-midnight-850 hover:border-plum-400/70 rounded-sm p-4 sm:p-5 transition-all shadow-lg">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="flex items-start gap-3.5 min-w-0">
-              <span class="font-mono text-sm font-bold text-rose-400 bg-midnight-950 border border-rose-900/60 px-2.5 py-1.5 rounded-sm shrink-0">03</span>
-              <div class="min-w-0">
-                <div class="flex flex-wrap items-center gap-2">
-                  <h2 class="font-mono text-base sm:text-lg font-bold text-white group-hover:text-rose-300 transition-colors uppercase tracking-wide">Harmattan Pulse</h2>
-                  <span class="font-mono text-[10px] text-plum-300 bg-midnight-950 border border-midnight-850 px-2 py-0.5 rounded-sm">2_afromotorik_DAW.html</span>
-                </div>
-                <p class="font-mono text-xs text-plum-200 mt-1">Kraut-Afro motorik drive: 128 BPM octave bass, 7-step SQ-10 inharmonic 1:1.414 FM bells, resonant Korg35 desert-wind sweeps, and 20-band VC-10 gated noise percussion.</p>
-              </div>
-            </div>
-            <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 font-mono text-xs shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-midnight-850">
-              <div class="text-right">
-                <span class="text-gold-400 font-bold">128 BPM</span>
-                <span class="text-plum-600 mx-1">·</span>
-                <span class="text-rose-400">F Phrygian Dom</span>
-                <span class="text-plum-600 mx-1">·</span>
-                <span class="text-white">03:00</span>
-              </div>
-              <span class="inline-flex items-center gap-1.5 bg-plum-400 group-hover:bg-plum-300 text-midnight-950 px-3 py-1 font-bold text-[11px] uppercase tracking-wider rounded-sm transition-colors">▶ Launch DAW</span>
-            </div>
-          </div>
-        </a>
-
-        <!-- Track 04 (4_acid_clavinet_DAW.html) -->
-        <a href="4_acid_clavinet_DAW.html" class="group block bg-midnight-900/90 hover:bg-midnight-900 border border-midnight-850 hover:border-plum-400/70 rounded-sm p-4 sm:p-5 transition-all shadow-lg">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="flex items-start gap-3.5 min-w-0">
-              <span class="font-mono text-sm font-bold text-lime-400 bg-midnight-950 border border-lime-900/60 px-2.5 py-1.5 rounded-sm shrink-0">04</span>
-              <div class="min-w-0">
-                <div class="flex flex-wrap items-center gap-2">
-                  <h2 class="font-mono text-base sm:text-lg font-bold text-white group-hover:text-lime-300 transition-colors uppercase tracking-wide">Ogun Acid</h2>
-                  <span class="font-mono text-[10px] text-plum-300 bg-midnight-950 border border-midnight-850 px-2 py-0.5 rounded-sm">4_acid_clavinet_DAW.html</span>
-                </div>
-                <p class="font-mono text-xs text-plum-200 mt-1">Korg35 squelch &amp; 6/8 Bata-Electro: Peak 7.4 resonant acid bass with octave slides, 9-step SQ-10 acid pings, distorted D Dorian clavinet riffs, and VC-10 3-drum Yoruba Bata formants.</p>
-              </div>
-            </div>
-            <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 font-mono text-xs shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-midnight-850">
-              <div class="text-right">
-                <span class="text-gold-400 font-bold">124 BPM</span>
-                <span class="text-plum-600 mx-1">·</span>
-                <span class="text-lime-400">D Dorian Acid</span>
-                <span class="text-plum-600 mx-1">·</span>
-                <span class="text-white">03:06</span>
-              </div>
-              <span class="inline-flex items-center gap-1.5 bg-plum-400 group-hover:bg-plum-300 text-midnight-950 px-3 py-1 font-bold text-[11px] uppercase tracking-wider rounded-sm transition-colors">▶ Launch DAW</span>
-            </div>
-          </div>
-        </a>
-
-        <!-- Track 05 (5_sunset_DAW.html) -->
-        <a href="5_sunset_DAW.html" class="group block bg-midnight-900/90 hover:bg-midnight-900 border border-midnight-850 hover:border-plum-400/70 rounded-sm p-4 sm:p-5 transition-all shadow-lg">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="flex items-start gap-3.5 min-w-0">
-              <span class="font-mono text-sm font-bold text-gold-400 bg-midnight-950 border border-gold-900/60 px-2.5 py-1.5 rounded-sm shrink-0">05</span>
-              <div class="min-w-0">
-                <div class="flex flex-wrap items-center gap-2">
-                  <h2 class="font-mono text-base sm:text-lg font-bold text-white group-hover:text-gold-300 transition-colors uppercase tracking-wide">Kalakuta Exodus</h2>
-                  <span class="font-mono text-[10px] text-plum-300 bg-midnight-950 border border-midnight-850 px-2 py-0.5 rounded-sm">5_sunset_DAW.html</span>
-                </div>
-                <p class="font-mono text-xs text-plum-200 mt-1">Album closer: solo Tony Allen procession, dual-sub Korg35 Phrygian bass, 7/11-step SQ-10 talking balafon, screaming fifth-coupled horn lead, raw Bata drum circle, and Emaj9 Picardy sunrise coda.</p>
-              </div>
-            </div>
-            <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 font-mono text-xs shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-midnight-850">
-              <div class="text-right">
-                <span class="text-gold-400 font-bold">122 BPM</span>
-                <span class="text-plum-600 mx-1">·</span>
-                <span class="text-gold-300">E Phrygian → Emaj9</span>
-                <span class="text-plum-600 mx-1">·</span>
-                <span class="text-white">03:09</span>
-              </div>
-              <span class="inline-flex items-center gap-1.5 bg-plum-400 group-hover:bg-plum-300 text-midnight-950 px-3 py-1 font-bold text-[11px] uppercase tracking-wider rounded-sm transition-colors">▶ Launch DAW</span>
-            </div>
-          </div>
-        </a>
-
-      </section>
-
-      <!-- Technical Footnote -->
+      <!-- Spec Footer Note -->
       <section class="bg-midnight-950 border border-midnight-850 rounded-sm px-4 py-3 font-mono text-[11px] text-plum-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <span>ALL TRACKS SYNTHESIZED IN REAL TIME VIA BROWSER WEB AUDIO API — ZERO PRE-RECORDED SAMPLES.</span>
-        <span class="text-gold-400 font-bold shrink-0">SPACEBAR: PLAY/PAUSE IN DAW</span>
+        <span>ALL 5 FULL 96-BAR DAW SCORES SYNTHESIZED IN REAL TIME — WORKS OFFLINE (FILE://) AND ONLINE.</span>
+        <span class="text-gold-400 font-bold shrink-0">SPACEBAR: PLAY/PAUSE · CLICK PLAY ON ANY TRACK</span>
       </section>
 
     </div>
@@ -266,5 +163,1305 @@
   <footer class="py-6 text-center border-t border-midnight-850 bg-midnight-950 relative z-20">
     <p class="font-mono text-xs text-plum-400 uppercase tracking-widest">VOLTAGE &amp; WAVE // EP DEMOTAPE // KORG MS-10 · SQ-10 · VC-10</p>
   </footer>
+
+  <script>
+    // =========================================================================
+    // 1. EP TRACK METADATA (1 -> 3 -> 2 -> 4 -> 5 SEQUENCE, ORIGINAL FILENAMES)
+    // =========================================================================
+    const EP_TRACKS = [
+      {
+        idx: 0,
+        num: '01',
+        id: 'shrine',
+        title: 'Shrine Protocol',
+        file: '1_afrobeat_DAW.html',
+        bpm: 114,
+        keyLabel: 'E Dorian',
+        durationLabel: '03:22',
+        accentHex: '#fb923c',
+        accentRgb: '251, 146, 60',
+        peakQ: 5.0,
+        desc: 'Lagos 1974 Afrobeat: Tony Allen displaced snare/rimshots, 2-bar Em9 ↔ A13 bass ostinato, muted chicken-scratch tenor guitar, growling Korg35 bari-sax, and VC-10 unison brass.',
+        sections: [
+          { startBar: 0,  endBar: 11, label: 'I. YABA ROLL CALL' },
+          { startBar: 12, endBar: 27, label: 'II. TENOR SCRATCH' },
+          { startBar: 28, endBar: 43, label: 'III. BARI-SAX RIFF' },
+          { startBar: 44, endBar: 59, label: 'IV. HORN UNISON' },
+          { startBar: 60, endBar: 71, label: 'V. TONY ALLEN BREAK' },
+          { startBar: 72, endBar: 95, label: 'VI. SHRINE SHOUT' }
+        ]
+      },
+      {
+        idx: 1,
+        num: '02',
+        id: 'dub',
+        title: 'Lagos Midnight Dub',
+        file: '3_midnight_dub_DAW.html',
+        bpm: 98,
+        keyLabel: 'C Dorian',
+        durationLabel: '03:55',
+        accentHex: '#34d399',
+        accentRgb: '52, 211, 153',
+        peakQ: 4.6,
+        desc: 'Sub-aquatic Afro-Dub: pillowy 32\' Korg35 sub-bass, half-time one-drop spring rimshots, BBD tape-echo melodica, 5-step offbeat skank chops, and pitch-sweeping dub sirens.',
+        sections: [
+          { startBar: 0,  endBar: 11, label: 'I. BAR BEACH FOG' },
+          { startBar: 12, endBar: 27, label: 'II. MELODICA ECHO' },
+          { startBar: 28, endBar: 43, label: 'III. TUBBY SIREN' },
+          { startBar: 44, endBar: 59, label: 'IV. EKO LAGOON DUB' },
+          { startBar: 60, endBar: 71, label: 'V. BASS & DRUM DROP' },
+          { startBar: 72, endBar: 95, label: 'VI. MIDNIGHT VERSION' }
+        ]
+      },
+      {
+        idx: 2,
+        num: '03',
+        id: 'harmattan',
+        title: 'Harmattan Pulse',
+        file: '2_afromotorik_DAW.html',
+        bpm: 128,
+        keyLabel: 'F Phrygian Dom',
+        durationLabel: '03:00',
+        accentHex: '#fb7185',
+        accentRgb: '251, 113, 133',
+        peakQ: 5.4,
+        desc: 'Kraut-Afro motorik drive: 128 BPM octave bass, 7-step SQ-10 inharmonic 1:1.414 FM bells, resonant Korg35 desert-wind sweeps, and 20-band VC-10 gated noise percussion.',
+        sections: [
+          { startBar: 0,  endBar: 11, label: 'I. SAHARA MOTORIK' },
+          { startBar: 12, endBar: 27, label: 'II. 7-STEP FM BELL' },
+          { startBar: 28, endBar: 43, label: 'III. HARMATTAN WIND' },
+          { startBar: 44, endBar: 59, label: 'IV. PHRYGIAN SHIFT' },
+          { startBar: 60, endBar: 71, label: 'V. VC-10 NOISE MATRIX' },
+          { startBar: 72, endBar: 95, label: 'VI. DÜSSELDORF-LAGOS' }
+        ]
+      },
+      {
+        idx: 3,
+        num: '04',
+        id: 'ogun',
+        title: 'Ogun Acid',
+        file: '4_acid_clavinet_DAW.html',
+        bpm: 124,
+        keyLabel: 'D Dorian Acid',
+        durationLabel: '03:06',
+        accentHex: '#a3e635',
+        accentRgb: '163, 230, 53',
+        peakQ: 7.4,
+        desc: 'Korg35 squelch & 6/8 Bata-Electro: Peak 7.4 resonant acid bass with octave slides, 9-step SQ-10 acid pings, distorted D Dorian clavinet riffs, and VC-10 3-drum Yoruba Bata formants.',
+        sections: [
+          { startBar: 0,  endBar: 11, label: 'I. IRON FORGE' },
+          { startBar: 12, endBar: 27, label: 'II. 9-STEP ACID PING' },
+          { startBar: 28, endBar: 43, label: 'III. BATA TRIO CALL' },
+          { startBar: 44, endBar: 59, label: 'IV. ACID CLAVINET' },
+          { startBar: 60, endBar: 71, label: 'V. RESONANT VACUUM' },
+          { startBar: 72, endBar: 95, label: 'VI. OGUN RITUAL' }
+        ]
+      },
+      {
+        idx: 4,
+        num: '05',
+        id: 'kalakuta',
+        title: 'Kalakuta Exodus',
+        file: '5_sunset_DAW.html',
+        bpm: 122,
+        keyLabel: 'E Phrygian → Emaj9',
+        durationLabel: '03:09',
+        accentHex: '#facc15',
+        accentRgb: '250, 204, 21',
+        peakQ: 6.2,
+        desc: 'Album closer: solo Tony Allen procession, dual-sub Korg35 Phrygian bass, 7/11-step SQ-10 talking balafon, screaming fifth-coupled horn lead, raw Bata drum circle, and Emaj9 Picardy sunrise coda.',
+        sections: [
+          { startBar: 0,  endBar: 7,  label: 'I. PROCESSION' },
+          { startBar: 8,  endBar: 23, label: 'II. EXODUS BASS' },
+          { startBar: 24, endBar: 39, label: 'III. 7-STEP BALAFON' },
+          { startBar: 40, endBar: 55, label: 'IV. SCREAMING HORN' },
+          { startBar: 56, endBar: 67, label: 'V. SHRINE DRUM CIRCLE' },
+          { startBar: 68, endBar: 95, label: 'VI. PICARDY SUNRISE' }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. KORG MS-10 · SQ-10 · VC-10 PERSISTENT ANALOGUE HARDWARE SYNTH ENGINE
+    // =========================================================================
+    const TOTAL_BARS = 96;
+    function midiToFreq(m, cents = 0) {
+      return 440 * Math.pow(2, ((m - 69) + cents / 100) / 12);
+    }
+    const mapFc = v => 40 * Math.pow(2, v * 0.9);
+    const tm    = v => v <= 0 ? 0.003 : 0.003 * Math.pow(10, 0.36 * v);
+    const dm    = v => Math.max(0.06, tm(v));
+
+    let ac = null, masterOut = null, masterBus = null, masterAnalyser = null;
+    let bbdDelay = null, bbdFeedback = null, bbdSend = null;
+    let roomDelay = null, roomFeedback = null, roomSend = null;
+    let tracks = {}, nW = null, nP = null;
+    let masterGainValue = 0.92;
+    let currentTrackIdx = 0;
+    let isPlaying = false, autoAdvance = true, vizMode = 'SPEC';
+    let anchorAudioTime = 0, anchorSongTime = 0, nextBarIndex = 0;
+    let schedulerTimer = null, endTimer = null;
+    let BAR_EVENTS = [];
+    let BAR_CHORDS = [];
+
+    const VC10_BAND_FREQS = [
+      125, 160, 200, 250, 315, 400, 500, 630, 800, 1000,
+      1250, 1600, 2000, 2500, 3150, 4000, 5000, 6300, 7100, 8000
+    ];
+
+    const SYLLABLES = {
+      E:     { f1: 460, f2: 1920, f3: 2660 },
+      KO:    { f1: 580, f2: 960,  f3: 2360 },
+      WA:    { f1: 760, f2: 1180, f3: 2460 },
+      ZO:    { f1: 480, f2: 880,  f3: 2320 },
+      BIA:   { f1: 680, f2: 1840, f3: 2640 },
+      YE:    { f1: 520, f2: 1980, f3: 2700 },
+      HAA:   { f1: 780, f2: 1320, f3: 2540 },
+      DU:    { f1: 360, f2: 840,  f3: 2240 },
+      B:     { f1: 540, f2: 1020, f3: 2360 },
+      LA:    { f1: 720, f2: 1240, f3: 2460 },
+      GOS:   { f1: 580, f2: 960,  f3: 2340 },
+      NIGHT: { f1: 680, f2: 1780, f3: 2620 },
+      HAR:   { f1: 740, f2: 1260, f3: 2480 },
+      MAT:   { f1: 680, f2: 1680, f3: 2560 },
+      TAN:   { f1: 620, f2: 1420, f3: 2460 },
+      PULSE: { f1: 520, f2: 960,  f3: 2340 },
+      LAG:   { f1: 720, f2: 1220, f3: 2440 },
+      OS:    { f1: 480, f2: 880,  f3: 2300 },
+      I:     { f1: 300, f2: 2140, f3: 2800 },
+      YA:    { f1: 740, f2: 1260, f3: 2480 },
+      TO:    { f1: 460, f2: 880,  f3: 2320 },
+      TE:    { f1: 540, f2: 1840, f3: 2640 },
+      LE:    { f1: 420, f2: 1960, f3: 2700 },
+      KON:   { f1: 620, f2: 980,  f3: 2360 },
+      KA:    { f1: 760, f2: 1240, f3: 2480 },
+      KU:    { f1: 380, f2: 860,  f3: 2240 },
+      TA:    { f1: 740, f2: 1320, f3: 2520 },
+      EX:    { f1: 520, f2: 1920, f3: 2660 },
+      O:     { f1: 480, f2: 920,  f3: 2320 },
+      DUS:   { f1: 560, f2: 1080, f3: 2400 },
+      RISE:  { f1: 780, f2: 1640, f3: 2600 }
+    };
+
+    function clampFreq(hz) {
+      return Math.max(20, Math.min(ac ? ac.sampleRate * 0.45 : 20000, hz));
+    }
+
+    function formatClock(sec) {
+      const tenths = Math.floor(Math.max(0, sec) * 10 + 1e-6);
+      const mins = Math.floor(tenths / 600);
+      const rem = ((tenths % 600) / 10).toFixed(1).padStart(4, '0');
+      return `${String(mins).padStart(2, '0')}:${rem}`;
+    }
+
+    function makeKorg35ReampCurve(drive = 3.2, asymmetry = 0.24) {
+      const n = 2048, curve = new Float32Array(n), norm = Math.tanh(drive);
+      for (let i = 0; i < n; i++) {
+        const x = (i / 1024) - 1;
+        const biased = x + asymmetry * (x * x - 0.15);
+        const shaped = biased >= 0 ? Math.tanh(biased * drive * 1.14) : Math.tanh(biased * drive * 0.90);
+        curve[i] = shaped / norm;
+      }
+      return curve;
+    }
+
+    function makeSoftClipCurve() {
+      const n = 2049, curve = new Float32Array(n), ceil = 0.97;
+      for (let i = 0; i < n; i++) {
+        const x = (i / (n - 1)) * 2 - 1;
+        curve[i] = ceil * Math.tanh(x * 1.1) / Math.tanh(1.1);
+      }
+      return curve;
+    }
+
+    function attachAnalogueDrift(osc, rateHz, depthCents) {
+      if (!osc || !ac) return;
+      const lfo = ac.createOscillator();
+      lfo.type = 'sine';
+      lfo.frequency.value = rateHz;
+      const g = ac.createGain();
+      g.gain.value = depthCents;
+      lfo.connect(g);
+      g.connect(osc.detune);
+      lfo.start();
+    }
+
+    function initAudioEngine() {
+      if (ac) return;
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      ac = new AudioCtx();
+
+      const preAmpDrive = ac.createGain();
+      preAmpDrive.gain.value = 1.18;
+
+      const masterKorg35Clip = ac.createWaveShaper();
+      masterKorg35Clip.curve = makeKorg35ReampCurve(2.5, 0.18);
+      masterKorg35Clip.oversample = '4x';
+
+      const masterKorg35Filter = ac.createBiquadFilter();
+      masterKorg35Filter.type = 'lowpass';
+      masterKorg35Filter.frequency.value = 9100;
+      masterKorg35Filter.Q.value = 1.3;
+
+      const comp = ac.createDynamicsCompressor();
+      comp.threshold.value = -11.5;
+      comp.ratio.value = 3.5;
+      comp.attack.value = 0.008;
+      comp.release.value = 0.17;
+
+      masterOut = ac.createGain();
+      masterOut.gain.value = masterGainValue;
+      masterBus = ac.createGain();
+      masterBus.gain.value = 1.0;
+
+      const masterTrim = ac.createGain();
+      masterTrim.gain.value = 0.5;
+      const masterLimiter = ac.createDynamicsCompressor();
+      masterLimiter.threshold.value = -2.0;
+      masterLimiter.knee.value = 0;
+      masterLimiter.ratio.value = 20;
+      masterLimiter.attack.value = 0.002;
+      masterLimiter.release.value = 0.09;
+      const masterSoftClip = ac.createWaveShaper();
+      masterSoftClip.curve = makeSoftClipCurve();
+      masterSoftClip.oversample = '4x';
+
+      masterAnalyser = ac.createAnalyser();
+      masterAnalyser.fftSize = 1024;
+      masterAnalyser.smoothingTimeConstant = 0.76;
+
+      // BBD Tape Echo Bus (SQ-10)
+      bbdDelay = ac.createDelay(1.5);
+      bbdDelay.delayTime.value = 0.36;
+      const bbdWow = ac.createOscillator();
+      bbdWow.type = 'sine';
+      bbdWow.frequency.value = 0.58;
+      const bbdWowGain = ac.createGain();
+      bbdWowGain.gain.value = 0.0018;
+      bbdWow.connect(bbdWowGain);
+      bbdWowGain.connect(bbdDelay.delayTime);
+      bbdWow.start();
+
+      const bbdFilter = ac.createBiquadFilter();
+      bbdFilter.type = 'lowpass';
+      bbdFilter.frequency.value = 2000;
+      bbdFeedback = ac.createGain();
+      bbdFeedback.gain.value = 0.34;
+      bbdSend = ac.createGain();
+      bbdSend.gain.value = 0.34;
+      bbdDelay.connect(bbdFilter);
+      bbdFilter.connect(bbdFeedback);
+      bbdFeedback.connect(bbdDelay);
+      bbdFilter.connect(bbdSend);
+      bbdSend.connect(preAmpDrive);
+
+      // Room / Spring Echo Bus (Lead & VC-10)
+      roomDelay = ac.createDelay(1.5);
+      roomDelay.delayTime.value = 0.25;
+      const roomFilter = ac.createBiquadFilter();
+      roomFilter.type = 'bandpass';
+      roomFilter.frequency.value = 1550;
+      roomFilter.Q.value = 0.9;
+      roomFeedback = ac.createGain();
+      roomFeedback.gain.value = 0.30;
+      roomSend = ac.createGain();
+      roomSend.gain.value = 0.28;
+      roomDelay.connect(roomFilter);
+      roomFilter.connect(roomFeedback);
+      roomFeedback.connect(roomDelay);
+      roomFilter.connect(roomSend);
+      roomSend.connect(preAmpDrive);
+
+      preAmpDrive.connect(masterKorg35Clip);
+      masterKorg35Clip.connect(masterKorg35Filter);
+      masterKorg35Filter.connect(comp);
+      comp.connect(masterOut);
+      masterOut.connect(masterTrim);
+      masterTrim.connect(masterLimiter);
+      masterLimiter.connect(masterSoftClip);
+      masterSoftClip.connect(masterBus);
+      masterBus.connect(masterAnalyser);
+      masterBus.connect(ac.destination);
+      ac.cp = preAmpDrive;
+
+      const L = ac.sampleRate * 3;
+      nW = ac.createBuffer(1, L, ac.sampleRate);
+      nP = ac.createBuffer(1, L, ac.sampleRate);
+      const w = nW.getChannelData(0), p = nP.getChannelData(0);
+      let a = 0, b = 0, c = 0, d = 0, e = 0, f = 0, g = 0;
+      for (let i = 0; i < L; i++) {
+        const x = Math.random() * 2 - 1;
+        w[i] = x;
+        a = 0.99886 * a + x * 0.0555179;
+        b = 0.99332 * b + x * 0.0750759;
+        c = 0.96900 * c + x * 0.1538520;
+        d = 0.86650 * d + x * 0.3104856;
+        e = 0.55000 * e + x * 0.5329522;
+        f = -0.7616 * f - x * 0.0168980;
+        p[i] = (a + b + c + d + e + f + g + x * 0.5362) * 0.12;
+        g = x * 0.115926;
+      }
+
+      const PATCH_DEFS = {
+        kick:   { s: [32,'t',0,2,0,null,0,0,4.5,7.6,0,0,null,null,0,0,1.1,0,0.85], vol: 1.24 },
+        snare:  { s: [0,'n',0,null,0,8.2,0,0,7.5,4.4,0,6.0,'s',0,0,0,0.58,0,0.24], vol: 0.76 },
+        hat:    { s: [0,'n',0,null,0,0,0,0,9.3,1.6,0,1.0,'s',0,0,0,0.22,0,0.08], vol: 0.42 },
+        bass:   { s: [16,'s',0,null,0,null,0,0,4.8,5.4,0,6.0,null,null,0,0,1.12,1.2,0.16], vol: 1.30 },
+        lead:   { s: [8,'s',0,null,0,null,0,0,7.0,4.8,0,0,null,null,0,0.015,1.55,3.6,0.32], vol: 0.95 },
+        arp:    { s: [8,'s',0,null,0,null,0,0,6.8,5.0,0,0,null,null,0,0.005,1.15,0.2,0.20], vol: 0.80 },
+        vc:     { s: [8,'s',0,null,0,null,0,0,6.9,3.8,0,0,null,null,0,0.02,1.4,4.2,0.24], vol: 0.92 },
+        fx:     { s: [0,'p',0,null,0,6.0,0,0,7.8,2.4,0,0,'p',0,0,0.15,1.5,2.5,0.40], vol: 0.50 }
+      };
+
+      Object.entries(PATCH_DEFS).forEach(([id, def]) => {
+        tracks[id] = buildVoice(id, def.s, def.vol);
+      });
+    }
+
+    function buildVoice(id, s, baseVol) {
+      const N = (f, ...a) => ac[f](...a);
+      const src = (t, f) => { const o = N('createOscillator'); o.type = t; o.frequency.value = f; o.start(); return o; };
+      const G = (g = 1) => { const n = N('createGain'); n.gain.value = g; return n; };
+      const cs = () => { const o = N('createConstantSource'); o.offset.value = 0; o.start(); return o; };
+      const nz = b => { const o = N('createBufferSource'); o.buffer = b; o.loop = true; o.start(); return o; };
+
+      const v = { P: { s }, eg: cs(), vcf: N('createBiquadFilter') };
+      v.vcf.type = 'lowpass';
+      const pre = G(0.56);
+      const vca = G(0);
+
+      if (id === 'fx') {
+        nz(nP).connect(G(0.84)).connect(pre);
+        v.bp = N('createBiquadFilter');
+        v.bp.type = 'bandpass';
+        v.bp.frequency.value = 1800;
+        v.bp.Q.value = 2.4;
+        const sat = N('createWaveShaper');
+        sat.curve = makeKorg35ReampCurve(2.2, 0.18);
+        pre.connect(v.bp);
+        v.bp.connect(sat);
+        sat.connect(vca);
+      } else if (id === 'snare') {
+        const wn = G(0.30);
+        nz(nW).connect(wn);
+        wn.connect(pre);
+        v.osc = src('triangle', 840);
+        v.osc2 = src('sine', 1260);
+        attachAnalogueDrift(v.osc, 0.37, 8);
+        attachAnalogueDrift(v.osc2, 0.53, 10);
+        v.osc.connect(G(0.38)).connect(pre);
+        v.osc2.connect(G(0.24)).connect(pre);
+        const sat = N('createWaveShaper');
+        sat.curve = makeKorg35ReampCurve(3.2, 0.25);
+        pre.connect(v.vcf);
+        v.vcf.connect(sat);
+        sat.connect(vca);
+      } else if (id === 'hat') {
+        const wn = G(0.26);
+        nz(nW).connect(wn);
+        const hp = N('createBiquadFilter');
+        hp.type = 'highpass';
+        hp.frequency.value = 5100;
+        wn.connect(hp);
+        hp.connect(pre);
+        pre.connect(v.vcf);
+        v.vcf.connect(vca);
+      } else if (id === 'bass') {
+        v.osc = src('sawtooth', 110);
+        v.osc2 = src('square', 110);
+        v.oscSub = src('triangle', 55);
+        attachAnalogueDrift(v.osc, 0.23, 7);
+        attachAnalogueDrift(v.osc2, 0.31, -7);
+        v.osc.connect(G(0.60)).connect(pre);
+        v.osc2.connect(G(0.40)).connect(pre);
+        v.oscSub.connect(G(0.52)).connect(pre);
+        const sat = N('createWaveShaper');
+        sat.curve = makeKorg35ReampCurve(3.5, 0.28);
+        sat.oversample = '4x';
+        const shelf = N('createBiquadFilter');
+        shelf.type = 'lowshelf';
+        shelf.frequency.value = 115;
+        shelf.gain.value = 5.4;
+        pre.connect(v.vcf);
+        v.vcf.connect(sat);
+        sat.connect(shelf);
+        shelf.connect(vca);
+      } else if (id === 'lead') {
+        v.osc = src('sawtooth', 220);
+        v.osc2 = src('square', 440);
+        v.osc3 = src('sawtooth', 659.25);
+        attachAnalogueDrift(v.osc, 0.25, 9);
+        attachAnalogueDrift(v.osc2, 0.33, -8);
+        v.osc.connect(G(0.58)).connect(pre);
+        v.osc2.connect(G(0.40)).connect(pre);
+        v.g3 = G(0.24);
+        v.osc3.connect(v.g3);
+        v.g3.connect(pre);
+        v.vibOsc = src('sine', 5.8);
+        v.vibGain = G(0);
+        v.vibOsc.connect(v.vibGain);
+        v.vibGain.connect(v.osc.frequency);
+        v.vibGain.connect(v.osc2.frequency);
+        v.vibGain.connect(v.osc3.frequency);
+        const sat = N('createWaveShaper');
+        sat.curve = makeKorg35ReampCurve(3.2, 0.25);
+        sat.oversample = '4x';
+        pre.connect(v.vcf);
+        v.vcf.connect(sat);
+        sat.connect(vca);
+      } else if (id === 'arp') {
+        v.osc = src('triangle', 440);
+        v.osc2 = src('sine', 1320);
+        attachAnalogueDrift(v.osc, 0.29, 8);
+        attachAnalogueDrift(v.osc2, 0.41, -7);
+        v.osc.connect(G(0.64)).connect(pre);
+        v.osc2.connect(G(0.30)).connect(pre);
+        const sat = N('createWaveShaper');
+        sat.curve = makeKorg35ReampCurve(2.8, 0.22);
+        pre.connect(v.vcf);
+        v.vcf.connect(sat);
+        sat.connect(vca);
+      } else if (id === 'vc') {
+        v.osc = src('sawtooth', 185);
+        v.osc2 = src('square', 233.08);
+        v.osc3 = src('sawtooth', 277.18);
+        attachAnalogueDrift(v.osc, 0.21, 9);
+        attachAnalogueDrift(v.osc2, 0.33, -10);
+        v.osc.connect(G(0.46)).connect(pre);
+        v.osc2.connect(G(0.36)).connect(pre);
+        v.osc3.connect(G(0.36)).connect(pre);
+        const drive = N('createWaveShaper');
+        drive.curve = makeKorg35ReampCurve(3.2, 0.25);
+        pre.connect(drive);
+        v.vcBands = [];
+        VC10_BAND_FREQS.forEach(hz => {
+          const bp = N('createBiquadFilter');
+          bp.type = 'bandpass';
+          bp.frequency.value = hz;
+          bp.Q.value = 8.4;
+          const bv = G(0.15);
+          drive.connect(bp);
+          bp.connect(bv);
+          bv.connect(vca);
+          v.vcBands.push({ hz, gain: bv });
+        });
+      } else {
+        v.osc = src('triangle', 200);
+        attachAnalogueDrift(v.osc, 0.43, 5);
+        const sat = N('createWaveShaper');
+        sat.curve = makeKorg35ReampCurve(3.3, 0.25);
+        v.osc.connect(pre);
+        pre.connect(v.vcf);
+        v.vcf.connect(sat);
+        sat.connect(vca);
+      }
+
+      const vsum = G(0.5), clip = N('createWaveShaper');
+      clip.curve = new Float32Array([0, 0, 2]);
+      vsum.connect(clip);
+      clip.connect(vca.gain);
+      const ge = G(0.92);
+      v.eg.connect(ge);
+      ge.connect(vsum);
+
+      v.out = G(baseVol);
+      vca.connect(v.out);
+      v.out.connect(ac.cp);
+      if (id === 'arp') v.out.connect(bbdDelay);
+      if (id === 'lead' || id === 'vc') v.out.connect(roomDelay);
+
+      const t = ac.currentTime;
+      v.vcf.frequency.setTargetAtTime(clampFreq(mapFc(s[8])), t, 0.02);
+      v.vcf.Q.setTargetAtTime(s[9] * 1.45, t, 0.02);
+      return v;
+    }
+
+    const hold = (o, t) => {
+      try { if (o.cancelAndHoldAtTime) { o.cancelAndHoldAtTime(t); return; } } catch (e) {}
+      o.cancelScheduledValues(t);
+    };
+
+    function schedOn(v, at, vel = 1.0, cleanMono = false, customAtk = null) {
+      const s = v.P.s, o = v.eg.offset;
+      const a = customAtk !== null ? customAtk : tm(s[15]);
+      const peak = Math.max(0.12, Math.min(1.0, vel));
+      hold(o, at);
+      if (cleanMono) {
+        o.setTargetAtTime(0, at, 0.0014);
+        o.setValueAtTime(0, at + 0.004);
+        o.linearRampToValueAtTime(peak, at + 0.004 + a);
+      } else {
+        o.setValueAtTime(0, at);
+        o.linearRampToValueAtTime(peak, at + a);
+      }
+      const startHold = at + (cleanMono ? 0.004 : 0) + a;
+      o.setValueAtTime(peak, startHold);
+      o.setTargetAtTime((s[17] / 10) * peak, startHold, dm(s[16]) / 3);
+    }
+
+    function schedOff(v, at, customRel = null) {
+      const o = v.eg.offset;
+      hold(o, at);
+      const rel = customRel !== null ? customRel : Math.max(0.005, Math.min(0.45, dm(v.P.s[18]) / 3));
+      o.setTargetAtTime(0, at, rel);
+    }
+
+    function triggerVcFormant(v, syl, at) {
+      if (!v || !v.vcBands || !syl) return;
+      v.vcBands.forEach(band => {
+        const d1 = Math.log2(band.hz / syl.f1);
+        const d2 = Math.log2(band.hz / syl.f2);
+        const d3 = Math.log2(band.hz / syl.f3);
+        const g1 = Math.exp(-(d1 * d1) / 0.15) * 1.18;
+        const g2 = Math.exp(-(d2 * d2) / 0.13) * 0.96;
+        const g3 = Math.exp(-(d3 * d3) / 0.18) * 0.58;
+        hold(band.gain.gain, at);
+        band.gain.gain.setTargetAtTime(Math.min(1.30, 0.04 + g1 + g2 + g3), at, 0.014);
+      });
+    }
+
+    // =========================================================================
+    // 3. FULL 96-BAR SCORE BUILDERS FOR ALL 5 EP TRACKS
+    // =========================================================================
+    function buildEventsForTrack(trk) {
+      BAR_EVENTS = [];
+      BAR_CHORDS = [];
+      const beatSec = 60 / trk.bpm;
+
+      for (let b = 0; b < TOTAL_BARS; b++) {
+        const isOdd = (b % 2 === 1);
+        const evs = [];
+        let chord = { name: 'Em9', root: 40, notes: [62, 66, 67, 71] };
+
+        if (trk.id === 'shrine') {
+          // TRACK 01: SHRINE PROTOCOL (114 BPM · E Dorian)
+          const secIdx = trk.sections.findIndex(s => b >= s.startBar && b <= s.endBar);
+          const localBar = b - trk.sections[secIdx].startBar;
+          chord = (localBar % 8 === 7 && secIdx > 0)
+            ? { name: 'B7#9', root: 35, notes: [62, 63, 66, 69] }
+            : (isOdd ? { name: 'A13', root: 45, notes: [61, 64, 66, 67] } : { name: 'Em9', root: 40, notes: [62, 66, 67, 71] });
+
+          const isTurn = chord.name === 'B7#9';
+          if (b === 95) {
+            evs.push({ type: 'kick', voice: 'kick', off: 0, dur: 0.22, vel: 1 });
+            evs.push({ type: 'hit', voice: 'snare', off: 0, dur: 0.22, vel: 1 });
+          } else if (isTurn) {
+            [0, 1, 2].forEach(o => evs.push({ type: 'kick', voice: 'kick', off: o, dur: 0.14, vel: 1 }));
+            [0.75, 1.5, 2.25, 2.75, 3, 3.25, 3.5, 3.75].forEach((o, i) => evs.push({ type: 'hit', voice: 'snare', off: o, dur: 0.08, vel: 0.65 + i * 0.04 }));
+          } else {
+            (isOdd ? [0, 1, 2, 3, 3.5] : [0, 1, 2, 3]).forEach(o => evs.push({ type: 'kick', voice: 'kick', off: o, dur: 0.14, vel: o === 3.5 ? 0.86 : 1 }));
+            (isOdd ? [[0.5, 0.9], [1.75, 0.48], [2.0, 0.94], [2.75, 0.52], [3.0, 0.88]] : [[0.75, 0.5], [1.0, 0.94], [2.25, 0.48], [2.75, 0.54], [3.5, 0.92]])
+              .forEach(([o, v]) => evs.push({ type: 'hit', voice: 'snare', off: o, dur: 0.08, vel: v }));
+            for (let h = 0; h < 16; h++) evs.push({ type: 'hit', voice: 'hat', off: h * 0.25, dur: h % 4 === 2 ? 0.11 : 0.028, vel: h % 4 === 2 ? 0.92 : 0.34 });
+          }
+
+          if (b >= 4 && b < 95) {
+            const bPat = isTurn
+              ? [[0, 35, 0.65, 340], [1.5, 38, 0.45, 340], [2.5, 39, 0.45, 340], [3.5, 40, 0.4, 340]]
+              : (isOdd
+                ? [[0, 45, 0.45, 280], [0.75, 45, 0.24, 270], [1.5, 43, 0.36, 290], [2.0, 40, 0.45, 260], [2.75, 42, 0.24, 280], [3.25, 43, 0.22, 300], [3.5, 45, 0.36, 330]]
+                : [[0, 40, 0.45, 260], [0.75, 47, 0.24, 310], [1.5, 50, 0.36, 340], [2.0, 52, 0.45, 370], [2.75, 50, 0.24, 330], [3.5, 47, 0.36, 310]]);
+            bPat.forEach(([o, m, d, c]) => evs.push({ type: 'note', voice: 'bass', off: o, durBeats: d, midi: m, cut: c, peak: c * 2.9, vel: 0.95 }));
+          }
+
+          if (b >= 12 && b < 95 && secIdx !== 4) {
+            const sqSteps = (secIdx === 2 || secIdx === 3) ? 6 : (secIdx === 5 ? 10 : 8);
+            const voicings = isOdd ? [67, 73, 76, 78, 79, 76, 73, 69, 76, 78] : [67, 71, 74, 76, 78, 74, 71, 67, 74, 76];
+            [0, 0.5, 0.75, 1.25, 1.75, 2.0, 2.5, 3.0, 3.25, 3.75].forEach((o, idx) => {
+              const m = voicings[((b * 10 + idx) % sqSteps) % voicings.length];
+              evs.push({ type: 'note', voice: 'arp', off: o, durBeats: 0.11, midi: m, ratio: 1.498, cut: 2400, peak: 3400, vel: 0.80 });
+            });
+          }
+
+          if ((secIdx === 2 || secIdx === 5) && !isTurn && b < 95) {
+            const sax = isOdd ? [[0.25, 49, 0.65], [1.25, 47, 0.42], [1.75, 45, 0.42], [2.5, 43, 1.25]] : [[0.5, 40, 0.42], [1.0, 43, 0.42], [1.5, 47, 0.65], [2.5, 50, 0.42], [3.0, 52, 0.85]];
+            sax.forEach(([o, m, d]) => evs.push({ type: 'lead', voice: 'lead', off: o, durBeats: d, midi: m + 12, cut: 1550, peak: 2950, fifth: false, vel: 0.95 }));
+          }
+
+          if ((secIdx === 3 || secIdx === 5) && !isTurn && b < 95) {
+            if (!isOdd) {
+              evs.push({ type: 'vc', voice: 'vc', off: 0.5, durBeats: 0.32, chordMidis: [64, 67, 71], syl: SYLLABLES.E, vel: 0.94 });
+              evs.push({ type: 'vc', voice: 'vc', off: 1.0, durBeats: 0.55, chordMidis: [67, 71, 76], syl: SYLLABLES.KO, vel: 0.98 });
+              evs.push({ type: 'vc', voice: 'vc', off: 2.25, durBeats: 0.32, chordMidis: [67, 71, 74], syl: SYLLABLES.YE, vel: 0.94 });
+            } else if (secIdx === 5) {
+              evs.push({ type: 'vc', voice: 'vc', off: 0.5, durBeats: 0.32, chordMidis: [61, 64, 69], syl: SYLLABLES.WA, vel: 0.94 });
+              evs.push({ type: 'vc', voice: 'vc', off: 1.0, durBeats: 0.32, chordMidis: [64, 67, 73], syl: SYLLABLES.ZO, vel: 0.94 });
+              evs.push({ type: 'vc', voice: 'vc', off: 1.5, durBeats: 0.75, chordMidis: [67, 73, 76], syl: SYLLABLES.BIA, vel: 0.98 });
+            }
+          }
+        } else if (trk.id === 'dub') {
+          // TRACK 02: LAGOS MIDNIGHT DUB (98 BPM · C Dorian)
+          const secIdx = trk.sections.findIndex(s => b >= s.startBar && b <= s.endBar);
+          const localBar = b - trk.sections[secIdx].startBar;
+          const dubChords = [{ name: 'Cm11', root: 36, notes: [60, 63, 65, 67] }, { name: 'Fm9', root: 41, notes: [60, 63, 67, 68] }, { name: 'G7#9', root: 43, notes: [59, 65, 68, 70] }];
+          chord = (secIdx === 3 || secIdx === 4) ? dubChords[localBar % 3] : dubChords[Math.floor(localBar / 2) % 2];
+          const isDrop = (secIdx === 4 && localBar < 10) || b === 11 || b === 43 || b === 85;
+
+          if (!isDrop) {
+            evs.push({ type: 'kick', voice: 'kick', off: 0, dur: 0.16, vel: 0.9 });
+            evs.push({ type: 'kick', voice: 'kick', off: 2.0, dur: 0.18, vel: 1.0 });
+            const dBass = isOdd
+              ? [[0, 0, 0.85, 210], [1.5, 7, 0.42, 250], [2.0, 10, 0.65, 280], [3.0, 12, 0.42, 310], [3.5, 7, 0.38, 260]]
+              : [[0, 0, 1.15, 200], [1.75, 12, 0.38, 290], [2.25, 10, 0.65, 270], [3.25, 3, 0.55, 240]];
+            dBass.forEach(([o, iv, d, c]) => evs.push({ type: 'note', voice: 'bass', off: o, durBeats: d, midi: chord.root + iv, cut: c, peak: c * 2.6, sub32: true, vel: 0.98 }));
+          }
+          evs.push({ type: 'hit', voice: 'snare', off: 2.0, dur: 0.14, vel: 0.96 });
+          for (let h = 0; h < 16; h += 2) evs.push({ type: 'hit', voice: 'hat', off: h * 0.25, dur: h % 4 === 2 ? 0.11 : 0.03, vel: h % 4 === 2 ? 0.88 : 0.32 });
+
+          if (b >= 4 && b < 95) {
+            const sqSteps = (secIdx === 3 || secIdx === 4) ? 7 : (secIdx === 5 ? 9 : 5);
+            [0.5, 1.5, 2.5, 3.5].forEach((o, idx) => {
+              if (isDrop && idx > 0) return;
+              const m = chord.notes[((b * 4 + idx) % sqSteps) % chord.notes.length] + 12;
+              evs.push({ type: 'note', voice: 'arp', off: o, durBeats: 0.14, midi: m, ratio: 1.498, cut: 2100, peak: 3000, vel: 0.84 });
+            });
+          }
+
+          if ((secIdx === 1 || secIdx === 3 || secIdx === 5) && !isDrop && b < 95) {
+            const m4 = localBar % 4;
+            if (m4 === 0) {
+              evs.push({ type: 'lead', voice: 'lead', off: 0.5, durBeats: 0.85, midi: 72, cut: 1750, peak: 3000, fifth: false, vel: 0.92 });
+              evs.push({ type: 'lead', voice: 'lead', off: 1.75, durBeats: 0.65, midi: 75, cut: 1950, peak: 3350, fifth: false, vel: 0.94 });
+              evs.push({ type: 'lead', voice: 'lead', off: 2.75, durBeats: 1.05, midi: 79, cut: 2150, peak: 3650, fifth: false, vel: 0.96 });
+            } else if (m4 === 1) {
+              evs.push({ type: 'lead', voice: 'lead', off: 0.5, durBeats: 1.15, midi: 77, cut: 2050, peak: 3500, fifth: false, vel: 0.94 });
+              evs.push({ type: 'lead', voice: 'lead', off: 2.25, durBeats: 1.35, midi: 74, cut: 1850, peak: 3200, fifth: false, vel: 0.92 });
+            } else if (m4 === 2) {
+              evs.push({ type: 'lead', voice: 'lead', off: 1.0, durBeats: 0.65, midi: 70, cut: 1650, peak: 2850, fifth: false, vel: 0.90 });
+              evs.push({ type: 'lead', voice: 'lead', off: 2.0, durBeats: 1.65, midi: 72, cut: 1800, peak: 3100, fifth: false, vel: 0.95 });
+            }
+          }
+
+          if ((secIdx === 2 || secIdx === 4 || secIdx === 5) && b < 95) {
+            if (!isOdd && (localBar % 4 === 0 || isDrop)) {
+              evs.push({ type: 'fx', voice: 'fx', off: 0.5, durBeats: 1.65, sweepFrom: 1800, sweepTo: 520, vel: 0.85 });
+            }
+            if (isOdd) {
+              evs.push({ type: 'vc', voice: 'vc', off: 1.5, durBeats: 0.55, chordMidis: [60, 63, 67], syl: SYLLABLES.DU, vel: 0.88 });
+              evs.push({ type: 'vc', voice: 'vc', off: 2.25, durBeats: 1.15, chordMidis: [60, 65, 68], syl: SYLLABLES.B, vel: 0.92 });
+            }
+          }
+        } else if (trk.id === 'harmattan') {
+          // TRACK 03: HARMATTAN PULSE (128 BPM · F Phrygian Dominant)
+          const secIdx = trk.sections.findIndex(s => b >= s.startBar && b <= s.endBar);
+          const localBar = b - trk.sections[secIdx].startBar;
+          const phrygChords = [{ name: 'Fm9', root: 41, notes: [60, 63, 67, 68] }, { name: 'Gbmaj7#11', root: 42, notes: [61, 64, 66, 70] }, { name: 'Eb7#9', root: 39, notes: [61, 64, 67, 70] }];
+          chord = (secIdx === 3 || secIdx === 4) ? phrygChords[localBar % 3] : phrygChords[b % 2];
+          const isVac = (b === 11 || b === 43 || b === 71 || b === 85);
+
+          if (!isVac && b < 95) {
+            [0, 1, 2, 3].forEach(o => evs.push({ type: 'kick', voice: 'kick', off: o, dur: 0.13, vel: 1 }));
+            evs.push({ type: 'hit', voice: 'snare', off: 0.75, dur: 0.06, vel: 0.46 });
+            evs.push({ type: 'hit', voice: 'snare', off: 1.0, dur: 0.11, vel: 0.94 });
+            evs.push({ type: 'hit', voice: 'snare', off: 2.75, dur: 0.06, vel: 0.50 });
+            evs.push({ type: 'hit', voice: 'snare', off: 3.0, dur: 0.11, vel: 0.94 });
+            for (let h = 0; h < 16; h++) evs.push({ type: 'hit', voice: 'hat', off: h * 0.25, dur: h % 4 === 2 ? 0.10 : 0.028, vel: h % 4 === 2 ? 0.92 : 0.34 });
+
+            for (let s = 0; s < 16; s++) {
+              const hi = s % 2 !== 0;
+              evs.push({ type: 'note', voice: 'bass', off: s * 0.25, durBeats: 0.14, midi: chord.root + (hi ? 12 : 0), cut: hi ? 390 : 280, peak: hi ? 1080 : 820, vel: hi ? 0.82 : 1.0 });
+            }
+          }
+
+          if (b >= 12 && b < 95 && !isVac) {
+            const sqSteps = (secIdx === 3 || secIdx === 4) ? 5 : (secIdx === 5 ? 11 : 7);
+            for (let s = 0; s < 16; s++) {
+              const step = (b * 16 + s) % sqSteps;
+              const m = chord.notes[step % chord.notes.length] + 12;
+              evs.push({ type: 'note', voice: 'arp', off: s * 0.25, durBeats: 0.13, midi: m, ratio: 1.414, cut: 2300, peak: 3300, vel: 0.80 });
+            }
+          }
+
+          if ((secIdx === 2 || secIdx === 3 || secIdx === 5) && !isVac && b < 95) {
+            const m4 = localBar % 4;
+            if (m4 === 0) {
+              evs.push({ type: 'lead', voice: 'lead', off: 0, durBeats: 1.75, midi: 65, cut: 950, peak: 2400, fifth: false, vel: 0.92 });
+              evs.push({ type: 'lead', voice: 'lead', off: 2.0, durBeats: 1.85, midi: 66, cut: 1200, peak: 2800, fifth: false, vel: 0.94 });
+            } else if (m4 === 1) {
+              evs.push({ type: 'lead', voice: 'lead', off: 0, durBeats: 1.35, midi: 69, cut: 1400, peak: 3100, fifth: false, vel: 0.95 });
+              evs.push({ type: 'lead', voice: 'lead', off: 2.5, durBeats: 1.35, midi: 72, cut: 1800, peak: 3500, fifth: false, vel: 0.96 });
+            } else if (m4 === 2) {
+              evs.push({ type: 'lead', voice: 'lead', off: 0, durBeats: 1.85, midi: 73, cut: 2800, peak: 1500, fifth: false, vel: 0.94 });
+              evs.push({ type: 'lead', voice: 'lead', off: 2.0, durBeats: 1.85, midi: 77, cut: 1600, peak: 3600, fifth: false, vel: 0.98 });
+            }
+          }
+
+          if (secIdx === 5 && !isVac && b < 95 && !isOdd) {
+            evs.push({ type: 'vc', voice: 'vc', off: 0.5, durBeats: 0.28, chordMidis: [60, 63, 68], syl: SYLLABLES.HAR, vel: 0.92 });
+            evs.push({ type: 'vc', voice: 'vc', off: 1.0, durBeats: 0.28, chordMidis: [61, 66, 70], syl: SYLLABLES.MAT, vel: 0.92 });
+            evs.push({ type: 'vc', voice: 'vc', off: 1.5, durBeats: 0.45, chordMidis: [63, 67, 72], syl: SYLLABLES.TAN, vel: 0.96 });
+            evs.push({ type: 'vc', voice: 'vc', off: 3.0, durBeats: 0.55, chordMidis: [65, 68, 72], syl: SYLLABLES.PULSE, vel: 0.98 });
+          }
+        } else if (trk.id === 'ogun') {
+          // TRACK 04: OGUN ACID (124 BPM · D Dorian / Blues-Acid)
+          const secIdx = trk.sections.findIndex(s => b >= s.startBar && b <= s.endBar);
+          const localBar = b - trk.sections[secIdx].startBar;
+          const acidChords = [{ name: 'Dm9', root: 38, notes: [60, 64, 65, 69] }, { name: 'G13', root: 43, notes: [59, 64, 65, 69] }, { name: 'Bbmaj7#11', root: 34, notes: [62, 64, 65, 69] }];
+          chord = (secIdx === 3 || secIdx === 4) ? acidChords[localBar % 3] : acidChords[b % 2];
+          const isVac = (secIdx === 4 && localBar % 2 === 0) || b === 11 || b === 43 || b === 85;
+
+          if (!isVac && b < 95) {
+            (isOdd ? [0, 0.75, 1.5, 2.0, 3.0, 3.5] : [0, 1.0, 1.75, 2.5, 3.0]).forEach(o => evs.push({ type: 'kick', voice: 'kick', off: o, dur: 0.13, vel: 0.95 }));
+            [1.0, 2.25, 3.0, 3.75].forEach(o => evs.push({ type: 'hit', voice: 'snare', off: o, dur: 0.08, vel: 0.88 }));
+            for (let h = 0; h < 16; h++) evs.push({ type: 'hit', voice: 'hat', off: h * 0.25, dur: h % 4 === 2 ? 0.10 : 0.028, vel: h % 4 === 2 ? 0.90 : 0.34 });
+          }
+
+          if (b < 95) {
+            const boost = isVac ? 1.45 : 1.0;
+            const aPat = [[0, 0, 0.18, 280, 1450], [0.75, 12, 0.18, 440, 2200], [1.5, 10, 0.18, 400, 2050], [2.0, 0, 0.18, 280, 1400], [2.5, 7, 0.16, 350, 1750], [3.0, 12, 0.20, 480, 2400], [3.5, 6, 0.18, 390, 1950]];
+            aPat.forEach(([o, iv, d, c, pk]) => evs.push({ type: 'note', voice: 'bass', off: o, durBeats: d, midi: chord.root + iv, cut: c * boost, peak: pk * boost, vel: 0.96 }));
+          }
+
+          if (b >= 12 && b < 95 && !isVac) {
+            const sqSteps = (secIdx === 3 || secIdx === 4) ? 7 : (secIdx === 5 ? 11 : 9);
+            for (let s = 0; s < 16; s++) {
+              const step = (b * 16 + s) % sqSteps;
+              const m = chord.notes[step % chord.notes.length] + 12;
+              evs.push({ type: 'note', voice: 'arp', off: s * 0.25, durBeats: 0.12, midi: m, ratio: 2.0, cut: 2500, peak: 3600, vel: 0.78 });
+            }
+          }
+
+          if ((secIdx === 3 || secIdx === 5) && !isVac && b < 95) {
+            const clav = isOdd ? [[0.5, 77], [1.0, 76], [1.5, 74], [2.25, 72], [3.25, 76]] : [[0, 74], [0.75, 72], [1.25, 69], [1.75, 68], [2.5, 69], [3.25, 74]];
+            clav.forEach(([o, m]) => evs.push({ type: 'lead', voice: 'lead', off: o, durBeats: 0.24, midi: m, cut: 2300, peak: 4200, fifth: false, vel: 0.94 }));
+          }
+
+          if ((secIdx === 2 || secIdx === 5) && !isVac && b < 95) {
+            if (!isOdd) {
+              evs.push({ type: 'vc', voice: 'vc', off: 1.5, durBeats: 0.28, chordMidis: [60, 64, 69], syl: SYLLABLES.I, bend: true, vel: 0.92 });
+              evs.push({ type: 'vc', voice: 'vc', off: 2.0, durBeats: 0.55, chordMidis: [62, 65, 69], syl: SYLLABLES.YA, bend: true, vel: 0.98 });
+            } else {
+              evs.push({ type: 'vc', voice: 'vc', off: 0.5, durBeats: 0.24, chordMidis: [62, 65, 69], syl: SYLLABLES.TO, bend: true, vel: 0.90 });
+              evs.push({ type: 'vc', voice: 'vc', off: 0.75, durBeats: 0.24, chordMidis: [64, 67, 71], syl: SYLLABLES.TE, bend: true, vel: 0.92 });
+              evs.push({ type: 'vc', voice: 'vc', off: 1.25, durBeats: 0.36, chordMidis: [65, 69, 74], syl: SYLLABLES.LE, bend: true, vel: 0.96 });
+            }
+          }
+        } else {
+          // TRACK 05: KALAKUTA EXODUS (122 BPM · E Phrygian -> Emaj9 Picardy Sunrise)
+          const secIdx = trk.sections.findIndex(s => b >= s.startBar && b <= s.endBar);
+          const localBar = b - trk.sections[secIdx].startBar;
+          const exoChords = [{ name: 'Em9', root: 40, notes: [62, 66, 67, 71] }, { name: 'Fmaj7#11', root: 41, notes: [60, 64, 69, 71] }, { name: 'G13', root: 43, notes: [59, 64, 65, 69] }, { name: 'B7#9', root: 35, notes: [62, 63, 66, 69] }];
+          const picChords = [{ name: 'Emaj9', root: 40, notes: [63, 66, 68, 71] }, { name: 'Cmaj7#11', root: 36, notes: [64, 66, 67, 71] }, { name: 'Amaj7#11', root: 45, notes: [63, 64, 68, 71] }, { name: 'B13sus4', root: 35, notes: [61, 64, 68, 73] }];
+          chord = b >= 88 ? picChords[(b - 88) % 4] : exoChords[b % 4];
+          const isVac = (b === 66 || b === 67 || b === 86 || b === 87);
+
+          if (b === 95) {
+            evs.push({ type: 'kick', voice: 'kick', off: 0, dur: 0.24, vel: 1 });
+            evs.push({ type: 'hit', voice: 'snare', off: 0, dur: 0.24, vel: 1 });
+            evs.push({ type: 'note', voice: 'bass', off: 0, durBeats: 3.2, midi: 40, cut: 480, peak: 1450, vel: 1 });
+            evs.push({ type: 'lead', voice: 'lead', off: 0, durBeats: 3.2, midi: 80, cut: 2900, peak: 5000, fifth: true, vel: 1 });
+            evs.push({ type: 'vc', voice: 'vc', off: 0, durBeats: 3.2, chordMidis: [64, 68, 71], syl: SYLLABLES.RISE, vel: 1 });
+          } else if (!isVac) {
+            (isOdd ? [0, 1, 2, 3, 3.5] : [0, 1, 2, 3]).forEach(o => evs.push({ type: 'kick', voice: 'kick', off: o, dur: 0.14, vel: 1 }));
+            (isOdd ? [[0.5, 0.9], [2.0, 0.94], [3.0, 0.9]] : [[1.0, 0.94], [2.75, 0.54], [3.5, 0.92]])
+              .forEach(([o, v]) => evs.push({ type: 'hit', voice: 'snare', off: o, dur: 0.08, vel: v }));
+            for (let h = 0; h < 16; h++) evs.push({ type: 'hit', voice: 'hat', off: h * 0.25, dur: h % 4 === 2 ? 0.11 : 0.028, vel: h % 4 === 2 ? 0.92 : 0.34 });
+
+            if (b >= 8 && secIdx !== 4) {
+              const exB = [[0, 0, 0.24, 310], [0.75, 12, 0.2, 430], [1.5, 10, 0.24, 390], [2.0, 0, 0.24, 310], [3.0, 7, 0.2, 370], [3.5, 12, 0.24, 460]];
+              exB.forEach(([o, iv, d, c]) => evs.push({ type: 'note', voice: 'bass', off: o, durBeats: d, midi: chord.root + iv, cut: c, peak: c * 3.0, vel: 0.98 }));
+            }
+            if (b >= 24 && secIdx !== 4) {
+              const sqSteps = secIdx === 5 ? 11 : 7;
+              for (let s = 0; s < 16; s++) {
+                const step = (b * 16 + s) % sqSteps;
+                const m = chord.notes[step % chord.notes.length] + 12;
+                evs.push({ type: 'note', voice: 'arp', off: s * 0.25, durBeats: 0.14, midi: m, ratio: 3.0, cut: 2400, peak: 3400, vel: 0.80 });
+              }
+            }
+            if (secIdx === 3 || secIdx === 5) {
+              const m4 = localBar % 4;
+              const hNotes = b >= 88
+                ? (m4 % 2 === 0 ? [[0, 76, 0.85], [1.0, 80, 0.85], [2.0, 83, 1.65]] : [[0, 81, 1.15], [1.5, 79, 0.85], [2.5, 76, 1.25]])
+                : (m4 % 2 === 0 ? [[0, 64, 0.65], [0.75, 65, 0.65], [1.5, 68, 0.85], [2.5, 71, 1.25]] : [[0.25, 72, 0.85], [1.5, 71, 0.85], [2.5, 76, 1.25]]);
+              hNotes.forEach(([o, m, d]) => evs.push({ type: 'lead', voice: 'lead', off: o, durBeats: d, midi: m, cut: 2450, peak: 4400, fifth: true, vel: 0.96 }));
+            }
+            if (secIdx === 4 || secIdx === 5) {
+              if (!isOdd) {
+                evs.push({ type: 'vc', voice: 'vc', off: 0.5, durBeats: 0.24, chordMidis: [64, 67, 71], syl: SYLLABLES.KA, vel: 0.94 });
+                evs.push({ type: 'vc', voice: 'vc', off: 0.75, durBeats: 0.24, chordMidis: [64, 67, 71], syl: SYLLABLES.LA, vel: 0.94 });
+                evs.push({ type: 'vc', voice: 'vc', off: 1.25, durBeats: 0.24, chordMidis: [65, 69, 72], syl: SYLLABLES.KU, vel: 0.96 });
+                evs.push({ type: 'vc', voice: 'vc', off: 1.75, durBeats: 0.55, chordMidis: [67, 71, 76], syl: SYLLABLES.TA, vel: 0.98 });
+              } else {
+                evs.push({ type: 'vc', voice: 'vc', off: 1.5, durBeats: 0.28, chordMidis: [62, 66, 71], syl: SYLLABLES.EX, vel: 0.94 });
+                evs.push({ type: 'vc', voice: 'vc', off: 2.0, durBeats: 0.28, chordMidis: [63, 66, 71], syl: SYLLABLES.O, vel: 0.94 });
+                evs.push({ type: 'vc', voice: 'vc', off: 2.5, durBeats: 0.45, chordMidis: [64, 68, 71], syl: SYLLABLES.DUS, vel: 0.98 });
+              }
+            }
+          }
+        }
+
+        BAR_EVENTS.push(evs);
+        BAR_CHORDS.push(chord);
+      }
+    }
+
+    // =========================================================================
+    // 4. LOOKAHEAD SCHEDULER & TRANSPORT
+    // =========================================================================
+    function getActiveTrack() {
+      return EP_TRACKS[currentTrackIdx] || EP_TRACKS[0];
+    }
+
+    function getBarSec(trk) {
+      return (60 / trk.bpm) * 4;
+    }
+
+    function clearTimers() {
+      if (schedulerTimer) { clearInterval(schedulerTimer); schedulerTimer = null; }
+      if (endTimer) { clearTimeout(endTimer); endTimer = null; }
+    }
+
+    function silenceAllVoices() {
+      if (!ac) return;
+      const now = ac.currentTime;
+      Object.values(tracks).forEach(v => {
+        if (v && v.eg) {
+          v.eg.offset.cancelScheduledValues(now);
+          v.eg.offset.setValueAtTime(0, now);
+        }
+      });
+    }
+
+    function dispatchEvent(ev, at, beatSec) {
+      const v = tracks[ev.voice];
+      if (!v) return;
+      const dur = ev.dur || (ev.durBeats * beatSec);
+      const vel = ev.vel || 1.0;
+
+      if (ev.type === 'note') {
+        const f = midiToFreq(ev.midi) * (ev.sub32 ? 0.5 : 1.0);
+        if (v.osc) { v.osc.frequency.cancelScheduledValues(at); v.osc.frequency.setValueAtTime(f, at); }
+        if (v.osc2) {
+          v.osc2.frequency.cancelScheduledValues(at);
+          v.osc2.frequency.setValueAtTime(ev.voice === 'arp' ? f * (ev.ratio || 2.0) : f, at);
+        }
+        if (v.oscSub) { v.oscSub.frequency.cancelScheduledValues(at); v.oscSub.frequency.setValueAtTime(f * 0.5, at); }
+        if (ev.cut && v.vcf) {
+          v.vcf.frequency.cancelScheduledValues(at);
+          v.vcf.frequency.setValueAtTime(clampFreq(ev.peak || ev.cut * 2.4), at);
+          v.vcf.frequency.exponentialRampToValueAtTime(clampFreq(ev.cut), at + Math.min(0.11, dur * 0.85));
+        }
+        schedOn(v, at, vel, true);
+        schedOff(v, at + dur);
+      } else if (ev.type === 'lead') {
+        const f = midiToFreq(ev.midi) * 0.5;
+        if (v.osc)  { v.osc.frequency.cancelScheduledValues(at);  v.osc.frequency.setTargetAtTime(f, at, 0.02); }
+        if (v.osc2) { v.osc2.frequency.cancelScheduledValues(at); v.osc2.frequency.setTargetAtTime(f * 2.0, at, 0.02); }
+        if (v.osc3) { v.osc3.frequency.cancelScheduledValues(at); v.osc3.frequency.setTargetAtTime(f * 2.9966, at, 0.02); }
+        if (v.g3)   { v.g3.gain.setValueAtTime(ev.fifth ? 0.26 : 0.0, at); }
+        if (v.vcf) {
+          v.vcf.frequency.cancelScheduledValues(at);
+          v.vcf.frequency.setValueAtTime(clampFreq(ev.peak || 3600), at);
+          v.vcf.frequency.exponentialRampToValueAtTime(clampFreq(ev.cut || 2000), at + Math.min(0.16, dur * 0.8));
+        }
+        if (v.vibGain) {
+          hold(v.vibGain.gain, at);
+          v.vibGain.gain.setValueAtTime(0.8, at);
+          v.vibGain.gain.setTargetAtTime(8.5, at + Math.min(0.12, dur * 0.3), 0.07);
+        }
+        schedOn(v, at, vel, true, 0.015);
+        schedOff(v, at + dur, 0.11);
+      } else if (ev.type === 'vc') {
+        const cm = ev.chordMidis || [64, 67, 71];
+        const f1 = midiToFreq(cm[0]) * 0.5;
+        if (v.osc) {
+          v.osc.frequency.cancelScheduledValues(at);
+          v.osc.frequency.setValueAtTime(ev.bend ? f1 * 1.24 : f1, at);
+          if (ev.bend) v.osc.frequency.exponentialRampToValueAtTime(f1, at + Math.min(0.12, dur * 0.7));
+        }
+        if (v.osc2) { v.osc2.frequency.cancelScheduledValues(at); v.osc2.frequency.setValueAtTime(midiToFreq(cm[1]) * 0.5, at); }
+        if (v.osc3) { v.osc3.frequency.cancelScheduledValues(at); v.osc3.frequency.setValueAtTime(midiToFreq(cm[2]) * 0.5, at); }
+        triggerVcFormant(v, ev.syl, at);
+        schedOn(v, at, vel, false, 0.014);
+        schedOff(v, at + dur, 0.10);
+      } else if (ev.type === 'fx') {
+        if (v.bp) {
+          v.bp.frequency.cancelScheduledValues(at);
+          v.bp.frequency.setValueAtTime(clampFreq(ev.sweepFrom || 1800), at);
+          v.bp.frequency.exponentialRampToValueAtTime(clampFreq(ev.sweepTo || 520), at + dur);
+        }
+        schedOn(v, at, vel, false, 0.03);
+        schedOff(v, at + dur, 0.18);
+      } else if (ev.type === 'kick') {
+        if (v.osc) {
+          v.osc.frequency.cancelScheduledValues(at);
+          v.osc.frequency.setValueAtTime(134, at);
+          v.osc.frequency.exponentialRampToValueAtTime(44, at + 0.048);
+        }
+        schedOn(v, at, vel);
+        schedOff(v, at + dur);
+      } else if (ev.type === 'hit') {
+        schedOn(v, at, vel);
+        schedOff(v, at + dur);
+      }
+    }
+
+    function scheduleWindow() {
+      if (!isPlaying || !ac) return;
+      const trk = getActiveTrack();
+      const beatSec = 60 / trk.bpm;
+      const barSec = 4 * beatSec;
+      const now = ac.currentTime;
+      const currentSongTime = anchorSongTime + (now - anchorAudioTime);
+      const horizon = currentSongTime + 0.25;
+
+      while (nextBarIndex * barSec < horizon) {
+        if (nextBarIndex >= TOTAL_BARS) {
+          if (!endTimer) {
+            const delay = Math.max(0, (TOTAL_BARS * barSec - currentSongTime) * 1000);
+            endTimer = setTimeout(() => {
+              endTimer = null;
+              if (!isPlaying) return;
+              if (autoAdvance) {
+                selectTrack((currentTrackIdx + 1) % EP_TRACKS.length, true);
+              } else {
+                stopDeck();
+              }
+            }, delay);
+          }
+          break;
+        }
+
+        const barStartSong = nextBarIndex * barSec;
+        const evs = BAR_EVENTS[nextBarIndex] || [];
+        for (let i = 0; i < evs.length; i++) {
+          const ev = evs[i];
+          const evSongTime = barStartSong + ev.off * beatSec;
+          if (evSongTime >= anchorSongTime - 1e-6) {
+            dispatchEvent(ev, Math.max(now, anchorAudioTime + (evSongTime - anchorSongTime)), beatSec);
+          }
+        }
+        nextBarIndex++;
+      }
+    }
+
+    function configureHardwareForTrack(trk) {
+      buildEventsForTrack(trk);
+      if (!ac) return;
+      const beatSec = 60 / trk.bpm;
+      const now = ac.currentTime;
+      if (bbdDelay) {
+        bbdDelay.delayTime.setTargetAtTime(beatSec * (trk.id === 'dub' ? 1.0 : 0.75), now, 0.02);
+        bbdFeedback.gain.setTargetAtTime(trk.id === 'dub' ? 0.46 : 0.34, now, 0.02);
+      }
+      if (roomDelay) {
+        roomDelay.delayTime.setTargetAtTime(beatSec * (trk.id === 'dub' ? 0.5 : 0.375), now, 0.02);
+      }
+      if (tracks.bass && tracks.bass.vcf) {
+        tracks.bass.vcf.Q.setTargetAtTime(trk.peakQ * 1.4, now, 0.02);
+      }
+    }
+
+    function togglePlayPause() {
+      initAudioEngine();
+      if (ac.state === 'suspended') ac.resume();
+      const trk = getActiveTrack();
+      if (BAR_EVENTS.length === 0) configureHardwareForTrack(trk);
+
+      if (isPlaying) {
+        const elapsed = Math.max(0, ac.currentTime - anchorAudioTime);
+        const loopSec = TOTAL_BARS * getBarSec(trk);
+        anchorSongTime = Math.min(loopSec - 0.05, anchorSongTime + elapsed);
+        isPlaying = false;
+        clearTimers();
+        silenceAllVoices();
+        updateDeckHeaderUI();
+        renderTrackCards();
+        return;
+      }
+
+      isPlaying = true;
+      anchorAudioTime = ac.currentTime + 0.03;
+      nextBarIndex = Math.floor(anchorSongTime / getBarSec(trk));
+      clearTimers();
+      scheduleWindow();
+      schedulerTimer = setInterval(scheduleWindow, 25);
+      updateDeckHeaderUI();
+      renderTrackCards();
+    }
+
+    function stopDeck() {
+      isPlaying = false;
+      clearTimers();
+      anchorSongTime = 0;
+      nextBarIndex = 0;
+      silenceAllVoices();
+      updateDeckHeaderUI();
+      renderTrackCards();
+      updatePositionHUD(0);
+    }
+
+    function seekToBar(barIdx) {
+      const trk = getActiveTrack();
+      const clamped = Math.max(0, Math.min(TOTAL_BARS - 1, barIdx));
+      anchorSongTime = clamped * getBarSec(trk);
+      nextBarIndex = clamped;
+      clearTimers();
+      if (isPlaying && ac) {
+        silenceAllVoices();
+        anchorAudioTime = ac.currentTime + 0.02;
+        scheduleWindow();
+        schedulerTimer = setInterval(scheduleWindow, 25);
+      } else {
+        updatePositionHUD(anchorSongTime);
+        updateDeckHeaderUI();
+      }
+    }
+
+    function selectTrack(idx, autoStart = true) {
+      isPlaying = false;
+      clearTimers();
+      silenceAllVoices();
+      currentTrackIdx = (idx + EP_TRACKS.length) % EP_TRACKS.length;
+      anchorSongTime = 0;
+      nextBarIndex = 0;
+      const trk = getActiveTrack();
+      configureHardwareForTrack(trk);
+      updateDeckHeaderUI();
+      renderTrackCards();
+      updatePositionHUD(0);
+      if (autoStart) togglePlayPause();
+    }
+
+    // =========================================================================
+    // 5. LIVE SPECTROGRAM & OSCILLOSCOPE RENDERER
+    // =========================================================================
+    let freqBins = null;
+    let timeSamples = null;
+
+    function renderVisualizer() {
+      const trk = getActiveTrack();
+      if (isPlaying && ac) {
+        const songTime = anchorSongTime + (ac.currentTime - anchorAudioTime);
+        updatePositionHUD(songTime);
+      }
+
+      const canvas = document.getElementById('specCanvas');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        const dpr = window.devicePixelRatio || 1;
+        const cw = Math.round(canvas.clientWidth * dpr);
+        const ch = Math.round(canvas.clientHeight * dpr);
+        if (cw > 0 && ch > 0) {
+          if (canvas.width !== cw || canvas.height !== ch) {
+            canvas.width = cw;
+            canvas.height = ch;
+          }
+
+          ctx.fillStyle = '#080604';
+          ctx.fillRect(0, 0, cw, ch);
+
+          ctx.strokeStyle = 'rgba(249, 115, 22, 0.10)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          for (let i = 1; i < 4; i++) {
+            ctx.moveTo(0, (ch * i) / 4);
+            ctx.lineTo(cw, (ch * i) / 4);
+          }
+          ctx.stroke();
+
+          if (masterAnalyser && isPlaying) {
+            if (vizMode === 'SPEC') {
+              if (!freqBins || freqBins.length !== masterAnalyser.frequencyBinCount) {
+                freqBins = new Uint8Array(masterAnalyser.frequencyBinCount);
+              }
+              masterAnalyser.getByteFrequencyData(freqBins);
+
+              const numBars = 72;
+              const barW = cw / numBars;
+              for (let i = 0; i < numBars; i++) {
+                const binIdx = Math.floor(Math.pow(freqBins.length * 0.52, i / numBars));
+                const v = freqBins[binIdx] / 255;
+                if (v <= 0.01) continue;
+                const barH = v * (hFrac = ch * 0.78);
+                const alpha = 0.25 + v * 0.72;
+                ctx.fillStyle = `rgba(${trk.accentRgb}, ${alpha.toFixed(2)})`;
+                ctx.fillRect(i * barW + 1, ch - barH, Math.max(1, barW - 2), barH);
+
+                ctx.fillStyle = '#fefce8';
+                ctx.fillRect(i * barW + 1, ch - barH - 2 * dpr, Math.max(1, barW - 2), 2 * dpr);
+              }
+            } else {
+              if (!timeSamples || timeSamples.length !== masterAnalyser.fftSize) {
+                timeSamples = new Float32Array(masterAnalyser.fftSize);
+              }
+              masterAnalyser.getFloatTimeDomainData(timeSamples);
+              ctx.strokeStyle = trk.accentHex;
+              ctx.lineWidth = 2.2 * dpr;
+              ctx.beginPath();
+              for (let i = 0; i < timeSamples.length; i++) {
+                const x = (i / timeSamples.length) * cw;
+                const y = ch / 2 - timeSamples[i] * ch * 0.85;
+                i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+              }
+              ctx.stroke();
+            }
+          }
+        }
+      }
+
+      requestAnimationFrame(renderVisualizer);
+    }
+
+    function updatePositionHUD(songTime) {
+      const trk = getActiveTrack();
+      const barSec = getBarSec(trk);
+      const totalSec = TOTAL_BARS * barSec;
+      const clamped = Math.max(0, Math.min(totalSec, songTime));
+      const barIdx = Math.min(TOTAL_BARS - 1, Math.floor(clamped / barSec));
+      const sec = trk.sections.find(s => barIdx >= s.startBar && barIdx <= s.endBar) || trk.sections[0];
+      const chord = BAR_CHORDS[barIdx] || { name: 'Em9' };
+
+      const barStr = `${String(barIdx + 1).padStart(2, '0')}/96`;
+      document.getElementById('deckBar').textContent = barStr;
+      document.getElementById('deckChord').textContent = chord.name;
+      document.getElementById('deckMovementLabel').textContent = `${sec.label} · BAR ${barStr}`;
+      document.getElementById('deckClock').textContent = `${formatClock(clamped)} / ${formatClock(totalSec)}`;
+      document.getElementById('deckSeekVal').textContent = barStr;
+
+      const seekSlider = document.getElementById('deckSeekSlider');
+      if (seekSlider && document.activeElement !== seekSlider) {
+        seekSlider.value = String(barIdx);
+      }
+    }
+
+    function updateDeckHeaderUI() {
+      const trk = getActiveTrack();
+      document.getElementById('deckTrackTitle').textContent = `${trk.num}. ${trk.title.toUpperCase()} (${trk.bpm} BPM · ${trk.keyLabel.toUpperCase()})`;
+      document.getElementById('deckSourceFile').textContent = `FILE: ${trk.file}`;
+      document.getElementById('deckEngineBadge').textContent = isPlaying
+        ? `PLAYING ${trk.title.toUpperCase()} // KORG35 LIVE ENGINE`
+        : `NATIVE KORG35 SYNTHESIS DECK // READY`;
+
+      const playIcon = document.getElementById('deckPlayIcon');
+      const playLabel = document.getElementById('deckPlayLabel');
+      const stopBtn = document.getElementById('deckStopBtn');
+      const led = document.getElementById('deckStatusLed');
+
+      if (isPlaying) {
+        playIcon.textContent = '⏸';
+        playLabel.textContent = 'Pause';
+        led.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-ping';
+      } else {
+        playIcon.textContent = '▶';
+        playLabel.textContent = anchorSongTime > 0 ? 'Resume' : 'Play Track';
+        led.className = 'w-2 h-2 rounded-full bg-plum-600';
+      }
+      stopBtn.disabled = !isPlaying && anchorSongTime === 0;
+    }
+
+    function renderTrackCards() {
+      const container = document.getElementById('trackListContainer');
+      if (!container) return;
+      container.innerHTML = EP_TRACKS.map((trk, idx) => {
+        const isCurrent = idx === currentTrackIdx;
+        const activeThis = isCurrent && isPlaying;
+        return `
+          <div class="bg-midnight-900/90 border ${isCurrent ? 'border-plum-400 ring-1 ring-plum-400/40' : 'border-midnight-850 hover:border-plum-500/50'} rounded-sm p-4 sm:p-5 transition-all shadow-lg">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-start gap-3.5 min-w-0">
+                <button type="button" onclick="handleTrackClick(${idx})" aria-label="${activeThis ? 'Pause' : 'Play'} ${trk.title}" class="font-mono text-sm font-bold px-2.5 py-1.5 rounded-sm shrink-0 cursor-pointer transition-colors ${activeThis ? 'bg-emerald-400 text-midnight-950' : 'bg-midnight-950 border border-plum-900 text-plum-300 hover:border-plum-400'}">
+                  ${activeThis ? '❚❚' : trk.num}
+                </button>
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="handleTrackClick(${idx})" class="text-left font-mono text-base sm:text-lg font-bold text-white hover:text-plum-300 transition-colors uppercase tracking-wide cursor-pointer">${trk.title}</button>
+                    <span class="font-mono text-[10px] text-plum-300 bg-midnight-950 border border-midnight-850 px-2 py-0.5 rounded-sm">${trk.file}</span>
+                  </div>
+                  <p class="font-mono text-xs text-plum-200 mt-1">${trk.desc}</p>
+                </div>
+              </div>
+              <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 font-mono text-xs shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-midnight-850">
+                <div class="text-right">
+                  <span class="text-gold-400 font-bold">${trk.bpm} BPM</span>
+                  <span class="text-plum-600 mx-1">·</span>
+                  <span class="text-emerald-400">${trk.keyLabel}</span>
+                  <span class="text-plum-600 mx-1">·</span>
+                  <span class="text-white">${trk.durationLabel}</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="handleTrackClick(${idx})" class="inline-flex items-center gap-1 bg-midnight-950 hover:bg-midnight-850 border border-plum-500/60 text-plum-200 px-2.5 py-1 font-bold text-[11px] uppercase tracking-wider rounded-sm cursor-pointer transition-colors">
+                    ${activeThis ? '❚❚ Pause' : '▶ Play Inline'}
+                  </button>
+                  <a href="${trk.file}" class="inline-flex items-center gap-1 bg-plum-400 hover:bg-plum-300 text-midnight-950 px-3 py-1 font-bold text-[11px] uppercase tracking-wider rounded-sm transition-colors">
+                    Full DAW ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    window.handleTrackClick = (idx) => {
+      if (idx === currentTrackIdx) {
+        togglePlayPause();
+      } else {
+        selectTrack(idx, true);
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      configureHardwareForTrack(EP_TRACKS[0]);
+      updateDeckHeaderUI();
+      renderTrackCards();
+      updatePositionHUD(0);
+
+      document.getElementById('deckPlayBtn')?.addEventListener('click', togglePlayPause);
+      document.getElementById('deckStopBtn')?.addEventListener('click', stopDeck);
+      document.getElementById('deckPrevBtn')?.addEventListener('click', () => selectTrack(currentTrackIdx - 1, true));
+      document.getElementById('deckNextBtn')?.addEventListener('click', () => selectTrack(currentTrackIdx + 1, true));
+
+      document.getElementById('deckAutoBtn')?.addEventListener('click', (e) => {
+        autoAdvance = !autoAdvance;
+        const btn = e.currentTarget;
+        btn.textContent = `Auto-Next: ${autoAdvance ? 'On' : 'Off'}`;
+        btn.setAttribute('aria-pressed', String(autoAdvance));
+        btn.classList.toggle('border-emerald-500/50', autoAdvance);
+        btn.classList.toggle('bg-emerald-500/15', autoAdvance);
+        btn.classList.toggle('text-emerald-300', autoAdvance);
+        btn.classList.toggle('border-plum-900', !autoAdvance);
+        btn.classList.toggle('bg-midnight-950', !autoAdvance);
+        btn.classList.toggle('text-plum-400', !autoAdvance);
+      });
+
+      document.getElementById('vizSpecBtn')?.addEventListener('click', () => {
+        vizMode = 'SPEC';
+        document.getElementById('vizSpecBtn').setAttribute('aria-pressed', 'true');
+        document.getElementById('vizWaveBtn').setAttribute('aria-pressed', 'false');
+        document.getElementById('vizSpecBtn').className = 'px-2 py-1 rounded-sm border border-plum-400 bg-plum-500/25 text-plum-200 font-bold uppercase cursor-pointer';
+        document.getElementById('vizWaveBtn').className = 'px-2 py-1 rounded-sm border border-midnight-850 bg-midnight-950/90 text-plum-400 hover:text-white uppercase cursor-pointer';
+      });
+
+      document.getElementById('vizWaveBtn')?.addEventListener('click', () => {
+        vizMode = 'WAVE';
+        document.getElementById('vizWaveBtn').setAttribute('aria-pressed', 'true');
+        document.getElementById('vizSpecBtn').setAttribute('aria-pressed', 'false');
+        document.getElementById('vizWaveBtn').className = 'px-2 py-1 rounded-sm border border-plum-400 bg-plum-500/25 text-plum-200 font-bold uppercase cursor-pointer';
+        document.getElementById('vizSpecBtn').className = 'px-2 py-1 rounded-sm border border-midnight-850 bg-midnight-950/90 text-plum-400 hover:text-white uppercase cursor-pointer';
+      });
+
+      document.getElementById('deckSeekSlider')?.addEventListener('input', (e) => {
+        seekToBar(parseInt(e.target.value, 10) || 0);
+      });
+
+      document.getElementById('deckGainSlider')?.addEventListener('input', (e) => {
+        masterGainValue = parseFloat(e.target.value);
+        document.getElementById('deckGainVal').textContent = `${Math.round(masterGainValue * 100)}%`;
+        if (masterOut && ac) masterOut.gain.setTargetAtTime(masterGainValue, ac.currentTime, 0.02);
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.code !== 'Space' || e.ctrlKey || e.metaKey || e.altKey) return;
+        const t = e.target;
+        if (t && (['BUTTON', 'INPUT', 'SELECT', 'TEXTAREA', 'A'].includes(t.tagName) || t.isContentEditable)) return;
+        e.preventDefault();
+        if (!e.repeat) togglePlayPause();
+      });
+
+      requestAnimationFrame(renderVisualizer);
+    });
+  </script>
 </body>
 </html>
