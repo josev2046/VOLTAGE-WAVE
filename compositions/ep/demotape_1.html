@@ -74,7 +74,7 @@
         </a>
 
         <div class="flex items-center gap-3 font-mono text-xs">
-          <span class="text-plum-300 border border-midnight-850 bg-midnight-900 px-2.5 py-1 rounded-sm">5 TRACKS · 16:33</span>
+          <span class="text-plum-300 border border-midnight-850 bg-midnight-900 px-2.5 py-1 rounded-sm">5 TRACKS · 16:32</span>
           <a href="../index.html" class="px-3 py-1 bg-midnight-900 hover:bg-midnight-850 border border-plum-900 text-plum-200 hover:text-white uppercase tracking-wider rounded-sm transition-colors">← Archive</a>
         </div>
       </div>
@@ -91,7 +91,7 @@
         <div>
           <div class="font-mono text-[10px] uppercase tracking-widest text-gold-400">EP // STUDIES 01–05</div>
           <h1 class="font-mono text-xl sm:text-2xl font-bold text-white uppercase tracking-wider mt-0.5">Late Ferry</h1>
-          <p class="font-mono text-xs text-plum-200 mt-1">An experimental study by Jose Velazquez pushing the Web Audio API to its limits — bringing the analogue patch techniques and polymetric sequencing from his Voltage & Wave books straight into the browser. These demo-tape mixes are streamlined for continuous listening and may differ slightly from the full DAW scores.</p>
+          <p class="font-mono text-xs text-plum-200 mt-1">An experimental study by Jose Velazquez pushing the Web Audio API to its limits — bringing the analogue patch techniques and polymetric sequencing from his Voltage &amp; Wave books straight into the browser. These demo-tape mixes are streamlined for continuous listening and may differ slightly from the full DAW scores.</p>
         </div>
         <div class="font-mono text-[10px] text-plum-300 bg-midnight-950 border border-midnight-850 px-3 py-2 rounded-sm shrink-0">
           <div>GEAR: MS-10 · SQ-10 · VC-10</div>
@@ -185,7 +185,7 @@
       {
         idx: 0,
         num: '01',
-        id: 'shrine',
+        id: 'afrobeat',
         title: 'Afrobeat (114)',
         file: '1_afrobeat_DAW.html',
         bpm: 114,
@@ -229,7 +229,7 @@
       {
         idx: 2,
         num: '03',
-        id: 'harmattan',
+        id: 'motorik',
         title: 'Motorik (128)',
         file: '2_afromotorik_DAW.html',
         bpm: 128,
@@ -251,7 +251,7 @@
       {
         idx: 3,
         num: '04',
-        id: 'ogun',
+        id: 'acid',
         title: 'Acid Clavinet (124)',
         file: '4_acid_clavinet_DAW.html',
         bpm: 124,
@@ -273,7 +273,7 @@
       {
         idx: 4,
         num: '05',
-        id: 'kalakuta',
+        id: 'sunset',
         title: 'Break of Day (122)',
         file: '5_sunset_DAW.html',
         bpm: 122,
@@ -316,6 +316,7 @@
     let schedulerTimer = null, endTimer = null;
     let BAR_EVENTS = [];
     let BAR_CHORDS = [];
+    let seeking = false;
 
     const VC10_BAND_FREQS = [
       125, 160, 200, 250, 315, 400, 500, 630, 800, 1000,
@@ -329,24 +330,18 @@
       ZO:    { f1: 480, f2: 880,  f3: 2320 },
       BIA:   { f1: 680, f2: 1840, f3: 2640 },
       YE:    { f1: 520, f2: 1980, f3: 2700 },
-      HAA:   { f1: 780, f2: 1320, f3: 2540 },
       DU:    { f1: 360, f2: 840,  f3: 2240 },
       B:     { f1: 540, f2: 1020, f3: 2360 },
       LA:    { f1: 720, f2: 1240, f3: 2460 },
-      GOS:   { f1: 580, f2: 960,  f3: 2340 },
-      NIGHT: { f1: 680, f2: 1780, f3: 2620 },
       HAR:   { f1: 740, f2: 1260, f3: 2480 },
       MAT:   { f1: 680, f2: 1680, f3: 2560 },
       TAN:   { f1: 620, f2: 1420, f3: 2460 },
       PULSE: { f1: 520, f2: 960,  f3: 2340 },
-      LAG:   { f1: 720, f2: 1220, f3: 2440 },
-      OS:    { f1: 480, f2: 880,  f3: 2300 },
       I:     { f1: 300, f2: 2140, f3: 2800 },
       YA:    { f1: 740, f2: 1260, f3: 2480 },
       TO:    { f1: 460, f2: 880,  f3: 2320 },
       TE:    { f1: 540, f2: 1840, f3: 2640 },
       LE:    { f1: 420, f2: 1960, f3: 2700 },
-      KON:   { f1: 620, f2: 980,  f3: 2360 },
       KA:    { f1: 760, f2: 1240, f3: 2480 },
       KU:    { f1: 380, f2: 860,  f3: 2240 },
       TA:    { f1: 740, f2: 1320, f3: 2520 },
@@ -368,12 +363,12 @@
     }
 
     function makeKorg35ReampCurve(drive = 3.2, asymmetry = 0.24) {
-      const n = 2048, curve = new Float32Array(n), norm = Math.tanh(drive);
+      const n = 2049, curve = new Float32Array(n), norm = Math.tanh(drive);
       for (let i = 0; i < n; i++) {
-        const x = (i / 1024) - 1;
-        const biased = x + asymmetry * (x * x - 0.15);
-        const shaped = biased >= 0 ? Math.tanh(biased * drive * 1.14) : Math.tanh(biased * drive * 0.90);
-        curve[i] = shaped / norm;
+        const x = (i / (n - 1)) * 2 - 1;
+        const b = x + asymmetry * x * x;          // f(0) = 0, so no DC offset
+        const y = Math.tanh(b * drive * (b >= 0 ? 1.14 : 0.90)) / norm;
+        curve[i] = Math.max(-1, Math.min(1, y));
       }
       return curve;
     }
@@ -529,6 +524,7 @@
       Object.entries(PATCH_DEFS).forEach(([id, def]) => {
         tracks[id] = buildVoice(id, def.s, def.vol);
       });
+      applyHardwareTiming(getActiveTrack());
     }
 
     function buildVoice(id, s, baseVol) {
@@ -745,7 +741,7 @@
         const evs = [];
         let chord = { name: 'Em9', root: 40, notes: [62, 66, 67, 71] };
 
-        if (trk.id === 'shrine') {
+        if (trk.id === 'afrobeat') {
           const secIdx = trk.sections.findIndex(s => b >= s.startBar && b <= s.endBar);
           const localBar = b - trk.sections[secIdx].startBar;
           chord = (localBar % 8 === 7 && secIdx > 0)
@@ -851,7 +847,7 @@
               evs.push({ type: 'vc', voice: 'vc', off: 2.25, durBeats: 1.15, chordMidis: [60, 65, 68], syl: SYLLABLES.B, vel: 0.92 });
             }
           }
-        } else if (trk.id === 'harmattan') {
+        } else if (trk.id === 'motorik') {
           const secIdx = trk.sections.findIndex(s => b >= s.startBar && b <= s.endBar);
           const localBar = b - trk.sections[secIdx].startBar;
           const phrygChords = [{ name: 'Fm9', root: 41, notes: [60, 63, 67, 68] }, { name: 'Gbmaj7#11', root: 42, notes: [61, 64, 66, 70] }, { name: 'Eb7#9', root: 39, notes: [61, 64, 67, 70] }];
@@ -901,7 +897,7 @@
             evs.push({ type: 'vc', voice: 'vc', off: 1.5, durBeats: 0.45, chordMidis: [63, 67, 72], syl: SYLLABLES.TAN, vel: 0.96 });
             evs.push({ type: 'vc', voice: 'vc', off: 3.0, durBeats: 0.55, chordMidis: [65, 68, 72], syl: SYLLABLES.PULSE, vel: 0.98 });
           }
-        } else if (trk.id === 'ogun') {
+        } else if (trk.id === 'acid') {
           const secIdx = trk.sections.findIndex(s => b >= s.startBar && b <= s.endBar);
           const localBar = b - trk.sections[secIdx].startBar;
           const acidChords = [{ name: 'Dm9', root: 38, notes: [60, 64, 65, 69] }, { name: 'G13', root: 43, notes: [59, 64, 65, 69] }, { name: 'Bbmaj7#11', root: 34, notes: [62, 64, 65, 69] }];
@@ -1025,7 +1021,7 @@
       Object.values(tracks).forEach(v => {
         if (v && v.eg) {
           v.eg.offset.cancelScheduledValues(now);
-          v.eg.offset.setValueAtTime(0, now);
+          v.eg.offset.setTargetAtTime(0, now, 0.015);
         }
       });
     }
@@ -1043,7 +1039,7 @@
           v.osc2.frequency.cancelScheduledValues(at);
           v.osc2.frequency.setValueAtTime(ev.voice === 'arp' ? f * (ev.ratio || 2.0) : f, at);
         }
-        if (v.oscSub) { v.oscSub.frequency.cancelScheduledValues(at); v.oscSub.frequency.setValueAtTime(f * 0.5, at); }
+        if (v.oscSub) { v.oscSub.frequency.cancelScheduledValues(at); v.oscSub.frequency.setValueAtTime(f * (ev.sub32 ? 1 : 0.5), at); }
         if (ev.cut && v.vcf) {
           v.vcf.frequency.cancelScheduledValues(at);
           v.vcf.frequency.setValueAtTime(clampFreq(ev.peak || ev.cut * 2.4), at);
@@ -1111,7 +1107,7 @@
       const barSec = 4 * beatSec;
       const now = ac.currentTime;
       const currentSongTime = anchorSongTime + (now - anchorAudioTime);
-      const horizon = currentSongTime + 0.25;
+      const horizon = currentSongTime + 0.6;
 
       while (nextBarIndex * barSec < horizon) {
         if (nextBarIndex >= TOTAL_BARS) {
@@ -1143,26 +1139,25 @@
       }
     }
 
-    function configureHardwareForTrack(trk) {
-      buildEventsForTrack(trk);
+    function applyHardwareTiming(trk) {
       if (!ac) return;
-      const beatSec = 60 / trk.bpm;
-      const now = ac.currentTime;
+      const beatSec = 60 / trk.bpm, now = ac.currentTime;
       if (bbdDelay) {
         bbdDelay.delayTime.setTargetAtTime(beatSec * (trk.id === 'dub' ? 1.0 : 0.75), now, 0.02);
         bbdFeedback.gain.setTargetAtTime(trk.id === 'dub' ? 0.46 : 0.34, now, 0.02);
       }
-      if (roomDelay) {
-        roomDelay.delayTime.setTargetAtTime(beatSec * (trk.id === 'dub' ? 0.5 : 0.375), now, 0.02);
-      }
-      if (tracks.bass && tracks.bass.vcf) {
-        tracks.bass.vcf.Q.setTargetAtTime(trk.peakQ * 1.4, now, 0.02);
-      }
+      if (roomDelay) roomDelay.delayTime.setTargetAtTime(beatSec * (trk.id === 'dub' ? 0.5 : 0.375), now, 0.02);
+      if (tracks.bass && tracks.bass.vcf) tracks.bass.vcf.Q.setTargetAtTime(trk.peakQ * 1.4, now, 0.02);
+    }
+
+    function configureHardwareForTrack(trk) {
+      buildEventsForTrack(trk);
+      applyHardwareTiming(trk);
     }
 
     function togglePlayPause() {
       initAudioEngine();
-      if (ac.state === 'suspended') ac.resume();
+      if (ac.state !== 'running') ac.resume();
       const trk = getActiveTrack();
       if (BAR_EVENTS.length === 0) configureHardwareForTrack(trk);
 
@@ -1328,7 +1323,7 @@
       document.getElementById('deckSeekVal').textContent = barStr;
 
       const seekSlider = document.getElementById('deckSeekSlider');
-      if (seekSlider && document.activeElement !== seekSlider) {
+      if (seekSlider && !seeking) {
         seekSlider.value = String(barIdx);
       }
     }
@@ -1361,6 +1356,8 @@
     function renderTrackCards() {
       const container = document.getElementById('trackListContainer');
       if (!container) return;
+      const focusables = () => Array.from(container.querySelectorAll('button, a'));
+      const focusIdx = container.contains(document.activeElement) ? focusables().indexOf(document.activeElement) : -1;
       container.innerHTML = EP_TRACKS.map((trk, idx) => {
         const isCurrent = idx === currentTrackIdx;
         const activeThis = isCurrent && isPlaying;
@@ -1376,7 +1373,7 @@
                     <button type="button" onclick="handleTrackClick(${idx})" class="text-left font-mono text-base sm:text-lg font-bold text-white hover:text-plum-300 transition-colors uppercase tracking-wide cursor-pointer">${trk.title}</button>
                     <span class="font-mono text-[10px] text-plum-300 bg-midnight-950 border border-midnight-850 px-2 py-0.5 rounded-sm">${trk.file}</span>
                   </div>
-                  <p class="font-mono text-xs text-plum-200 mt-1">${trk.desc}</p>
+                  ${trk.desc ? `<p class="font-mono text-xs text-plum-200 mt-1">${trk.desc}</p>` : ''}
                 </div>
               </div>
               <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 font-mono text-xs shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-midnight-850">
@@ -1399,6 +1396,7 @@
             </div>
           </div>`;
       }).join('');
+      if (focusIdx >= 0) { const el = focusables()[focusIdx]; if (el) el.focus(); }
     }
 
     window.handleTrackClick = (idx) => {
@@ -1453,6 +1451,12 @@
         seekToBar(parseInt(e.target.value, 10) || 0);
       });
 
+      const seekEl = document.getElementById('deckSeekSlider');
+      seekEl?.addEventListener('pointerdown', () => { seeking = true; });
+      window.addEventListener('pointerup', () => { seeking = false; });
+      window.addEventListener('pointercancel', () => { seeking = false; });
+      seekEl?.addEventListener('change', () => seekEl.blur());
+
       document.getElementById('deckGainSlider')?.addEventListener('input', (e) => {
         masterGainValue = parseFloat(e.target.value);
         document.getElementById('deckGainVal').textContent = `${Math.round(masterGainValue * 100)}%`;
@@ -1462,7 +1466,8 @@
       window.addEventListener('keydown', (e) => {
         if (e.code !== 'Space' || e.ctrlKey || e.metaKey || e.altKey) return;
         const t = e.target;
-        if (t && (['BUTTON', 'INPUT', 'SELECT', 'TEXTAREA', 'A'].includes(t.tagName) || t.isContentEditable)) return;
+        const isRange = t && t.tagName === 'INPUT' && t.type === 'range';
+        if (t && !isRange && (['BUTTON', 'INPUT', 'SELECT', 'TEXTAREA', 'A'].includes(t.tagName) || t.isContentEditable)) return;
         e.preventDefault();
         if (!e.repeat) togglePlayPause();
       });
