@@ -91,7 +91,7 @@
         <div>
           <div class="font-mono text-[10px] uppercase tracking-widest text-gold-400">ALBUM // STUDIES 06–10</div>
           <h1 class="font-mono text-xl sm:text-2xl font-bold text-white uppercase tracking-wider mt-0.5">Cold Water</h1>
-          <p class="font-mono text-xs text-slate-300 mt-1">Nocturnal maritime exotica, Tokyo bossa electronics, and cold-water propulsion — from coral-tide heterodyne theremin and corroded hull sonar to a windswept breakwater elegy.</p>
+          <p class="font-mono text-xs text-slate-300 mt-1">An experimental study by Jose Velazquez pushing the Web Audio API to its limits — bringing the analogue patch techniques and polymetric sequencing from his Voltage & Wave books straight into the browser.</p>
         </div>
         <div class="font-mono text-[10px] text-slate-300 bg-midnight-950 border border-midnight-850 px-3 py-2 rounded-sm shrink-0">
           <div>GEAR: MS-10 · SQ-10 · VC-10</div>
@@ -107,7 +107,7 @@
               <span id="deckStatusLed" class="w-2 h-2 rounded-full bg-slate-600"></span>
               <span id="deckEngineBadge">COLD WATER // TAPE DECK READY</span>
             </div>
-            <h2 id="deckTrackTitle" class="text-base sm:text-xl font-bold text-white uppercase tracking-wide mt-0.5 truncate">01. BIKINI ATOLL (116) · Fmaj7#11</h2>
+            <h2 id="deckTrackTitle" class="text-base sm:text-xl font-bold text-white uppercase tracking-wide mt-0.5 truncate">01. BIKINI ATOLL (116) · Fmaj7#11 LYDIAN</h2>
             <p id="deckMovementLabel" class="text-[11px] text-gold-400 truncate mt-0.5">I. CORAL TIDE · BAR 01/96</p>
           </div>
 
@@ -141,7 +141,7 @@
           </div>
 
           <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between pointer-events-none font-mono text-[10px]">
-            <span id="deckSourceFile" class="bg-midnight-950/85 border border-midnight-850 px-2 py-0.5 rounded-sm text-slate-300">FILE: bikini_atoll_DAW.html</span>
+            <span id="deckSourceFile" class="bg-midnight-950/85 border border-midnight-850 px-2 py-0.5 rounded-sm text-slate-300">FILE: bikini_atoll_cw_DAW.html</span>
             <span id="deckClock" class="bg-midnight-950/85 border border-midnight-850 px-2 py-0.5 rounded-sm text-gold-400 font-bold">00:00.0 / 03:18.6</span>
           </div>
         </div>
@@ -161,7 +161,7 @@
         </div>
       </section>
 
-      <!-- Tracklist (Running Order: Bikini Atoll -> Rust & Brine -> Thousand Knives -> Turbine -> Sea Wall) -->
+      <!-- Tracklist (Running Order: Bikini Atoll [Alt] -> Rust & Brine -> Thousand Knives [Alt] -> Turbine -> Sea Wall) -->
       <section aria-label="Album Tracklist" class="flex flex-col gap-3" id="trackListContainer"></section>
 
       <!-- Spec Footer Note -->
@@ -188,14 +188,14 @@
         study: 'STUDY 06',
         id: 'bikini',
         title: 'Bikini Atoll (116)',
-        file: 'bikini_atoll_DAW.html',
+        file: 'bikini_atoll_cw_DAW.html',
         bpm: 116,
         keyLabel: 'Fmaj7#11 Lydian',
         durationLabel: '03:19',
         accentHex: '#38bdf8',
         accentRgb: '56, 189, 248',
         peakQ: 3.9,
-        desc: '1958 Atomic Age theremin & exotica lounge: aerial heterodyne glides, chromatic bass, log-drum clave, 5/7/11-step SQ-10 kalimba polymeters, and staccato VC-10 horn stabs.',
+        desc: '',
         sections: [
           { startBar: 0,  endBar: 9,  label: 'I. CORAL TIDE' },
           { startBar: 10, endBar: 23, label: 'II. SUNKEN PAGODA' },
@@ -218,7 +218,7 @@
         accentHex: '#fb923c',
         accentRgb: '251, 146, 60',
         peakQ: 6.4,
-        desc: 'Broken-step industrial propulsion: 8th-note C#1 piston pedal answered by jagged G13b9 tritone stabs, 7-step FM sonar pings, and VC-10 pressure valves.',
+        desc: '',
         sections: [
           { startBar: 0,  endBar: 11, label: 'PART I // BULKHEAD' },
           { startBar: 12, endBar: 27, label: 'PART II // 7-STEP SONAR' },
@@ -233,15 +233,15 @@
         num: '03',
         study: 'STUDY 08',
         id: 'thousandknives',
-        title: 'Thousand Knives (118)',
-        file: 'thousandcuts_DAW.html',
+        title: 'The Tide (118)',
+        file: 'thousandcuts_cw_DAW.html',
         bpm: 118,
         keyLabel: 'Gm9 ↔ Bbmaj9',
         durationLabel: '03:15',
         accentHex: '#34d399',
         accentRgb: '52, 211, 153',
         peakQ: 3.4,
-        desc: '1978 Nippon Columbia Tokyo master: velvet bossa-nova pocket, 5/7-step SQ-10 glass marimba & glide, chamber ensemble, and 20-band Tokyo vocoder theme.',
+        desc: '',
         sections: [
           { startBar: 0,  endBar: 15, label: 'I. GINZA RAIN' },
           { startBar: 16, endBar: 31, label: 'II. MARIMBA' },
@@ -264,7 +264,7 @@
         accentHex: '#22d3ee',
         accentRgb: '34, 211, 238',
         peakQ: 7.2,
-        desc: 'Mechanical propulsion: rolling 16th-note MS-10 bassline locked to a 5-step SQ-10 rotor polyrhythm, high-Q Korg35 whistle sweeps, and rhythmic steam vents.',
+        desc: '',
         sections: [
           { startBar: 0,  endBar: 11, label: 'PART I // SPOOL UP' },
           { startBar: 12, endBar: 27, label: 'PART II // 5-STEP ROTOR' },
@@ -287,7 +287,7 @@
         accentHex: '#a78bfa',
         accentRgb: '167, 139, 250',
         peakQ: 5.2,
-        desc: 'Windswept processional closer: 32\' sub-anchor bass, 9-step SQ-10 glass-marimba ostinato, singing fifth-coupled MS-10 horn elegy, and VC-10 surf swells.',
+        desc: '',
         sections: [
           { startBar: 0,  endBar: 7,  label: 'PART I // BREAKWATER' },
           { startBar: 8,  endBar: 23, label: 'PART II // 9-STEP GLASS' },
@@ -335,7 +335,8 @@
       TO:  { f1: 460, f2: 920,  f3: 2320 },
       KYO: { f1: 540, f2: 1740, f3: 2580 },
       BA:  { f1: 760, f2: 1220, f3: 2460 },
-      BI:  { f1: 340, f2: 2100, f3: 2760 }
+      BI:  { f1: 340, f2: 2100, f3: 2760 },
+      WAH: { f1: 780, f2: 1140, f3: 2440 }
     };
 
     function clampFreq(hz) {
@@ -585,7 +586,6 @@
         sat.connect(shelf);
         shelf.connect(vca);
       } else if (id === 'lead') {
-        // Dual-Heterodyne Theremin / Singing Fifth-Horn Lead
         v.osc = src('sine', 440);
         v.osc2 = src('triangle', 440);
         v.osc3 = src('sawtooth', 659.25);
@@ -753,24 +753,21 @@
             { name: 'Bbmaj7#11', root: 34, notes: [62, 64, 65, 69] }
           ];
           chord = exoChords[Math.floor(localBar / 2) % 4];
-          const isMonsoon = (secIdx === 4 && localBar < 12);
+          const isMonsoon = (secIdx === 4 && localBar < 12) || (b === 9 || b === 41 || b === 85);
 
-          if (!isMonsoon) {
-            // Exotica Beguine / Afro-Cuban log-drum clave & bass
+          if (!isMonsoon && b < 95) {
             [0.0, 1.5, 2.0, 3.5].forEach(o => evs.push({ type: 'kick', voice: 'kick', off: o, dur: 0.15, vel: 0.94 }));
             const clave = isOdd ? [1.0, 2.5, 3.5] : [0.0, 0.75, 1.5, 2.5, 3.0];
             clave.forEach((o, i) => evs.push({ type: 'hit', voice: 'snare', off: o, dur: 0.08, vel: i % 2 === 0 ? 0.88 : 0.72 }));
             for (let h = 0; h < 16; h += 2) evs.push({ type: 'hit', voice: 'hat', off: h * 0.25, dur: h % 4 === 2 ? 0.11 : 0.03, vel: h % 4 === 2 ? 0.84 : 0.34 });
 
-            // Chromatic Exotica Bass
             const bPat = isOdd
               ? [[0, 0, 0.75, 240], [1.5, 7, 0.45, 280], [2.0, 11, 0.65, 310], [3.0, 12, 0.45, 340], [3.5, 6, 0.40, 290]]
               : [[0, 0, 0.85, 240], [1.5, 7, 0.45, 280], [2.0, 9, 0.65, 300], [3.0, 11, 0.45, 320], [3.5, 12, 0.40, 350]];
             bPat.forEach(([o, iv, d, c]) => evs.push({ type: 'note', voice: 'bass', off: o, durBeats: d, midi: chord.root + iv, cut: c, peak: c * 2.5, vel: 0.94 }));
           }
 
-          // 5/7/11-Step SQ-10 Kalimba Polymeter
-          if (b >= 6 && !isMonsoon) {
+          if (b >= 6 && !isMonsoon && b < 95) {
             const sqSteps = (secIdx === 2 || secIdx === 3) ? 7 : (secIdx === 5 ? 11 : 5);
             [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5].forEach((o, idx) => {
               const m = chord.notes[((b * 8 + idx) % sqSteps) % chord.notes.length] + 12;
@@ -778,8 +775,7 @@
             });
           }
 
-          // Swooping Dual-Heterodyne Atomic Age Theremin (Aerial Glides & Bird Calls)
-          if (secIdx >= 1 && !isMonsoon) {
+          if (secIdx >= 1 && !isMonsoon && b < 95) {
             const m4 = localBar % 4;
             if (m4 === 0) {
               evs.push({ type: 'lead', voice: 'lead', off: 0.5, durBeats: 1.45, midi: 76, theremin: true, glide: 0.08, cut: 1900, peak: 3200, vel: 0.94 });
@@ -788,18 +784,20 @@
               evs.push({ type: 'lead', voice: 'lead', off: 0.25, durBeats: 1.65, midi: 81, theremin: true, glide: 0.09, cut: 2200, peak: 3600, vel: 0.94 });
               evs.push({ type: 'lead', voice: 'lead', off: 2.25, durBeats: 1.45, midi: 79, theremin: true, glide: 0.08, cut: 2000, peak: 3400, vel: 0.92 });
             } else if (m4 === 2) {
-              // Bird-call trills!
               evs.push({ type: 'lead', voice: 'lead', off: 0.75, durBeats: 0.35, midi: 88, theremin: true, glide: 0.03, cut: 2600, peak: 4200, vel: 0.90 });
               evs.push({ type: 'lead', voice: 'lead', off: 1.25, durBeats: 0.35, midi: 84, theremin: true, glide: 0.03, cut: 2400, peak: 3900, vel: 0.88 });
               evs.push({ type: 'lead', voice: 'lead', off: 2.00, durBeats: 1.75, midi: 83, theremin: true, glide: 0.10, cut: 2300, peak: 3800, vel: 0.96 });
             }
           }
 
-          // Cheeky Staccato VC-10 Formant Horn Stabs
-          if ((secIdx === 3 || secIdx === 5) && isOdd) {
+          if ((secIdx === 3 || secIdx === 5) && isOdd && b < 95) {
             evs.push({ type: 'vc', voice: 'vc', off: 1.0, durBeats: 0.24, chordMidis: [64, 67, 71], syl: SYLLABLES.BA, vel: 0.92 });
             evs.push({ type: 'vc', voice: 'vc', off: 1.5, durBeats: 0.24, chordMidis: [67, 71, 76], syl: SYLLABLES.BI, vel: 0.94 });
             evs.push({ type: 'vc', voice: 'vc', off: 2.75, durBeats: 0.45, chordMidis: [69, 72, 76], syl: SYLLABLES.OH, vel: 0.96 });
+          } else if (b === 95) {
+            evs.push({ type: 'kick', voice: 'kick', off: 0, dur: 0.24, vel: 1 });
+            evs.push({ type: 'lead', voice: 'lead', off: 0, durBeats: 3.5, midi: 84, theremin: true, glide: 0.12, cut: 2200, peak: 3800, vel: 1 });
+            evs.push({ type: 'vc', voice: 'vc', off: 0, durBeats: 3.5, chordMidis: [64, 67, 71], syl: SYLLABLES.WAH, vel: 1 });
           }
         } else if (trk.id === 'rust') {
           // STUDY 07: RUST & BRINE (104 BPM · C# Locrian Broken-Step Industrial)
@@ -809,7 +807,7 @@
           chord = (secIdx === 3 || secIdx === 4) ? rustChords[localBar % 3] : rustChords[b % 2];
           const isDrop = (secIdx === 4 && localBar < 10) || b === 11 || b === 43 || b === 85;
 
-          if (!isDrop) {
+          if (!isDrop && b < 95) {
             (isOdd ? [0, 1.5, 2.5, 3.25] : [0, 0.75, 2.5]).forEach(o => evs.push({ type: 'kick', voice: 'kick', off: o, dur: 0.15, vel: 0.96 }));
             evs.push({ type: 'hit', voice: 'snare', off: 1.0, dur: 0.14, vel: 0.96 });
             evs.push({ type: 'hit', voice: 'snare', off: 3.5, dur: 0.14, vel: 0.94 });
@@ -842,34 +840,35 @@
           const secIdx = trk.sections.findIndex(s => b >= s.startBar && b <= s.endBar);
           const localBar = b - trk.sections[secIdx].startBar;
           const tokyoChords = [
-            { name: 'Gm9',      root: 43, notes: [62, 65, 69, 70] },
-            { name: 'Bbmaj9',   root: 46, notes: [62, 65, 69, 72] },
-            { name: 'Ebmaj7#11',root: 39, notes: [62, 67, 69, 74] },
-            { name: 'D7#9',     root: 38, notes: [60, 65, 66, 69] }
+            { name: 'Gm9',       root: 43, notes: [62, 65, 69, 70] },
+            { name: 'Bbmaj9',    root: 46, notes: [62, 65, 69, 72] },
+            { name: 'Ebmaj7#11', root: 39, notes: [62, 67, 69, 74] },
+            { name: 'D7#9',      root: 38, notes: [60, 65, 66, 69] }
           ];
           chord = tokyoChords[Math.floor(localBar / 2) % 4];
+          const isShibuyaDrop = (secIdx === 4 && localBar < 12) || (b === 15 || b === 47 || b === 79);
 
-          // Velvet Bossa Nova Pocket (1.00, 1.75, 3.00, 3.75 kick + cross-stick bossa clave)
-          [0.0, 1.75, 2.0, 3.75].forEach(o => evs.push({ type: 'kick', voice: 'kick', off: o, dur: 0.14, vel: 0.92 }));
-          const bossaRim = isOdd ? [0.75, 2.0, 3.25] : [0.0, 1.5, 3.0];
-          bossaRim.forEach(o => evs.push({ type: 'hit', voice: 'snare', off: o, dur: 0.08, vel: 0.86 }));
-          for (let h = 0; h < 16; h++) evs.push({ type: 'hit', voice: 'hat', off: h * 0.25, dur: h % 4 === 2 ? 0.10 : 0.028, vel: h % 4 === 2 ? 0.84 : 0.32 });
+          if (!isShibuyaDrop && b < 95) {
+            [0.0, 1.75, 2.0, 3.75].forEach(o => evs.push({ type: 'kick', voice: 'kick', off: o, dur: 0.14, vel: 0.92 }));
+            const bossaRim = isOdd ? [0.75, 2.0, 3.25] : [0.0, 1.5, 3.0];
+            bossaRim.forEach(o => evs.push({ type: 'hit', voice: 'snare', off: o, dur: 0.08, vel: 0.86 }));
+            for (let h = 0; h < 16; h++) evs.push({ type: 'hit', voice: 'hat', off: h * 0.25, dur: h % 4 === 2 ? 0.10 : 0.028, vel: h % 4 === 2 ? 0.84 : 0.32 });
 
-          // Velvet Bossa Root-Fifth Bass
-          [[0.0, 0, 1.45, 260], [1.75, 7, 0.24, 300], [2.0, 7, 1.45, 280], [3.75, 12, 0.24, 320]]
-            .forEach(([o, iv, d, c]) => evs.push({ type: 'note', voice: 'bass', off: o, durBeats: d, midi: chord.root + iv, cut: c, peak: c * 2.4, vel: 0.94 }));
+            [[0.0, 0, 1.45, 260], [1.75, 7, 0.24, 300], [2.0, 7, 1.45, 280], [3.75, 12, 0.24, 320]]
+              .forEach(([o, iv, d, c]) => evs.push({ type: 'note', voice: 'bass', off: o, durBeats: d, midi: chord.root + iv, cut: c, peak: c * 2.4, vel: 0.94 }));
+          }
 
-          // 5/7-Step SQ-10 Glass Marimba
-          if (b >= 16) {
-            const sqSteps = (secIdx === 2 || secIdx === 3) ? 7 : 5;
-            for (let s = 0; s < 8; s++) {
-              const m = chord.notes[((b * 8 + s) % sqSteps) % chord.notes.length] + 12;
-              evs.push({ type: 'note', voice: 'arp', off: s * 0.5, durBeats: 0.20, midi: m, ratio: 2.756, cut: 2400, peak: 3400, vel: 0.82 });
+          if (b >= 16 && b < 95) {
+            const sqSteps = (secIdx === 2 || secIdx === 3 || secIdx === 5) ? 7 : 5;
+            const steps = isShibuyaDrop ? 4 : 8;
+            const stride = isShibuyaDrop ? 1.0 : 0.5;
+            for (let s = 0; s < steps; s++) {
+              const m = chord.notes[((b * steps + s) % sqSteps) % chord.notes.length] + 12;
+              evs.push({ type: 'note', voice: 'arp', off: s * stride, durBeats: 0.20, midi: m, ratio: 2.756, cut: 2400, peak: 3400, vel: 0.82 });
             }
           }
 
-          // Singing Tokyo Chamber / Neon Lead
-          if (secIdx >= 2) {
+          if (secIdx >= 2 && !isShibuyaDrop && b < 95) {
             const m4 = localBar % 4;
             if (m4 === 0) {
               evs.push({ type: 'lead', voice: 'lead', off: 0.5, durBeats: 1.25, midi: 74, fifth: true, cut: 2100, peak: 3500, vel: 0.94 });
@@ -883,10 +882,13 @@
             }
           }
 
-          // 20-Band Tokyo Vocoder Theme
-          if (secIdx >= 4 && !isOdd) {
+          if (secIdx >= 4 && !isOdd && !isShibuyaDrop && b < 95) {
             evs.push({ type: 'vc', voice: 'vc', off: 0.5, durBeats: 0.45, chordMidis: [62, 65, 69], syl: SYLLABLES.TO, vel: 0.90 });
-            evs.push({ type: 'vc', voice: 'vc', off: 1.25, durBeats: 0.85, chordMidis: [65, 69, 74], syl: SYLLABLES.KYO, vel: 0.94 });
+            evs.push({ type: 'vc', voice: 'vc', off: 1.25, durBeats: 1.15, chordMidis: [65, 69, 74], syl: SYLLABLES.KYO, vel: 0.94 });
+          } else if (b === 95) {
+            evs.push({ type: 'kick', voice: 'kick', off: 0, dur: 0.24, vel: 1 });
+            evs.push({ type: 'lead', voice: 'lead', off: 0, durBeats: 3.5, midi: 79, fifth: true, cut: 2400, peak: 4000, vel: 1 });
+            evs.push({ type: 'vc', voice: 'vc', off: 0, durBeats: 3.5, chordMidis: [62, 65, 69], syl: SYLLABLES.KYO, vel: 1 });
           }
         } else if (trk.id === 'turbine') {
           // STUDY 09: TURBINE (132 BPM · G Phrygian Dominant)
