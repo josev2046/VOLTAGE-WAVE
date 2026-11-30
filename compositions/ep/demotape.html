@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="5-track Afro-Electronic EP Demotape for Korg MS-10, SQ-10 &amp; VC-10 by Voltage &amp; Wave.">
+  <meta name="description" content="Late Ferry — Studies 01–05 for Korg MS-10, SQ-10 &amp; VC-10 by Voltage &amp; Wave.">
   <meta name="theme-color" content="#080604">
-  <title>EP DEMOTAPE // LAGOS–DÜSSELDORF PROTOCOL // VOLTAGE &amp; WAVE</title>
+  <title>LATE FERRY — STUDIES 01–05 // VOLTAGE &amp; WAVE</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -67,9 +67,9 @@
           <div>
             <div class="flex items-center gap-2">
               <span class="font-mono font-bold text-white tracking-widest text-sm sm:text-base">VOLTAGE &amp; WAVE</span>
-              <span class="hidden sm:inline-block font-mono text-[10px] text-plum-300 border border-plum-500/40 bg-plum-500/10 px-2 py-0.5 uppercase tracking-widest">EP Demotape</span>
+              <span class="hidden sm:inline-block font-mono text-[10px] text-plum-300 border border-plum-500/40 bg-plum-500/10 px-2 py-0.5 uppercase tracking-widest">Late Ferry</span>
             </div>
-            <p class="font-mono text-[10px] text-emerald-400 uppercase tracking-widest">KORG MS-10 · SQ-10 · VC-10 // KORG35 RE-AMPED PROTOCOL</p>
+            <p class="font-mono text-[10px] text-emerald-400 uppercase tracking-widest">STUDIES 01–05 // KORG MS-10 · SQ-10 · VC-10</p>
           </div>
         </a>
 
@@ -86,26 +86,39 @@
 
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-6">
 
+      <!-- EP Header & Liner Note -->
+      <section class="bg-midnight-900/90 border border-midnight-850 rounded-sm p-4 sm:p-5 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div class="font-mono text-[10px] uppercase tracking-widest text-gold-400">EP // STUDIES 01–05</div>
+          <h1 class="font-mono text-xl sm:text-2xl font-bold text-white uppercase tracking-wider mt-0.5">Late Ferry</h1>
+          <p class="font-mono text-xs text-plum-200 mt-1">A night-time crossing on the water — from evening Afrobeat through deep midnight dub and diesel-engine motorik to early morning light.</p>
+        </div>
+        <div class="font-mono text-[10px] text-plum-300 bg-midnight-950 border border-midnight-850 px-3 py-2 rounded-sm shrink-0">
+          <div>GEAR: MS-10 · SQ-10 · VC-10</div>
+          <div class="text-emerald-400 mt-0.5">FORMAT: 5 × 96-BAR STUDIES</div>
+        </div>
+      </section>
+
       <!-- Master Tape Deck & Live Spectrogram Player -->
-      <section aria-label="EP Master Tape Deck" class="bg-midnight-900/95 border border-plum-500/45 rounded-sm p-4 sm:p-5 shadow-2xl">
+      <section aria-label="EP Tape Deck" class="bg-midnight-900/95 border border-plum-500/45 rounded-sm p-4 sm:p-5 shadow-2xl">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 mb-4 border-b border-midnight-850 font-mono">
           <div class="min-w-0">
             <div class="flex items-center gap-2 text-[10px] uppercase tracking-widest text-gold-400">
               <span id="deckStatusLed" class="w-2 h-2 rounded-full bg-plum-600"></span>
-              <span id="deckEngineBadge">NATIVE KORG35 SYNTHESIS DECK // READY</span>
+              <span id="deckEngineBadge">LATE FERRY // TAPE DECK READY</span>
             </div>
-            <h1 id="deckTrackTitle" class="text-base sm:text-xl font-bold text-white uppercase tracking-wide mt-0.5 truncate">01. SHRINE PROTOCOL (114 BPM · E DORIAN)</h1>
-            <p id="deckMovementLabel" class="text-[11px] text-emerald-400 truncate mt-0.5">I. YABA ROLL CALL · BAR 01/96</p>
+            <h2 id="deckTrackTitle" class="text-base sm:text-xl font-bold text-white uppercase tracking-wide mt-0.5 truncate">01. AFROBEAT (114) · E DORIAN</h2>
+            <p id="deckMovementLabel" class="text-[11px] text-emerald-400 truncate mt-0.5">PART I // BAR 01/96</p>
           </div>
 
           <div class="flex flex-wrap items-center gap-2 shrink-0 text-xs">
             <button type="button" id="deckPrevBtn" aria-label="Previous Track" class="px-2.5 py-2 bg-midnight-950 hover:bg-midnight-850 border border-plum-900 text-plum-200 font-bold rounded-sm cursor-pointer transition-colors">⏮</button>
             <button type="button" id="deckPlayBtn" class="inline-flex items-center gap-1.5 bg-plum-400 hover:bg-plum-300 text-midnight-950 px-4 py-2 font-bold uppercase tracking-wider rounded-sm cursor-pointer transition-all shadow-[0_0_15px_rgba(251,146,60,0.38)]">
-              <span id="deckPlayIcon" aria-hidden="true">▶</span> <span id="deckPlayLabel">Play Track</span>
+              <span id="deckPlayIcon" aria-hidden="true">▶</span> <span id="deckPlayLabel">Play</span>
             </button>
             <button type="button" id="deckStopBtn" class="px-3 py-2 bg-midnight-950 hover:bg-midnight-850 border border-plum-900 text-plum-300 font-bold uppercase rounded-sm cursor-pointer transition-colors disabled:opacity-40" disabled>■ Stop</button>
             <button type="button" id="deckNextBtn" aria-label="Next Track" class="px-2.5 py-2 bg-midnight-950 hover:bg-midnight-850 border border-plum-900 text-plum-200 font-bold rounded-sm cursor-pointer transition-colors">⏭</button>
-            <button type="button" id="deckAutoBtn" aria-pressed="true" title="Automatically advance through all 5 EP tracks" class="px-2.5 py-2 border border-emerald-500/50 bg-emerald-500/15 text-emerald-300 font-bold text-[10px] uppercase tracking-wider rounded-sm cursor-pointer transition-colors">Auto-Next: On</button>
+            <button type="button" id="deckAutoBtn" aria-pressed="true" title="Automatically advance through all 5 studies" class="px-2.5 py-2 border border-emerald-500/50 bg-emerald-500/15 text-emerald-300 font-bold text-[10px] uppercase tracking-wider rounded-sm cursor-pointer transition-colors">Auto-Next: On</button>
           </div>
         </div>
 
@@ -153,15 +166,15 @@
 
       <!-- Spec Footer Note -->
       <section class="bg-midnight-950 border border-midnight-850 rounded-sm px-4 py-3 font-mono text-[11px] text-plum-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <span>ALL 5 FULL 96-BAR DAW SCORES SYNTHESIZED IN REAL TIME — WORKS OFFLINE (FILE://) AND ONLINE.</span>
-        <span class="text-gold-400 font-bold shrink-0">SPACEBAR: PLAY/PAUSE · CLICK PLAY ON ANY TRACK</span>
+        <span>ALL 5 STUDIES SYNTHESIZED IN REAL TIME VIA WEB AUDIO API — NO SAMPLES.</span>
+        <span class="text-gold-400 font-bold shrink-0">SPACEBAR: PLAY/PAUSE · CLICK ANY STUDY TO PLAY</span>
       </section>
 
     </div>
   </main>
 
   <footer class="py-6 text-center border-t border-midnight-850 bg-midnight-950 relative z-20">
-    <p class="font-mono text-xs text-plum-400 uppercase tracking-widest">VOLTAGE &amp; WAVE // EP DEMOTAPE // KORG MS-10 · SQ-10 · VC-10</p>
+    <p class="font-mono text-xs text-plum-400 uppercase tracking-widest">VOLTAGE &amp; WAVE // LATE FERRY — STUDIES 01–05</p>
   </footer>
 
   <script>
@@ -173,7 +186,7 @@
         idx: 0,
         num: '01',
         id: 'shrine',
-        title: 'Shrine Protocol',
+        title: 'Afrobeat (114)',
         file: '1_afrobeat_DAW.html',
         bpm: 114,
         keyLabel: 'E Dorian',
@@ -181,21 +194,21 @@
         accentHex: '#fb923c',
         accentRgb: '251, 146, 60',
         peakQ: 5.0,
-        desc: 'Lagos 1974 Afrobeat: Tony Allen displaced snare/rimshots, 2-bar Em9 ↔ A13 bass ostinato, muted chicken-scratch tenor guitar, growling Korg35 bari-sax, and VC-10 unison brass.',
+        desc: 'Displaced snare/rimshots, 2-bar Em9 ↔ A13 bass ostinato, muted chicken-scratch tenor guitar, low-register bari-sax, and VC-10 unison brass.',
         sections: [
-          { startBar: 0,  endBar: 11, label: 'I. YABA ROLL CALL' },
-          { startBar: 12, endBar: 27, label: 'II. TENOR SCRATCH' },
-          { startBar: 28, endBar: 43, label: 'III. BARI-SAX RIFF' },
-          { startBar: 44, endBar: 59, label: 'IV. HORN UNISON' },
-          { startBar: 60, endBar: 71, label: 'V. TONY ALLEN BREAK' },
-          { startBar: 72, endBar: 95, label: 'VI. SHRINE SHOUT' }
+          { startBar: 0,  endBar: 11, label: 'PART I // INTRO & DRUMS' },
+          { startBar: 12, endBar: 27, label: 'PART II // TENOR GUITAR' },
+          { startBar: 28, endBar: 43, label: 'PART III // BARI-SAX' },
+          { startBar: 44, endBar: 59, label: 'PART IV // UNISON BRASS' },
+          { startBar: 60, endBar: 71, label: 'PART V // DRUM BREAK' },
+          { startBar: 72, endBar: 95, label: 'PART VI // OUTRO' }
         ]
       },
       {
         idx: 1,
         num: '02',
         id: 'dub',
-        title: 'Lagos Midnight Dub',
+        title: 'Midnight Dub (98)',
         file: '3_midnight_dub_DAW.html',
         bpm: 98,
         keyLabel: 'C Dorian',
@@ -203,21 +216,21 @@
         accentHex: '#34d399',
         accentRgb: '52, 211, 153',
         peakQ: 4.6,
-        desc: 'Sub-aquatic Afro-Dub: pillowy 32\' Korg35 sub-bass, half-time one-drop spring rimshots, BBD tape-echo melodica, 5-step offbeat skank chops, and pitch-sweeping dub sirens.',
+        desc: 'Pillowy 32\' sub-bass, half-time one-drop spring rimshots, BBD tape-echo melodica, 5-step offbeat skank chops, and pitch-sweeping sirens.',
         sections: [
-          { startBar: 0,  endBar: 11, label: 'I. BAR BEACH FOG' },
-          { startBar: 12, endBar: 27, label: 'II. MELODICA ECHO' },
-          { startBar: 28, endBar: 43, label: 'III. TUBBY SIREN' },
-          { startBar: 44, endBar: 59, label: 'IV. EKO LAGOON DUB' },
-          { startBar: 60, endBar: 71, label: 'V. BASS & DRUM DROP' },
-          { startBar: 72, endBar: 95, label: 'VI. MIDNIGHT VERSION' }
+          { startBar: 0,  endBar: 11, label: 'PART I // SUB & RIMSHOT' },
+          { startBar: 12, endBar: 27, label: 'PART II // MELODICA ECHO' },
+          { startBar: 28, endBar: 43, label: 'PART III // SIREN' },
+          { startBar: 44, endBar: 59, label: 'PART IV // LAGOON DUB' },
+          { startBar: 60, endBar: 71, label: 'PART V // BASS DROP' },
+          { startBar: 72, endBar: 95, label: 'PART VI // VERSION OUTRO' }
         ]
       },
       {
         idx: 2,
         num: '03',
         id: 'harmattan',
-        title: 'Harmattan Pulse',
+        title: 'Motorik (128)',
         file: '2_afromotorik_DAW.html',
         bpm: 128,
         keyLabel: 'F Phrygian Dom',
@@ -225,21 +238,21 @@
         accentHex: '#fb7185',
         accentRgb: '251, 113, 133',
         peakQ: 5.4,
-        desc: 'Kraut-Afro motorik drive: 128 BPM octave bass, 7-step SQ-10 inharmonic 1:1.414 FM bells, resonant Korg35 desert-wind sweeps, and 20-band VC-10 gated noise percussion.',
+        desc: '128 BPM octave bass, 7-step SQ-10 inharmonic 1:1.414 FM bells, resonant Korg35 filter sweeps, and 20-band VC-10 gated noise percussion.',
         sections: [
-          { startBar: 0,  endBar: 11, label: 'I. SAHARA MOTORIK' },
-          { startBar: 12, endBar: 27, label: 'II. 7-STEP FM BELL' },
-          { startBar: 28, endBar: 43, label: 'III. HARMATTAN WIND' },
-          { startBar: 44, endBar: 59, label: 'IV. PHRYGIAN SHIFT' },
-          { startBar: 60, endBar: 71, label: 'V. VC-10 NOISE MATRIX' },
-          { startBar: 72, endBar: 95, label: 'VI. DÜSSELDORF-LAGOS' }
+          { startBar: 0,  endBar: 11, label: 'PART I // OCTAVE PULSE' },
+          { startBar: 12, endBar: 27, label: 'PART II // 7-STEP FM BELL' },
+          { startBar: 28, endBar: 43, label: 'PART III // FILTER SWEEP' },
+          { startBar: 44, endBar: 59, label: 'PART IV // 3-BAR SHIFT' },
+          { startBar: 60, endBar: 71, label: 'PART V // NOISE MATRIX' },
+          { startBar: 72, endBar: 95, label: 'PART VI // OUTRO' }
         ]
       },
       {
         idx: 3,
         num: '04',
         id: 'ogun',
-        title: 'Ogun Acid',
+        title: 'Acid Clavinet (124)',
         file: '4_acid_clavinet_DAW.html',
         bpm: 124,
         keyLabel: 'D Dorian Acid',
@@ -247,21 +260,21 @@
         accentHex: '#a3e635',
         accentRgb: '163, 230, 53',
         peakQ: 7.4,
-        desc: 'Korg35 squelch & 6/8 Bata-Electro: Peak 7.4 resonant acid bass with octave slides, 9-step SQ-10 acid pings, distorted D Dorian clavinet riffs, and VC-10 3-drum Yoruba Bata formants.',
+        desc: 'Peak 7.4 resonant Korg35 acid bass with octave slides, 9-step SQ-10 acid pings, distorted D Dorian clavinet riffs, and 3-drum Bata formants.',
         sections: [
-          { startBar: 0,  endBar: 11, label: 'I. IRON FORGE' },
-          { startBar: 12, endBar: 27, label: 'II. 9-STEP ACID PING' },
-          { startBar: 28, endBar: 43, label: 'III. BATA TRIO CALL' },
-          { startBar: 44, endBar: 59, label: 'IV. ACID CLAVINET' },
-          { startBar: 60, endBar: 71, label: 'V. RESONANT VACUUM' },
-          { startBar: 72, endBar: 95, label: 'VI. OGUN RITUAL' }
+          { startBar: 0,  endBar: 11, label: 'PART I // ACID BASS' },
+          { startBar: 12, endBar: 27, label: 'PART II // 9-STEP PINGS' },
+          { startBar: 28, endBar: 43, label: 'PART III // BATA TRIO' },
+          { startBar: 44, endBar: 59, label: 'PART IV // CLAVINET' },
+          { startBar: 60, endBar: 71, label: 'PART V // FILTER BREAK' },
+          { startBar: 72, endBar: 95, label: 'PART VI // OUTRO' }
         ]
       },
       {
         idx: 4,
         num: '05',
         id: 'kalakuta',
-        title: 'Kalakuta Exodus',
+        title: 'Break of Day (122)',
         file: '5_sunset_DAW.html',
         bpm: 122,
         keyLabel: 'E Phrygian → Emaj9',
@@ -269,14 +282,14 @@
         accentHex: '#facc15',
         accentRgb: '250, 204, 21',
         peakQ: 6.2,
-        desc: 'Album closer: solo Tony Allen procession, dual-sub Korg35 Phrygian bass, 7/11-step SQ-10 talking balafon, screaming fifth-coupled horn lead, raw Bata drum circle, and Emaj9 Picardy sunrise coda.',
+        desc: 'Solo drum procession, dual-sub Korg35 bass, 7/11-step SQ-10 talking balafon, fifth-coupled horn lead, drum break, and Emaj9 major coda.',
         sections: [
-          { startBar: 0,  endBar: 7,  label: 'I. PROCESSION' },
-          { startBar: 8,  endBar: 23, label: 'II. EXODUS BASS' },
-          { startBar: 24, endBar: 39, label: 'III. 7-STEP BALAFON' },
-          { startBar: 40, endBar: 55, label: 'IV. SCREAMING HORN' },
-          { startBar: 56, endBar: 67, label: 'V. SHRINE DRUM CIRCLE' },
-          { startBar: 68, endBar: 95, label: 'VI. PICARDY SUNRISE' }
+          { startBar: 0,  endBar: 7,  label: 'PART I // PROCESSION' },
+          { startBar: 8,  endBar: 23, label: 'PART II // DUAL-SUB BASS' },
+          { startBar: 24, endBar: 39, label: 'PART III // 7-STEP BALAFON' },
+          { startBar: 40, endBar: 55, label: 'PART IV // FIFTH-HORN LEAD' },
+          { startBar: 56, endBar: 67, label: 'PART V // DRUM BREAK' },
+          { startBar: 68, endBar: 95, label: 'PART VI // MAJOR CODA' }
         ]
       }
     ];
@@ -721,12 +734,11 @@
     }
 
     // =========================================================================
-    // 3. FULL 96-BAR SCORE BUILDERS FOR ALL 5 EP TRACKS
+    // 3. FULL 96-BAR SCORE BUILDERS FOR ALL 5 STUDIES
     // =========================================================================
     function buildEventsForTrack(trk) {
       BAR_EVENTS = [];
       BAR_CHORDS = [];
-      const beatSec = 60 / trk.bpm;
 
       for (let b = 0; b < TOTAL_BARS; b++) {
         const isOdd = (b % 2 === 1);
@@ -734,7 +746,6 @@
         let chord = { name: 'Em9', root: 40, notes: [62, 66, 67, 71] };
 
         if (trk.id === 'shrine') {
-          // TRACK 01: SHRINE PROTOCOL (114 BPM · E Dorian)
           const secIdx = trk.sections.findIndex(s => b >= s.startBar && b <= s.endBar);
           const localBar = b - trk.sections[secIdx].startBar;
           chord = (localBar % 8 === 7 && secIdx > 0)
@@ -790,7 +801,6 @@
             }
           }
         } else if (trk.id === 'dub') {
-          // TRACK 02: LAGOS MIDNIGHT DUB (98 BPM · C Dorian)
           const secIdx = trk.sections.findIndex(s => b >= s.startBar && b <= s.endBar);
           const localBar = b - trk.sections[secIdx].startBar;
           const dubChords = [{ name: 'Cm11', root: 36, notes: [60, 63, 65, 67] }, { name: 'Fm9', root: 41, notes: [60, 63, 67, 68] }, { name: 'G7#9', root: 43, notes: [59, 65, 68, 70] }];
@@ -842,7 +852,6 @@
             }
           }
         } else if (trk.id === 'harmattan') {
-          // TRACK 03: HARMATTAN PULSE (128 BPM · F Phrygian Dominant)
           const secIdx = trk.sections.findIndex(s => b >= s.startBar && b <= s.endBar);
           const localBar = b - trk.sections[secIdx].startBar;
           const phrygChords = [{ name: 'Fm9', root: 41, notes: [60, 63, 67, 68] }, { name: 'Gbmaj7#11', root: 42, notes: [61, 64, 66, 70] }, { name: 'Eb7#9', root: 39, notes: [61, 64, 67, 70] }];
@@ -893,7 +902,6 @@
             evs.push({ type: 'vc', voice: 'vc', off: 3.0, durBeats: 0.55, chordMidis: [65, 68, 72], syl: SYLLABLES.PULSE, vel: 0.98 });
           }
         } else if (trk.id === 'ogun') {
-          // TRACK 04: OGUN ACID (124 BPM · D Dorian / Blues-Acid)
           const secIdx = trk.sections.findIndex(s => b >= s.startBar && b <= s.endBar);
           const localBar = b - trk.sections[secIdx].startBar;
           const acidChords = [{ name: 'Dm9', root: 38, notes: [60, 64, 65, 69] }, { name: 'G13', root: 43, notes: [59, 64, 65, 69] }, { name: 'Bbmaj7#11', root: 34, notes: [62, 64, 65, 69] }];
@@ -937,7 +945,6 @@
             }
           }
         } else {
-          // TRACK 05: KALAKUTA EXODUS (122 BPM · E Phrygian -> Emaj9 Picardy Sunrise)
           const secIdx = trk.sections.findIndex(s => b >= s.startBar && b <= s.endBar);
           const localBar = b - trk.sections[secIdx].startBar;
           const exoChords = [{ name: 'Em9', root: 40, notes: [62, 66, 67, 71] }, { name: 'Fmaj7#11', root: 41, notes: [60, 64, 69, 71] }, { name: 'G13', root: 43, notes: [59, 64, 65, 69] }, { name: 'B7#9', root: 35, notes: [62, 63, 66, 69] }];
@@ -1274,7 +1281,7 @@
                 const binIdx = Math.floor(Math.pow(freqBins.length * 0.52, i / numBars));
                 const v = freqBins[binIdx] / 255;
                 if (v <= 0.01) continue;
-                const barH = v * (hFrac = ch * 0.78);
+                const barH = v * (ch * 0.78);
                 const alpha = 0.25 + v * 0.72;
                 ctx.fillStyle = `rgba(${trk.accentRgb}, ${alpha.toFixed(2)})`;
                 ctx.fillRect(i * barW + 1, ch - barH, Math.max(1, barW - 2), barH);
@@ -1328,11 +1335,11 @@
 
     function updateDeckHeaderUI() {
       const trk = getActiveTrack();
-      document.getElementById('deckTrackTitle').textContent = `${trk.num}. ${trk.title.toUpperCase()} (${trk.bpm} BPM · ${trk.keyLabel.toUpperCase()})`;
+      document.getElementById('deckTrackTitle').textContent = `${trk.num}. ${trk.title.toUpperCase()} · ${trk.keyLabel.toUpperCase()}`;
       document.getElementById('deckSourceFile').textContent = `FILE: ${trk.file}`;
       document.getElementById('deckEngineBadge').textContent = isPlaying
-        ? `PLAYING ${trk.title.toUpperCase()} // KORG35 LIVE ENGINE`
-        : `NATIVE KORG35 SYNTHESIS DECK // READY`;
+        ? `PLAYING STUDY ${trk.num} // ${trk.title.toUpperCase()}`
+        : `LATE FERRY // TAPE DECK READY`;
 
       const playIcon = document.getElementById('deckPlayIcon');
       const playLabel = document.getElementById('deckPlayLabel');
@@ -1345,7 +1352,7 @@
         led.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-ping';
       } else {
         playIcon.textContent = '▶';
-        playLabel.textContent = anchorSongTime > 0 ? 'Resume' : 'Play Track';
+        playLabel.textContent = anchorSongTime > 0 ? 'Resume' : 'Play';
         led.className = 'w-2 h-2 rounded-full bg-plum-600';
       }
       stopBtn.disabled = !isPlaying && anchorSongTime === 0;
