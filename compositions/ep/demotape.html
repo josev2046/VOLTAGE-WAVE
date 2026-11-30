@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="5-track Afro-Electronic EP Demotape for Korg MS-10, SQ-10 &amp; VC-10 by Voltage &amp; Wave.">
+  <meta name="theme-color" content="#080604">
+  <title>EP DEMOTAPE // LAGOS–DÜSSELDORF PROTOCOL // VOLTAGE &amp; WAVE</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script>
+    if (window.tailwind) {
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
+            colors: {
+              gold: { 300: '#fde047', 400: '#facc15', 500: '#eab308', 600: '#ca8a04' },
+              plum: { 200: '#fed7aa', 300: '#fdba74', 400: '#fb923c', 500: '#f97316', 600: '#ea580c', 700: '#c2410c', 900: '#7c2d12', 950: '#431407' },
+              midnight: { 850: '#1b1610', 900: '#110e0a', 950: '#080604' }
+            }
+          }
+        }
+      };
+    }
+  </script>
+  <style>
+    body { background-color: #080604; color: #fefce8; overflow-x: hidden; }
+    .scanlines::before {
+      content: " "; display: block; position: fixed; inset: 0;
+      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.22) 50%),
+                  linear-gradient(90deg, rgba(249, 115, 22, 0.045), rgba(34, 197, 94, 0.015), rgba(250, 204, 21, 0.03));
+      z-index: 50; background-size: 100% 2px, 3px 100%; pointer-events: none; opacity: 0.36;
+    }
+    .bg-synth-grid {
+      background-image: linear-gradient(to right, rgba(249, 115, 22, 0.06) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(34, 197, 94, 0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .glow-text { text-shadow: 0 0 14px rgba(249, 115, 22, 0.72); }
+    button:focus-visible, a:focus-visible { outline: 2px solid #fb923c; outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, ::before, ::after { animation: none !important; transition: none !important; }
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #080604; }
+    ::-webkit-scrollbar-thumb { background: #7c2d12; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #fb923c; }
+  </style>
+</head>
+<body class="antialiased relative selection:bg-plum-400 selection:text-midnight-950 flex flex-col min-h-screen">
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 w-full bg-midnight-950/95 backdrop-blur-md border-b border-midnight-900">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap justify-between items-center py-3 gap-3">
+        <a href="https://voltageandwave.co.uk/compositions/" aria-label="Voltage &amp; Wave compositions" class="flex items-center gap-3 group">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true" class="text-plum-400 w-6 h-6 shrink-0 group-hover:text-gold-400 transition-colors">
+            <path d="M2 12h4v-7h6v14h6v-7h4"/>
+          </svg>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-mono font-bold text-white tracking-widest text-sm sm:text-base">VOLTAGE &amp; WAVE</span>
+              <span class="hidden sm:inline-block font-mono text-[10px] text-plum-300 border border-plum-500/40 bg-plum-500/10 px-2 py-0.5 uppercase tracking-widest">EP Demotape</span>
+            </div>
+            <p class="font-mono text-[10px] text-emerald-400 uppercase tracking-widest">KORG MS-10 · SQ-10 · VC-10 // KORG35 RE-AMPED PROTOCOL</p>
+          </div>
+        </a>
+
+        <div class="flex items-center gap-3 font-mono text-xs">
+          <span class="text-plum-300 border border-midnight-850 bg-midnight-900 px-2.5 py-1 rounded-sm">5 TRACKS · 16:33</span>
+          <a href="../index.html" class="px-3 py-1 bg-midnight-900 hover:bg-midnight-850 border border-plum-900 text-plum-200 hover:text-white uppercase tracking-wider rounded-sm transition-colors">← Archive</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 relative z-10 py-8 sm:py-12">
+    <div class="fixed inset-0 bg-synth-grid pointer-events-none [mask-image:linear-gradient(to_bottom,white,transparent)] -z-10" aria-hidden="true"></div>
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-6">
+
+      <!-- Demotape Spec Sheet -->
+      <section class="bg-midnight-900/90 border border-midnight-850 rounded-sm p-5 sm:p-6 shadow-2xl">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-midnight-850">
+          <div>
+            <div class="flex items-center gap-2 font-mono text-[11px] text-gold-400 uppercase tracking-widest mb-1">
+              <span class="w-2 h-2 rounded-full bg-plum-400"></span>
+              <span>COMPOSITIONS / EP / DEMOTAPE</span>
+            </div>
+            <h1 class="font-mono text-xl sm:text-2xl font-bold text-white tracking-wider uppercase">Afro-Electronic Protocol EP</h1>
+          </div>
+          <div class="font-mono text-[11px] text-plum-300 sm:text-right">
+            <div>ENGINE: WEB AUDIO API (LIVE SYNTHESIS)</div>
+            <div>EXPORT: 24-BIT PCM WAV STEMS</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 font-mono text-xs">
+          <div class="bg-midnight-950 border border-midnight-850 px-3 py-2 rounded-sm">
+            <span class="text-[9px] text-plum-400 block uppercase tracking-widest">Hardware Arsenal</span>
+            <span class="text-white font-bold">MS-10 · SQ-10 · VC-10</span>
+          </div>
+          <div class="bg-midnight-950 border border-midnight-850 px-3 py-2 rounded-sm">
+            <span class="text-[9px] text-plum-400 block uppercase tracking-widest">Saturation Stage</span>
+            <span class="text-plum-300 font-bold">Korg35 OTA Diode Clip</span>
+          </div>
+          <div class="bg-midnight-950 border border-midnight-850 px-3 py-2 rounded-sm">
+            <span class="text-[9px] text-plum-400 block uppercase tracking-widest">Structure</span>
+            <span class="text-white font-bold">5 × 96 Bars (480 Bars)</span>
+          </div>
+          <div class="bg-midnight-950 border border-midnight-850 px-3 py-2 rounded-sm">
+            <span class="text-[9px] text-plum-400 block uppercase tracking-widest">Tempo Range</span>
+            <span class="text-emerald-400 font-bold">98 – 128 BPM</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tracklist -->
+      <section aria-label="EP Tracklist" class="flex flex-col gap-3">
+
+        <!-- Track 01 -->
+        <a href="1_afrobeat_DAW.html" class="group block bg-midnight-900/90 hover:bg-midnight-900 border border-midnight-850 hover:border-plum-400/70 rounded-sm p-4 sm:p-5 transition-all shadow-lg">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-start gap-3.5 min-w-0">
+              <span class="font-mono text-sm font-bold text-plum-400 bg-midnight-950 border border-plum-900 px-2.5 py-1.5 rounded-sm shrink-0">01</span>
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h2 class="font-mono text-base sm:text-lg font-bold text-white group-hover:text-plum-300 transition-colors uppercase tracking-wide">Shrine Protocol</h2>
+                  <span class="font-mono text-[10px] text-plum-300 bg-midnight-950 border border-midnight-850 px-2 py-0.5 rounded-sm">1_afrobeat_DAW.html</span>
+                </div>
+                <p class="font-mono text-xs text-plum-200 mt-1">Lagos 1974 Afrobeat: Tony Allen displaced snare/rimshots, 2-bar Em9 ↔ A13 bass ostinato, muted chicken-scratch tenor guitar, growling Korg35 bari-sax, and VC-10 unison brass.</p>
+              </div>
+            </div>
+            <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 font-mono text-xs shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-midnight-850">
+              <div class="text-right">
+                <span class="text-gold-400 font-bold">114 BPM</span>
+                <span class="text-plum-600 mx-1">·</span>
+                <span class="text-emerald-400">E Dorian</span>
+                <span class="text-plum-600 mx-1">·</span>
+                <span class="text-white">03:22</span>
+              </div>
+              <span class="inline-flex items-center gap-1.5 bg-plum-400 group-hover:bg-plum-300 text-midnight-950 px-3 py-1 font-bold text-[11px] uppercase tracking-wider rounded-sm transition-colors">▶ Launch DAW</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Track 02 -->
+        <a href="2_afromotorik_DAW.html" class="group block bg-midnight-900/90 hover:bg-midnight-900 border border-midnight-850 hover:border-plum-400/70 rounded-sm p-4 sm:p-5 transition-all shadow-lg">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-start gap-3.5 min-w-0">
+              <span class="font-mono text-sm font-bold text-rose-400 bg-midnight-950 border border-rose-900/60 px-2.5 py-1.5 rounded-sm shrink-0">02</span>
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h2 class="font-mono text-base sm:text-lg font-bold text-white group-hover:text-rose-300 transition-colors uppercase tracking-wide">Harmattan Pulse</h2>
+                  <span class="font-mono text-[10px] text-plum-300 bg-midnight-950 border border-midnight-850 px-2 py-0.5 rounded-sm">2_afromotorik_DAW.html</span>
+                </div>
+                <p class="font-mono text-xs text-plum-200 mt-1">Kraut-Afro motorik drive: 128 BPM octave bass, 7-step SQ-10 inharmonic 1:1.414 FM bells, resonant Korg35 desert-wind sweeps, and 20-band VC-10 gated noise percussion.</p>
+              </div>
+            </div>
+            <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 font-mono text-xs shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-midnight-850">
+              <div class="text-right">
+                <span class="text-gold-400 font-bold">128 BPM</span>
+                <span class="text-plum-600 mx-1">·</span>
+                <span class="text-rose-400">F Phrygian Dom</span>
+                <span class="text-plum-600 mx-1">·</span>
+                <span class="text-white">03:00</span>
+              </div>
+              <span class="inline-flex items-center gap-1.5 bg-plum-400 group-hover:bg-plum-300 text-midnight-950 px-3 py-1 font-bold text-[11px] uppercase tracking-wider rounded-sm transition-colors">▶ Launch DAW</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Track 03 -->
+        <a href="3_midnight_dub_DAW.html" class="group block bg-midnight-900/90 hover:bg-midnight-900 border border-midnight-850 hover:border-plum-400/70 rounded-sm p-4 sm:p-5 transition-all shadow-lg">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-start gap-3.5 min-w-0">
+              <span class="font-mono text-sm font-bold text-emerald-400 bg-midnight-950 border border-emerald-900/60 px-2.5 py-1.5 rounded-sm shrink-0">03</span>
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h2 class="font-mono text-base sm:text-lg font-bold text-white group-hover:text-emerald-300 transition-colors uppercase tracking-wide">Lagos Midnight Dub</h2>
+                  <span class="font-mono text-[10px] text-plum-300 bg-midnight-950 border border-midnight-850 px-2 py-0.5 rounded-sm">3_midnight_dub_DAW.html</span>
+                </div>
+                <p class="font-mono text-xs text-plum-200 mt-1">Sub-aquatic Afro-Dub: pillowy 32' Korg35 sub-bass, half-time one-drop spring rimshots, BBD tape-echo melodica, 5-step offbeat skank chops, and pitch-sweeping dub sirens.</p>
+              </div>
+            </div>
+            <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 font-mono text-xs shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-midnight-850">
+              <div class="text-right">
+                <span class="text-gold-400 font-bold">98 BPM</span>
+                <span class="text-plum-600 mx-1">·</span>
+                <span class="text-emerald-400">C Dorian</span>
+                <span class="text-plum-600 mx-1">·</span>
+                <span class="text-white">03:55</span>
+              </div>
+              <span class="inline-flex items-center gap-1.5 bg-plum-400 group-hover:bg-plum-300 text-midnight-950 px-3 py-1 font-bold text-[11px] uppercase tracking-wider rounded-sm transition-colors">▶ Launch DAW</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Track 04 -->
+        <a href="4_acid_clavinet_DAW.html" class="group block bg-midnight-900/90 hover:bg-midnight-900 border border-midnight-850 hover:border-plum-400/70 rounded-sm p-4 sm:p-5 transition-all shadow-lg">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-start gap-3.5 min-w-0">
+              <span class="font-mono text-sm font-bold text-lime-400 bg-midnight-950 border border-lime-900/60 px-2.5 py-1.5 rounded-sm shrink-0">04</span>
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h2 class="font-mono text-base sm:text-lg font-bold text-white group-hover:text-lime-300 transition-colors uppercase tracking-wide">Ogun Acid</h2>
+                  <span class="font-mono text-[10px] text-plum-300 bg-midnight-950 border border-midnight-850 px-2 py-0.5 rounded-sm">4_acid_clavinet_DAW.html</span>
+                </div>
+                <p class="font-mono text-xs text-plum-200 mt-1">Korg35 squelch &amp; 6/8 Bata-Electro: Peak 7.4 resonant acid bass with octave slides, 9-step SQ-10 acid pings, distorted D Dorian clavinet riffs, and VC-10 3-drum Yoruba Bata formants.</p>
+              </div>
+            </div>
+            <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 font-mono text-xs shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-midnight-850">
+              <div class="text-right">
+                <span class="text-gold-400 font-bold">124 BPM</span>
+                <span class="text-plum-600 mx-1">·</span>
+                <span class="text-lime-400">D Dorian Acid</span>
+                <span class="text-plum-600 mx-1">·</span>
+                <span class="text-white">03:06</span>
+              </div>
+              <span class="inline-flex items-center gap-1.5 bg-plum-400 group-hover:bg-plum-300 text-midnight-950 px-3 py-1 font-bold text-[11px] uppercase tracking-wider rounded-sm transition-colors">▶ Launch DAW</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Track 05 -->
+        <a href="5_sunset_DAW.html" class="group block bg-midnight-900/90 hover:bg-midnight-900 border border-midnight-850 hover:border-plum-400/70 rounded-sm p-4 sm:p-5 transition-all shadow-lg">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-start gap-3.5 min-w-0">
+              <span class="font-mono text-sm font-bold text-gold-400 bg-midnight-950 border border-gold-900/60 px-2.5 py-1.5 rounded-sm shrink-0">05</span>
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h2 class="font-mono text-base sm:text-lg font-bold text-white group-hover:text-gold-300 transition-colors uppercase tracking-wide">Kalakuta Exodus</h2>
+                  <span class="font-mono text-[10px] text-plum-300 bg-midnight-950 border border-midnight-850 px-2 py-0.5 rounded-sm">5_sunset_DAW.html</span>
+                </div>
+                <p class="font-mono text-xs text-plum-200 mt-1">Album closer: solo Tony Allen procession, dual-sub Korg35 Phrygian bass, 7/11-step SQ-10 talking balafon, screaming fifth-coupled horn lead, raw Bata drum circle, and Emaj9 Picardy sunrise coda.</p>
+              </div>
+            </div>
+            <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 font-mono text-xs shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-midnight-850">
+              <div class="text-right">
+                <span class="text-gold-400 font-bold">122 BPM</span>
+                <span class="text-plum-600 mx-1">·</span>
+                <span class="text-gold-300">E Phrygian → Emaj9</span>
+                <span class="text-plum-600 mx-1">·</span>
+                <span class="text-white">03:09</span>
+              </div>
+              <span class="inline-flex items-center gap-1.5 bg-plum-400 group-hover:bg-plum-300 text-midnight-950 px-3 py-1 font-bold text-[11px] uppercase tracking-wider rounded-sm transition-colors">▶ Launch DAW</span>
+            </div>
+          </div>
+        </a>
+
+      </section>
+
+      <!-- Technical Footnote -->
+      <section class="bg-midnight-950 border border-midnight-850 rounded-sm px-4 py-3 font-mono text-[11px] text-plum-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <span>ALL TRACKS SYNTHESIZED IN REAL TIME VIA BROWSER WEB AUDIO API — ZERO PRE-RECORDED SAMPLES.</span>
+        <span class="text-gold-400 font-bold shrink-0">SPACEBAR: PLAY/PAUSE IN DAW</span>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="py-6 text-center border-t border-midnight-850 bg-midnight-950 relative z-20">
+    <p class="font-mono text-xs text-plum-400 uppercase tracking-widest">VOLTAGE &amp; WAVE // EP DEMOTAPE // KORG MS-10 · SQ-10 · VC-10</p>
+  </footer>
+</body>
+</html>
