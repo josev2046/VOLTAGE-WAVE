@@ -326,6 +326,14 @@
           <input id="grainSlider" type="range" min="0" max="100" step="1" value="65" class="vw-slider w-full my-1.5">
         </div>
 
+        <div class="flex flex-col gap-1.5">
+          <div class="flex justify-between text-[10px] text-slateui-400 uppercase tracking-wider">
+            <span>Groove Emboss</span>
+            <span id="embossVal" class="text-jade-400 font-bold">70%</span>
+          </div>
+          <input id="embossSlider" type="range" min="0" max="100" step="1" value="70" class="vw-slider w-full my-1.5">
+        </div>
+
         <div class="flex flex-col gap-1">
           <label for="exportBgSelect" class="text-[10px] text-slateui-400 uppercase tracking-wider">Export Framing</label>
           <select id="exportBgSelect" class="bg-midnight-950 border border-slateui-700 focus:border-jade-500 rounded px-3 py-2 text-white outline-none">
@@ -402,171 +410,126 @@
       copyrightLabel: 'Voltage & Wave',
       copyrightYear: '2026',
       grain: 0.65,
+      emboss: 0.70,
       exportMode: 'square', // 'square' | 'transparent'
       syncColors: false
     };
 
     // =========================================================================
-    // 2. PROCEDURAL MATTE PAPER GRAIN & PULP FIBRE TEXTURE (DUAL-LAYER CACHE)
+    // 2. PROCEDURAL MATTE CARDSTOCK & TRACKED TEXT HELPERS
     // =========================================================================
-    let cachedPaperLayers = null;
+    let cachedPaperPatterns = null;
 
     function getPaperTexturePatterns(ctx) {
-      if (cachedPaperLayers) return cachedPaperLayers;
-      const tileSize = 512;
+      if (cachedPaperPatterns) return cachedPaperPatterns;
+      try {
+        const tileSize = 512;
 
-      // Layer 1: Dark organic pulp grain & micro-pits (for multiply pass on bright colours)
-      const darkTile = document.createElement('canvas');
-      darkTile.width = tileSize;
-      darkTile.height = tileSize;
-      const dctx = darkTile.getContext('2d');
-      const dImg = dctx.createImageData(tileSize, tileSize);
-      const dData = dImg.data;
+        // Pass 1: Multiply pattern (dark organic mottling & micro-pores)
+        const darkCanvas = document.createElement('canvas');
+        darkCanvas.width = tileSize;
+        darkCanvas.height = tileSize;
+        const dCtx = darkCanvas.getContext('2d');
+        const dImg = dCtx.createImageData(tileSize, tileSize);
+        const dData = dImg.data;
 
-      // Layer 2: Light matte paper tooth & cellulose flecks (for screen pass on dark charcoal black)
-      const lightTile = document.createElement('canvas');
-      lightTile.width = tileSize;
-      lightTile.height = tileSize;
-      const lctx = lightTile.getContext('2d');
-      const lImg = lctx.createImageData(tileSize, tileSize);
-      const lData = lImg.data;
+        // Pass 2: Screen pattern (light paper tooth & cellulose fibres)
+        const lightCanvas = document.createElement('canvas');
+        lightCanvas.width = tileSize;
+        lightCanvas.height = tileSize;
+        const lCtx = lightCanvas.getContext('2d');
+        const lImg = lCtx.createImageData(tileSize, tileSize);
+        const lData = lImg.data;
 
-      let seed = 1978045;
-      const rand = () => {
-        seed = (seed * 1664525 + 1013904223) >>> 0;
-        return seed / 4294967296;
-      };
+        for (let y = 0; y < tileSize; y++) {
+          for (let x = 0; x < tileSize; x++) {
+            const idx = (y * tileSize + x) * 4;
+            const n1 = Math.random();
+            const mottle = (Math.sin(x * 0.045) * Math.cos(y * 0.045) + 1) * 0.5;
 
-      // Coarse organic paper mottling grid (16x16 bilinear field for authentic uncoated cardstock tooth)
-      const gridDim = 16;
-      const mottleGrid = new Float32Array(gridDim * gridDim);
-      for (let g = 0; g < mottleGrid.length; g++) mottleGrid[g] = rand();
+            // Multiply map: mostly pure white (255) with subtle grey pores (215-255)
+            const darkShade = Math.round(234 + (n1 - 0.5) * 26 - mottle * 10);
+            dData[idx] = darkShade;
+            dData[idx + 1] = darkShade;
+            dData[idx + 2] = darkShade;
+            dData[idx + 3] = 255;
 
-      const sampleMottle = (x, y) => {
-        const gx = (x / tileSize) * gridDim;
-        const gy = (y / tileSize) * gridDim;
-        const x0 = Math.floor(gx) % gridDim;
-        const y0 = Math.floor(gy) % gridDim;
-        const x1 = (x0 + 1) % gridDim;
-        const y1 = (y0 + 1) % gridDim;
-        const fx = gx - Math.floor(gx);
-        const fy = gy - Math.floor(gy);
-        const sx = fx * fx * (3 - 2 * fx);
-        const sy = fy * fy * (3 - 2 * fy);
-        const top = mottleGrid[y0 * gridDim + x0] * (1 - sx) + mottleGrid[y0 * gridDim + x1] * sx;
-        const bot = mottleGrid[y1 * gridDim + x0] * (1 - sx) + mottleGrid[y1 * gridDim + x1] * sx;
-        return top * (1 - sy) + bot * sy;
-      };
-
-      for (let y = 0; y < tileSize; y++) {
-        for (let x = 0; x < tileSize; x++) {
-          const i = (y * tileSize + x) * 4;
-          const mottle = sampleMottle(x, y);
-          const fine = (rand() + rand() + rand()) / 3;
-          const grain = mottle * 0.42 + fine * 0.58;
-
-          // Multiply layer: carves matte paper pores & subtle pulp speckles on coloured cardstock
-          const shade = Math.max(158, Math.min(255, Math.round(255 - Math.pow(Math.max(0, 0.57 - grain), 1.3) * 205)));
-          dData[i] = shade;
-          dData[i + 1] = shade;
-          dData[i + 2] = shade;
-          dData[i + 3] = 255;
-
-          // Screen layer: illuminates matte paper tooth & fibres on #1E1E1E black stock
-          const highlight = grain > 0.51 ? Math.min(92, Math.round(Math.pow((grain - 0.51) / 0.49, 1.4) * 78)) : 0;
-          lData[i] = highlight;
-          lData[i + 1] = Math.round(highlight * 0.98);
-          lData[i + 2] = Math.round(highlight * 0.93);
-          lData[i + 3] = 255;
-        }
-      }
-
-      dctx.putImageData(dImg, 0, 0);
-      lctx.putImageData(lImg, 0, 0);
-
-      // Draw fine organic cellulose fibres and micro-specks across both tiles (wrapped at edges)
-      for (let f = 0; f < 520; f++) {
-        const fx = rand() * tileSize;
-        const fy = rand() * tileSize;
-        const len = 2.5 + rand() * 8.5;
-        const ang = rand() * Math.PI * 2;
-        const curve = (rand() - 0.5) * 3.2;
-        const isLightFibre = rand() > 0.48;
-        const alpha = 0.045 + rand() * 0.075;
-
-        const targetCtx = isLightFibre ? lctx : dctx;
-        targetCtx.strokeStyle = isLightFibre
-          ? `rgba(235, 232, 224, ${alpha})`
-          : `rgba(22, 18, 16, ${alpha * 1.3})`;
-        targetCtx.lineWidth = 0.55 + rand() * 0.65;
-
-        for (const ox of [-tileSize, 0, tileSize]) {
-          for (const oy of [-tileSize, 0, tileSize]) {
-            const sx = fx + ox;
-            const sy = fy + oy;
-            if (sx < -20 || sx > tileSize + 20 || sy < -20 || sy > tileSize + 20) continue;
-            targetCtx.beginPath();
-            targetCtx.moveTo(sx, sy);
-            targetCtx.quadraticCurveTo(
-              sx + Math.cos(ang) * (len * 0.5) - Math.sin(ang) * curve,
-              sy + Math.sin(ang) * (len * 0.5) + Math.cos(ang) * curve,
-              sx + Math.cos(ang) * len,
-              sy + Math.sin(ang) * len
-            );
-            targetCtx.stroke();
+            // Screen map: mostly pure black (0) with faint matte tooth (0-26)
+            const lightShade = n1 > 0.72 ? Math.round((n1 - 0.72) * 85) : 0;
+            lData[idx] = lightShade;
+            lData[idx + 1] = lightShade;
+            lData[idx + 2] = lightShade;
+            lData[idx + 3] = 255;
           }
         }
-      }
+        dCtx.putImageData(dImg, 0, 0);
+        lCtx.putImageData(lImg, 0, 0);
 
-      // Subtle tiny pulp flecks matching uncoated cardstock spots in shreds.jpg
-      for (let s = 0; s < 140; s++) {
-        const sx = rand() * tileSize;
-        const sy = rand() * tileSize;
-        const r = 0.5 + rand() * 1.1;
-        dctx.fillStyle = `rgba(35, 20, 15, ${0.06 + rand() * 0.09})`;
-        for (const ox of [-tileSize, 0, tileSize]) {
-          for (const oy of [-tileSize, 0, tileSize]) {
-            if (sx + ox < -5 || sx + ox > tileSize + 5 || sy + oy < -5 || sy + oy > tileSize + 5) continue;
-            dctx.beginPath();
-            dctx.arc(sx + ox, sy + oy, r, 0, Math.PI * 2);
-            dctx.fill();
-          }
+        // Add subtle organic cellulose fibres
+        for (let i = 0; i < 160; i++) {
+          const fx = Math.random() * tileSize;
+          const fy = Math.random() * tileSize;
+          const angle = Math.random() * Math.PI * 2;
+          const len = 6 + Math.random() * 14;
+          const cx1 = fx + Math.cos(angle + 0.4) * (len * 0.5);
+          const cy1 = fy + Math.sin(angle + 0.4) * (len * 0.5);
+          const ex = fx + Math.cos(angle) * len;
+          const ey = fy + Math.sin(angle) * len;
+
+          lCtx.beginPath();
+          lCtx.moveTo(fx, fy);
+          lCtx.quadraticCurveTo(cx1, cy1, ex, ey);
+          lCtx.lineWidth = 0.75;
+          lCtx.strokeStyle = 'rgba(255, 255, 255, 0.09)';
+          lCtx.stroke();
+
+          dCtx.beginPath();
+          dCtx.moveTo(fx + 2, fy + 2);
+          dCtx.quadraticCurveTo(cx1 + 2, cy1 + 2, ex + 2, ey + 2);
+          dCtx.lineWidth = 0.75;
+          dCtx.strokeStyle = 'rgba(180, 180, 180, 0.18)';
+          dCtx.stroke();
         }
-      }
 
-      cachedPaperLayers = {
-        darkPattern: ctx.createPattern(darkTile, 'repeat'),
-        lightPattern: ctx.createPattern(lightTile, 'repeat')
-      };
-      return cachedPaperLayers;
+        cachedPaperPatterns = {
+          darkPattern: ctx.createPattern(darkCanvas, 'repeat'),
+          lightPattern: ctx.createPattern(lightCanvas, 'repeat')
+        };
+        return cachedPaperPatterns;
+      } catch (e) {
+        return null;
+      }
     }
 
-    // =========================================================================
-    // 3. HIGH-PRECISION VINYL LABEL RENDERER (LIKE-FOR-LIKE TO SHREDS.JPG)
-    // =========================================================================
-    function drawTrackedCenteredText(ctx, text, cx, y, letterSpacingPx) {
+    function measureTrackedTextWidth(ctx, text, tracking = 0) {
+      if (!text) return 0;
       const chars = Array.from(text);
-      if (chars.length === 0) return;
-      const widths = chars.map(ch => ctx.measureText(ch).width);
-      const totalWidth = widths.reduce((sum, w) => sum + w, 0) + letterSpacingPx * Math.max(0, chars.length - 1);
-      let cursorX = cx - totalWidth / 2;
+      let total = 0;
+      for (let i = 0; i < chars.length; i++) {
+        total += ctx.measureText(chars[i]).width;
+        if (i < chars.length - 1) total += tracking;
+      }
+      return total;
+    }
+
+    function drawTrackedCenteredText(ctx, text, centerX, baselineY, tracking = 0) {
+      if (!text) return;
+      const chars = Array.from(text);
+      const totalWidth = measureTrackedTextWidth(ctx, text, tracking);
       ctx.save();
       ctx.textAlign = 'left';
       ctx.textBaseline = 'middle';
+      let cursorX = centerX - totalWidth / 2;
       for (let i = 0; i < chars.length; i++) {
-        ctx.fillText(chars[i], cursorX, y);
-        cursorX += widths[i] + letterSpacingPx;
+        ctx.fillText(chars[i], cursorX, baselineY);
+        cursorX += ctx.measureText(chars[i]).width + tracking;
       }
       ctx.restore();
     }
 
-    function measureTrackedTextWidth(ctx, text, letterSpacingPx) {
-      const chars = Array.from(text);
-      if (chars.length === 0) return 0;
-      const widths = chars.map(ch => ctx.measureText(ch).width);
-      return widths.reduce((sum, w) => sum + w, 0) + letterSpacingPx * Math.max(0, chars.length - 1);
-    }
-
+    // =========================================================================
+    // 3. CORE CANVAS RENDERER
+    // =========================================================================
     function renderLabelToCanvas(canvas, sideData, options = {}) {
       const size = options.size || 1024;
       const scale = size / 2048; // All coordinates below calibrated to 2048x2048 master reference
@@ -604,30 +567,94 @@
       ctx.fillStyle = sideData.bg;
       ctx.fillRect(0, 0, size, size);
 
-      // Subtle tonal ring fill inside the debossed inner groove (matches pressed vinyl center)
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(cx, cy, pressRingRadius, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(0, 0, 0, 0.03)';
-      ctx.fill();
-      ctx.restore();
+      // 3. Physical Die-Stamped Concentric Pressing Ring Emboss / Deboss Simulation
+      const emb = state.emboss;
+      if (emb > 0.005) {
+        // Compute relative luminance of cardstock to balance specular highlights on dark vs. bright paper
+        const hex = sideData.bg.replace('#', '');
+        const r = parseInt(hex.substring(0, 2), 16) || 30;
+        const g = parseInt(hex.substring(2, 4), 16) || 30;
+        const b = parseInt(hex.substring(4, 6), 16) || 30;
+        const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+        const lightBoost = lum < 0.25 ? 0.65 : 1.0;
 
-      // 3. Recessed Inner Pressing Ring (3D debossed paper groove matching shreds.jpg)
-      ctx.save();
-      // Soft dark inner-top shadow crescent
-      ctx.beginPath();
-      ctx.arc(cx, cy + 1.5 * scale, pressRingRadius, 0, Math.PI * 2);
-      ctx.lineWidth = Math.max(1.5, 3.5 * scale);
-      ctx.strokeStyle = 'rgba(0, 0, 0, 0.32)';
-      ctx.stroke();
+        ctx.save();
 
-      // Delicate paper-edge highlight crescent
-      ctx.beginPath();
-      ctx.arc(cx, cy - 1.5 * scale, pressRingRadius, 0, Math.PI * 2);
-      ctx.lineWidth = Math.max(1.2, 2.5 * scale);
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
-      ctx.stroke();
-      ctx.restore();
+        // A. Subtle depressed center disc tone inside the pressing groove
+        ctx.beginPath();
+        ctx.arc(cx, cy, pressRingRadius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(0, 0, 0, ${(0.045 * emb).toFixed(3)})`;
+        ctx.fill();
+
+        // B. Outer bevel lip (R_ring to R_ring + 10px): top-left raised paper shoulder catching light
+        const outerBevel = ctx.createLinearGradient(
+          cx - pressRingRadius * 0.85,
+          cy - pressRingRadius * 0.85,
+          cx + pressRingRadius * 0.85,
+          cy + pressRingRadius * 0.85
+        );
+        outerBevel.addColorStop(0, `rgba(255, 255, 255, ${(0.24 * emb * lightBoost).toFixed(3)})`);
+        outerBevel.addColorStop(0.45, 'rgba(255, 255, 255, 0)');
+        outerBevel.addColorStop(0.65, 'rgba(0, 0, 0, 0)');
+        outerBevel.addColorStop(1, `rgba(0, 0, 0, ${(0.22 * emb).toFixed(3)})`);
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, pressRingRadius + 4.5 * scale, 0, Math.PI * 2);
+        ctx.lineWidth = Math.max(2, 9 * scale);
+        ctx.strokeStyle = outerBevel;
+        ctx.stroke();
+
+        // C. Inner raised plateau slope (R_ring - 12px to R_ring): central spindle island rising back up
+        const innerPlateau = ctx.createLinearGradient(
+          cx - pressRingRadius * 0.8,
+          cy - pressRingRadius * 0.8,
+          cx + pressRingRadius * 0.8,
+          cy + pressRingRadius * 0.8
+        );
+        innerPlateau.addColorStop(0, `rgba(0, 0, 0, ${(0.24 * emb).toFixed(3)})`);
+        innerPlateau.addColorStop(0.42, 'rgba(0, 0, 0, 0)');
+        innerPlateau.addColorStop(0.58, 'rgba(255, 255, 255, 0)');
+        innerPlateau.addColorStop(1, `rgba(255, 255, 255, ${(0.26 * emb * lightBoost).toFixed(3)})`);
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, pressRingRadius - 6 * scale, 0, Math.PI * 2);
+        ctx.lineWidth = Math.max(2.5, 12 * scale);
+        ctx.strokeStyle = innerPlateau;
+        ctx.stroke();
+
+        // D. Crisp stamped trench core (R_ring): directional upper-left trench shadow + lower-right rim catch
+        const trenchGrad = ctx.createLinearGradient(
+          cx - pressRingRadius * 0.75,
+          cy - pressRingRadius * 0.75,
+          cx + pressRingRadius * 0.75,
+          cy + pressRingRadius * 0.75
+        );
+        trenchGrad.addColorStop(0, `rgba(0, 0, 0, ${(0.62 * emb).toFixed(3)})`);
+        trenchGrad.addColorStop(0.48, `rgba(0, 0, 0, ${(0.28 * emb).toFixed(3)})`);
+        trenchGrad.addColorStop(0.54, `rgba(255, 255, 255, ${(0.14 * emb * lightBoost).toFixed(3)})`);
+        trenchGrad.addColorStop(1, `rgba(255, 255, 255, ${(0.34 * emb * lightBoost).toFixed(3)})`);
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, pressRingRadius, 0, Math.PI * 2);
+        ctx.lineWidth = Math.max(1.5, 3.6 * scale);
+        ctx.strokeStyle = trenchGrad;
+        ctx.stroke();
+
+        // E. Fine offset micro-creases for tactile die-cut sharpness (matching shreds.jpg rim)
+        ctx.beginPath();
+        ctx.arc(cx + 1.4 * scale, cy + 1.4 * scale, pressRingRadius - 1.5 * scale, Math.PI * 0.65, Math.PI * 1.85);
+        ctx.lineWidth = Math.max(1, 2.0 * scale);
+        ctx.strokeStyle = `rgba(0, 0, 0, ${(0.36 * emb).toFixed(3)})`;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(cx - 1.4 * scale, cy - 1.4 * scale, pressRingRadius - 1.5 * scale, -Math.PI * 0.35, Math.PI * 0.85);
+        ctx.lineWidth = Math.max(1, 2.0 * scale);
+        ctx.strokeStyle = `rgba(255, 255, 255, ${(0.24 * emb * lightBoost).toFixed(3)})`;
+        ctx.stroke();
+
+        ctx.restore();
+      }
 
       // 4. Typography (Like-for-Like Neo-Grotesque Weights, Sizes & Coordinates)
       ctx.fillStyle = sideData.fg;
@@ -1046,6 +1073,12 @@
         const val = parseInt(e.target.value, 10);
         state.grain = val / 100;
         document.getElementById('grainVal').textContent = `${val}%`;
+        renderAll();
+      });
+      document.getElementById('embossSlider').addEventListener('input', e => {
+        const val = parseInt(e.target.value, 10);
+        state.emboss = val / 100;
+        document.getElementById('embossVal').textContent = `${val}%`;
         renderAll();
       });
       document.getElementById('exportBgSelect').addEventListener('change', e => { state.exportMode = e.target.value; renderAll(); });
