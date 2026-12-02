@@ -7,7 +7,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@700;800&family=Work+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     if (window.tailwind) {
       tailwind.config = {
@@ -155,13 +155,13 @@
         <div class="flex items-center justify-between font-mono text-xs">
           <div class="flex items-center gap-2">
             <span class="px-2 py-0.5 rounded bg-jade-500/15 border border-jade-500/40 text-jade-400 font-bold">SIDE A</span>
-            <span id="previewMetaA" class="text-slateui-400 truncate">DD-001 · 3:22</span>
+            <span id="previewMetaA" class="text-slateui-400 truncate">DD-009 · 3:41</span>
           </div>
           <button type="button" id="dlSideABtn" class="px-3 py-1.5 rounded bg-midnight-950 hover:bg-midnight-850 border border-jade-500/50 text-jade-400 font-bold uppercase tracking-wider cursor-pointer transition-colors">
             ↓ Save Side A PNG
           </button>
         </div>
-        <div id="previewFrameA" class="relative w-full aspect-square max-w-[520px] mx-auto rounded-md overflow-hidden border border-midnight-850 shadow-inner bg-[#1e1e1e]">
+        <div id="previewFrameA" class="relative w-full aspect-square max-w-[520px] mx-auto rounded-md overflow-hidden border border-midnight-850 shadow-inner bg-[#1a1a1a]">
           <canvas id="canvasA" class="w-full h-full block"></canvas>
         </div>
       </div>
@@ -171,13 +171,13 @@
         <div class="flex items-center justify-between font-mono text-xs">
           <div class="flex items-center gap-2">
             <span class="px-2 py-0.5 rounded bg-jade-500/15 border border-jade-500/40 text-jade-400 font-bold">SIDE B</span>
-            <span id="previewMetaB" class="text-slateui-400 truncate">DD-002 · 3:06</span>
+            <span id="previewMetaB" class="text-slateui-400 truncate">DD-010 · 3:22</span>
           </div>
           <button type="button" id="dlSideBBtn" class="px-3 py-1.5 rounded bg-midnight-950 hover:bg-midnight-850 border border-jade-500/50 text-jade-400 font-bold uppercase tracking-wider cursor-pointer transition-colors">
             ↓ Save Side B PNG
           </button>
         </div>
-        <div id="previewFrameB" class="relative w-full aspect-square max-w-[520px] mx-auto rounded-md overflow-hidden border border-midnight-850 shadow-inner bg-[#1e1e1e]">
+        <div id="previewFrameB" class="relative w-full aspect-square max-w-[520px] mx-auto rounded-md overflow-hidden border border-midnight-850 shadow-inner bg-[#1a1a1a]">
           <canvas id="canvasB" class="w-full h-full block"></canvas>
         </div>
       </div>
@@ -197,15 +197,15 @@
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 font-mono text-xs">
           <div class="sm:col-span-6 flex flex-col gap-1">
             <label for="titleA" class="text-[10px] text-slateui-400 uppercase tracking-wider">Track Title</label>
-            <input id="titleA" type="text" value="Lagos" maxlength="36" class="bg-midnight-950 border border-slateui-700 focus:border-jade-500 rounded px-3 py-2 text-white font-sans font-bold text-sm outline-none">
+            <input id="titleA" type="text" value="Rust" maxlength="36" class="bg-midnight-950 border border-slateui-700 focus:border-jade-500 rounded px-3 py-2 text-white font-sans font-bold text-sm outline-none">
           </div>
           <div class="sm:col-span-3 flex flex-col gap-1">
             <label for="durA" class="text-[10px] text-slateui-400 uppercase tracking-wider">Duration</label>
-            <input id="durA" type="text" value="3:22" maxlength="10" class="bg-midnight-950 border border-slateui-700 focus:border-jade-500 rounded px-3 py-2 text-white outline-none">
+            <input id="durA" type="text" value="3:41" maxlength="10" class="bg-midnight-950 border border-slateui-700 focus:border-jade-500 rounded px-3 py-2 text-white outline-none">
           </div>
           <div class="sm:col-span-3 flex flex-col gap-1">
             <label for="catA" class="text-[10px] text-slateui-400 uppercase tracking-wider">Cat. No.</label>
-            <input id="catA" type="text" value="DD-001" maxlength="14" class="bg-midnight-950 border border-slateui-700 focus:border-jade-500 rounded px-3 py-2 text-jade-400 font-bold outline-none">
+            <input id="catA" type="text" value="DD-009" maxlength="14" class="bg-midnight-950 border border-slateui-700 focus:border-jade-500 rounded px-3 py-2 text-jade-400 font-bold outline-none">
           </div>
         </div>
 
@@ -214,8 +214,8 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="font-mono text-[10px] text-slateui-400 uppercase tracking-wider">Label Paper Colour</span>
             <div class="flex items-center gap-2 font-mono text-[11px]">
-              <input id="bgPickerA" type="color" value="#181818" aria-label="Side A Label Background Colour" class="vw-color w-7 h-7">
-              <span id="bgHexA" class="text-slateui-300 uppercase">#181818</span>
+              <input id="bgPickerA" type="color" value="#ce3b2c" aria-label="Side A Label Background Colour" class="vw-color w-7 h-7">
+              <span id="bgHexA" class="text-slateui-300 uppercase">#CE3B2C</span>
             </div>
           </div>
           <div id="bgSwatchesA" class="flex flex-wrap gap-2"></div>
@@ -223,8 +223,8 @@
           <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-midnight-850/70">
             <span class="font-mono text-[10px] text-slateui-400 uppercase tracking-wider">Ink / Text Colour</span>
             <div class="flex items-center gap-2 font-mono text-[11px]">
-              <input id="fgPickerA" type="color" value="#f2d624" aria-label="Side A Text Colour" class="vw-color w-7 h-7">
-              <span id="fgHexA" class="text-slateui-300 uppercase">#F2D624</span>
+              <input id="fgPickerA" type="color" value="#1e1e1e" aria-label="Side A Text Colour" class="vw-color w-7 h-7">
+              <span id="fgHexA" class="text-slateui-300 uppercase">#1E1E1E</span>
             </div>
           </div>
           <div id="fgSwatchesA" class="flex flex-wrap gap-2"></div>
@@ -249,15 +249,15 @@
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 font-mono text-xs">
           <div class="sm:col-span-6 flex flex-col gap-1">
             <label for="titleB" class="text-[10px] text-slateui-400 uppercase tracking-wider">Track Title</label>
-            <input id="titleB" type="text" value="Ogun Acid" maxlength="36" class="bg-midnight-950 border border-slateui-700 focus:border-jade-500 rounded px-3 py-2 text-white font-sans font-bold text-sm outline-none">
+            <input id="titleB" type="text" value="Torn to Shreds" maxlength="36" class="bg-midnight-950 border border-slateui-700 focus:border-jade-500 rounded px-3 py-2 text-white font-sans font-bold text-sm outline-none">
           </div>
           <div class="sm:col-span-3 flex flex-col gap-1">
             <label for="durB" class="text-[10px] text-slateui-400 uppercase tracking-wider">Duration</label>
-            <input id="durB" type="text" value="3:06" maxlength="10" class="bg-midnight-950 border border-slateui-700 focus:border-jade-500 rounded px-3 py-2 text-white outline-none">
+            <input id="durB" type="text" value="3:22" maxlength="10" class="bg-midnight-950 border border-slateui-700 focus:border-jade-500 rounded px-3 py-2 text-white outline-none">
           </div>
           <div class="sm:col-span-3 flex flex-col gap-1">
             <label for="catB" class="text-[10px] text-slateui-400 uppercase tracking-wider">Cat. No.</label>
-            <input id="catB" type="text" value="DD-002" maxlength="14" class="bg-midnight-950 border border-slateui-700 focus:border-jade-500 rounded px-3 py-2 text-jade-400 font-bold outline-none">
+            <input id="catB" type="text" value="DD-010" maxlength="14" class="bg-midnight-950 border border-slateui-700 focus:border-jade-500 rounded px-3 py-2 text-jade-400 font-bold outline-none">
           </div>
         </div>
 
@@ -266,8 +266,8 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="font-mono text-[10px] text-slateui-400 uppercase tracking-wider">Label Paper Colour</span>
             <div class="flex items-center gap-2 font-mono text-[11px]">
-              <input id="bgPickerB" type="color" value="#181818" aria-label="Side B Label Background Colour" class="vw-color w-7 h-7">
-              <span id="bgHexB" class="text-slateui-300 uppercase">#181818</span>
+              <input id="bgPickerB" type="color" value="#ce3b2c" aria-label="Side B Label Background Colour" class="vw-color w-7 h-7">
+              <span id="bgHexB" class="text-slateui-300 uppercase">#CE3B2C</span>
             </div>
           </div>
           <div id="bgSwatchesB" class="flex flex-wrap gap-2"></div>
@@ -275,8 +275,8 @@
           <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-midnight-850/70">
             <span class="font-mono text-[10px] text-slateui-400 uppercase tracking-wider">Ink / Text Colour</span>
             <div class="flex items-center gap-2 font-mono text-[11px]">
-              <input id="fgPickerB" type="color" value="#f2d624" aria-label="Side B Text Colour" class="vw-color w-7 h-7">
-              <span id="fgHexB" class="text-slateui-300 uppercase">#F2D624</span>
+              <input id="fgPickerB" type="color" value="#1e1e1e" aria-label="Side B Text Colour" class="vw-color w-7 h-7">
+              <span id="fgHexB" class="text-slateui-300 uppercase">#1E1E1E</span>
             </div>
           </div>
           <div id="fgSwatchesB" class="flex flex-wrap gap-2"></div>
@@ -321,15 +321,15 @@
         <div class="flex flex-col gap-1.5">
           <div class="flex justify-between text-[10px] text-slateui-400 uppercase tracking-wider">
             <span>Paper Texture Intensity</span>
-            <span id="grainVal" class="text-jade-400 font-bold">55%</span>
+            <span id="grainVal" class="text-jade-400 font-bold">65%</span>
           </div>
-          <input id="grainSlider" type="range" min="0" max="100" step="1" value="55" class="vw-slider w-full my-1.5">
+          <input id="grainSlider" type="range" min="0" max="100" step="1" value="65" class="vw-slider w-full my-1.5">
         </div>
 
         <div class="flex flex-col gap-1">
           <label for="exportBgSelect" class="text-[10px] text-slateui-400 uppercase tracking-wider">Export Framing</label>
           <select id="exportBgSelect" class="bg-midnight-950 border border-slateui-700 focus:border-jade-500 rounded px-3 py-2 text-white outline-none">
-            <option value="square" selected>Square Sleeve Surround (#1E1E1E)</option>
+            <option value="square" selected>Square Sleeve Surround (#1A1A1A)</option>
             <option value="transparent">Transparent Cutout Circle (Alpha PNG)</option>
           </select>
         </div>
@@ -346,60 +346,62 @@
     // =========================================================================
     // 1. VOLTAGE & WAVE COLOUR PALETTE & ARCHIVE PRESETS
     // =========================================================================
+    const LABEL_FONT_STACK = '"Work Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif';
+
     const PALETTE = [
-      { name: 'Charcoal Black', hex: '#181818' },
-      { name: 'Jade Green',     hex: '#46a875' },
-      { name: 'Sky Blue',       hex: '#2aa3e8' },
-      { name: 'Hot Pink',       hex: '#e8488a' },
-      { name: 'Vermilion Red',  hex: '#d93b2b' },
-      { name: 'Bright Yellow',  hex: '#f2d624' },
-      { name: 'Amber Orange',   hex: '#f08c24' },
-      { name: 'Lime Green',     hex: '#8cd92b' },
-      { name: 'Cream White',    hex: '#edece6' }
+      { name: 'Charcoal Black', hex: '#1e1e1e' },
+      { name: 'Vermilion Red',  hex: '#ce3b2c' },
+      { name: 'Jade Green',     hex: '#53ad7b' },
+      { name: 'Sky Blue',       hex: '#28a8e0' },
+      { name: 'Hot Pink',       hex: '#e65093' },
+      { name: 'Ochre Amber',    hex: '#f5a638' },
+      { name: 'Canary Yellow',  hex: '#f5dc27' },
+      { name: 'Forest Green',   hex: '#2e5233' },
+      { name: 'Lime Green',     hex: '#92d03e' }
     ];
 
     const PRESETS = [
       {
         code: 'DD-001 / 002',
         label: 'Lagos / Ogun Acid',
-        a: { title: 'Lagos', dur: '3:22', cat: 'DD-001', bg: '#181818', fg: '#f2d624' },
-        b: { title: 'Ogun Acid', dur: '3:06', cat: 'DD-002', bg: '#181818', fg: '#f2d624' }
+        a: { title: 'Lagos', dur: '3:22', cat: 'DD-001', bg: '#1e1e1e', fg: '#f5a638' },
+        b: { title: 'Ogun Acid', dur: '3:06', cat: 'DD-002', bg: '#2e5233', fg: '#92d03e' }
       },
       {
         code: 'DD-003 / 004',
         label: 'Jade / Bikini Atoll',
-        a: { title: 'Jade', dur: '3:15', cat: 'DD-003', bg: '#46a875', fg: '#181818' },
-        b: { title: 'Bikini Atoll', dur: '3:18', cat: 'DD-004', bg: '#2aa3e8', fg: '#181818' }
+        a: { title: 'Jade', dur: '3:15', cat: 'DD-003', bg: '#53ad7b', fg: '#1e1e1e' },
+        b: { title: 'Bikini Atoll', dur: '3:18', cat: 'DD-004', bg: '#28a8e0', fg: '#1e1e1e' }
       },
       {
         code: 'DD-005 / 006',
         label: 'Gummitwist / Caro Giorgio',
-        a: { title: 'Gummitwist', dur: '3:06', cat: 'DD-005', bg: '#181818', fg: '#e8488a' },
-        b: { title: 'Caro Giorgio', dur: '3:02', cat: 'DD-006', bg: '#181818', fg: '#e8488a' }
+        a: { title: 'Gummitwist', dur: '3:06', cat: 'DD-005', bg: '#1e1e1e', fg: '#e65093' },
+        b: { title: 'Caro Giorgio', dur: '3:02', cat: 'DD-006', bg: '#1e1e1e', fg: '#e65093' }
       },
       {
         code: 'DD-007 / 008',
         label: 'Boîte à Ressort / Harmonium',
-        a: { title: 'Boîte à Ressort', dur: '2:00', cat: 'DD-007', bg: '#181818', fg: '#f08c24' },
-        b: { title: 'Harmonium', dur: '3:00', cat: 'DD-008', bg: '#181818', fg: '#f08c24' }
+        a: { title: 'Boîte à Ressort', dur: '2:00', cat: 'DD-007', bg: '#1e1e1e', fg: '#f5a638' },
+        b: { title: 'Harmonium', dur: '3:00', cat: 'DD-008', bg: '#1e1e1e', fg: '#f5a638' }
       },
       {
         code: 'DD-009 / 010',
         label: 'Rust / Torn to Shreds',
-        a: { title: 'Rust', dur: '3:41', cat: 'DD-009', bg: '#d93b2b', fg: '#181818' },
-        b: { title: 'Torn to Shreds', dur: '3:22', cat: 'DD-010', bg: '#d93b2b', fg: '#181818' }
+        a: { title: 'Rust', dur: '3:41', cat: 'DD-009', bg: '#ce3b2c', fg: '#1e1e1e' },
+        b: { title: 'Torn to Shreds', dur: '3:22', cat: 'DD-010', bg: '#ce3b2c', fg: '#1e1e1e' }
       }
     ];
 
-    // Application State
+    // Application State (Defaulted to DD-009 / DD-010 for direct comparison with shreds.jpg)
     const state = {
-      a: { side: 'SIDE A', title: 'Lagos', dur: '3:22', cat: 'DD-001', bg: '#181818', fg: '#f2d624' },
-      b: { side: 'SIDE B', title: 'Ogun Acid', dur: '3:06', cat: 'DD-002', bg: '#181818', fg: '#f2d624' },
+      a: { side: 'SIDE A', title: 'Rust', dur: '3:41', cat: 'DD-009', bg: '#ce3b2c', fg: '#1e1e1e' },
+      b: { side: 'SIDE B', title: 'Torn to Shreds', dur: '3:22', cat: 'DD-010', bg: '#ce3b2c', fg: '#1e1e1e' },
       rpm: '45 RPM',
       copyrightPrefix: '(c)',
       copyrightLabel: 'Voltage & Wave',
       copyrightYear: '2026',
-      grain: 0.55,
+      grain: 0.65,
       exportMode: 'square', // 'square' | 'transparent'
       syncColors: false
     };
@@ -435,47 +437,69 @@
         return seed / 4294967296;
       };
 
-      for (let i = 0; i < dData.length; i += 4) {
-        const n1 = rand();
-        const n2 = rand();
-        const n3 = rand();
-        const grain = (n1 + n2 + n3) / 3; // Clustered tactile matte paper tooth
+      // Coarse organic paper mottling grid (16x16 bilinear field for authentic uncoated cardstock tooth)
+      const gridDim = 16;
+      const mottleGrid = new Float32Array(gridDim * gridDim);
+      for (let g = 0; g < mottleGrid.length; g++) mottleGrid[g] = rand();
 
-        // Multiply layer (white = neutral, darker values carve matte paper pores)
-        const shade = Math.max(150, Math.min(255, Math.round(255 - Math.pow(Math.max(0, 0.58 - grain), 1.35) * 215)));
-        dData[i] = shade;
-        dData[i + 1] = shade;
-        dData[i + 2] = shade;
-        dData[i + 3] = 255;
+      const sampleMottle = (x, y) => {
+        const gx = (x / tileSize) * gridDim;
+        const gy = (y / tileSize) * gridDim;
+        const x0 = Math.floor(gx) % gridDim;
+        const y0 = Math.floor(gy) % gridDim;
+        const x1 = (x0 + 1) % gridDim;
+        const y1 = (y0 + 1) % gridDim;
+        const fx = gx - Math.floor(gx);
+        const fy = gy - Math.floor(gy);
+        const sx = fx * fx * (3 - 2 * fx);
+        const sy = fy * fy * (3 - 2 * fy);
+        const top = mottleGrid[y0 * gridDim + x0] * (1 - sx) + mottleGrid[y0 * gridDim + x1] * sx;
+        const bot = mottleGrid[y1 * gridDim + x0] * (1 - sx) + mottleGrid[y1 * gridDim + x1] * sx;
+        return top * (1 - sy) + bot * sy;
+      };
 
-        // Screen layer (black = neutral, warm grey/ivory highlights catch light on #181818 black)
-        const highlight = grain > 0.52 ? Math.min(95, Math.round(Math.pow((grain - 0.52) / 0.48, 1.45) * 82)) : 0;
-        lData[i] = highlight;
-        lData[i + 1] = Math.round(highlight * 0.98);
-        lData[i + 2] = Math.round(highlight * 0.93);
-        lData[i + 3] = 255;
+      for (let y = 0; y < tileSize; y++) {
+        for (let x = 0; x < tileSize; x++) {
+          const i = (y * tileSize + x) * 4;
+          const mottle = sampleMottle(x, y);
+          const fine = (rand() + rand() + rand()) / 3;
+          const grain = mottle * 0.42 + fine * 0.58;
+
+          // Multiply layer: carves matte paper pores & subtle pulp speckles on coloured cardstock
+          const shade = Math.max(158, Math.min(255, Math.round(255 - Math.pow(Math.max(0, 0.57 - grain), 1.3) * 205)));
+          dData[i] = shade;
+          dData[i + 1] = shade;
+          dData[i + 2] = shade;
+          dData[i + 3] = 255;
+
+          // Screen layer: illuminates matte paper tooth & fibres on #1E1E1E black stock
+          const highlight = grain > 0.51 ? Math.min(92, Math.round(Math.pow((grain - 0.51) / 0.49, 1.4) * 78)) : 0;
+          lData[i] = highlight;
+          lData[i + 1] = Math.round(highlight * 0.98);
+          lData[i + 2] = Math.round(highlight * 0.93);
+          lData[i + 3] = 255;
+        }
       }
 
       dctx.putImageData(dImg, 0, 0);
       lctx.putImageData(lImg, 0, 0);
 
-      // Draw fine organic cellulose fibres and micro-speckles across both tiles (wrapped at edges)
-      for (let f = 0; f < 460; f++) {
+      // Draw fine organic cellulose fibres and micro-specks across both tiles (wrapped at edges)
+      for (let f = 0; f < 520; f++) {
         const fx = rand() * tileSize;
         const fy = rand() * tileSize;
-        const len = 3 + rand() * 9;
+        const len = 2.5 + rand() * 8.5;
         const ang = rand() * Math.PI * 2;
-        const curve = (rand() - 0.5) * 3.5;
-        const isLightFibre = rand() > 0.45;
-        const alpha = 0.04 + rand() * 0.07;
+        const curve = (rand() - 0.5) * 3.2;
+        const isLightFibre = rand() > 0.48;
+        const alpha = 0.045 + rand() * 0.075;
 
         const targetCtx = isLightFibre ? lctx : dctx;
         targetCtx.strokeStyle = isLightFibre
           ? `rgba(235, 232, 224, ${alpha})`
-          : `rgba(25, 25, 25, ${alpha * 1.25})`;
-        targetCtx.lineWidth = 0.6 + rand() * 0.7;
+          : `rgba(22, 18, 16, ${alpha * 1.3})`;
+        targetCtx.lineWidth = 0.55 + rand() * 0.65;
 
-        // Draw wrapped offsets so tile seams are completely invisible
         for (const ox of [-tileSize, 0, tileSize]) {
           for (const oy of [-tileSize, 0, tileSize]) {
             const sx = fx + ox;
@@ -494,6 +518,22 @@
         }
       }
 
+      // Subtle tiny pulp flecks matching uncoated cardstock spots in shreds.jpg
+      for (let s = 0; s < 140; s++) {
+        const sx = rand() * tileSize;
+        const sy = rand() * tileSize;
+        const r = 0.5 + rand() * 1.1;
+        dctx.fillStyle = `rgba(35, 20, 15, ${0.06 + rand() * 0.09})`;
+        for (const ox of [-tileSize, 0, tileSize]) {
+          for (const oy of [-tileSize, 0, tileSize]) {
+            if (sx + ox < -5 || sx + ox > tileSize + 5 || sy + oy < -5 || sy + oy > tileSize + 5) continue;
+            dctx.beginPath();
+            dctx.arc(sx + ox, sy + oy, r, 0, Math.PI * 2);
+            dctx.fill();
+          }
+        }
+      }
+
       cachedPaperLayers = {
         darkPattern: ctx.createPattern(darkTile, 'repeat'),
         lightPattern: ctx.createPattern(lightTile, 'repeat')
@@ -502,10 +542,34 @@
     }
 
     // =========================================================================
-    // 3. HIGH-PRECISION VINYL LABEL RENDERER (CANVAS 2D)
+    // 3. HIGH-PRECISION VINYL LABEL RENDERER (LIKE-FOR-LIKE TO SHREDS.JPG)
     // =========================================================================
+    function drawTrackedCenteredText(ctx, text, cx, y, letterSpacingPx) {
+      const chars = Array.from(text);
+      if (chars.length === 0) return;
+      const widths = chars.map(ch => ctx.measureText(ch).width);
+      const totalWidth = widths.reduce((sum, w) => sum + w, 0) + letterSpacingPx * Math.max(0, chars.length - 1);
+      let cursorX = cx - totalWidth / 2;
+      ctx.save();
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      for (let i = 0; i < chars.length; i++) {
+        ctx.fillText(chars[i], cursorX, y);
+        cursorX += widths[i] + letterSpacingPx;
+      }
+      ctx.restore();
+    }
+
+    function measureTrackedTextWidth(ctx, text, letterSpacingPx) {
+      const chars = Array.from(text);
+      if (chars.length === 0) return 0;
+      const widths = chars.map(ch => ctx.measureText(ch).width);
+      return widths.reduce((sum, w) => sum + w, 0) + letterSpacingPx * Math.max(0, chars.length - 1);
+    }
+
     function renderLabelToCanvas(canvas, sideData, options = {}) {
       const size = options.size || 1024;
+      const scale = size / 2048; // All coordinates below calibrated to 2048x2048 master reference
       const includeSurround = options.includeSurround !== undefined
         ? options.includeSurround
         : (state.exportMode === 'square');
@@ -516,46 +580,147 @@
       }
 
       const ctx = canvas.getContext('2d');
-      const cx = size / 2;
-      const cy = size / 2;
-      const labelRadius = size * 0.461;     // Matches exact proportions of reference vinyl labels
-      const pressRingRadius = size * 0.148; // Recessed inner pressing ring
-      const spindleRadius = size * 0.039;   // 45 RPM / standard center spindle hole
+      const cx = 1024 * scale;
+      const cy = 1024 * scale;
+      const labelRadius = 944 * scale;     // Diameter 1888px on 2048px master (~80px surround per side)
+      const pressRingRadius = 292 * scale; // Diameter 584px debossed inner groove
+      const spindleRadius = 82 * scale;    // Diameter 164px die-cut center spindle hole
 
       ctx.clearRect(0, 0, size, size);
 
-      // 1. Optional dark charcoal square sleeve surround (#1e1e1e)
+      // 1. Outer Surround (#1A1A1A)
       if (includeSurround) {
-        ctx.fillStyle = '#1e1e1e';
+        ctx.fillStyle = '#1a1a1a';
         ctx.fillRect(0, 0, size, size);
       }
 
-      // 2. Clip to main circular label disc
+      // 2. Clip to Main Circular Label Disc
       ctx.save();
       ctx.beginPath();
       ctx.arc(cx, cy, labelRadius, 0, Math.PI * 2);
       ctx.clip();
 
-      // Base paper colour
+      // Base matte cardstock colour
       ctx.fillStyle = sideData.bg;
       ctx.fillRect(0, 0, size, size);
 
-      // Genuine dual-pass matte paper grain & organic fibre texture (visible on both dark & bright stock)
+      // Subtle tonal ring fill inside the debossed inner groove (matches pressed vinyl center)
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, pressRingRadius, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.03)';
+      ctx.fill();
+      ctx.restore();
+
+      // 3. Recessed Inner Pressing Ring (3D debossed paper groove matching shreds.jpg)
+      ctx.save();
+      // Soft dark inner-top shadow crescent
+      ctx.beginPath();
+      ctx.arc(cx, cy + 1.5 * scale, pressRingRadius, 0, Math.PI * 2);
+      ctx.lineWidth = Math.max(1.5, 3.5 * scale);
+      ctx.strokeStyle = 'rgba(0, 0, 0, 0.32)';
+      ctx.stroke();
+
+      // Delicate paper-edge highlight crescent
+      ctx.beginPath();
+      ctx.arc(cx, cy - 1.5 * scale, pressRingRadius, 0, Math.PI * 2);
+      ctx.lineWidth = Math.max(1.2, 2.5 * scale);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
+      ctx.stroke();
+      ctx.restore();
+
+      // 4. Typography (Like-for-Like Neo-Grotesque Weights, Sizes & Coordinates)
+      ctx.fillStyle = sideData.fg;
+
+      // Top Header: SIDE A / SIDE B (y = 465px, 800 ExtraBold, 152px, +3px tracking)
+      const sideFontSize = 152 * scale;
+      const sideTracking = 3 * scale;
+      ctx.font = `800 ${sideFontSize}px ${LABEL_FONT_STACK}`;
+      drawTrackedCenteredText(ctx, (sideData.side || '').toUpperCase(), cx, 465 * scale, sideTracking);
+
+      // Main Track Title (y = 1445px, 800 ExtraBold, 212px base, -3px tight tracking, auto-scales above 1520px width)
+      const titleText = (sideData.title || 'Untitled').trim();
+      const maxTitleWidth = 1520 * scale;
+      let titleFontSize = 212 * scale;
+      let titleTracking = -3 * scale;
+      ctx.font = `800 ${titleFontSize}px ${LABEL_FONT_STACK}`;
+      const measuredTitleWidth = measureTrackedTextWidth(ctx, titleText, titleTracking);
+      if (measuredTitleWidth > maxTitleWidth) {
+        const ratio = maxTitleWidth / measuredTitleWidth;
+        titleFontSize = Math.max(96 * scale, titleFontSize * ratio);
+        titleTracking = titleTracking * ratio;
+        ctx.font = `800 ${titleFontSize}px ${LABEL_FONT_STACK}`;
+      }
+      drawTrackedCenteredText(ctx, titleText, cx, 1445 * scale, titleTracking);
+
+      // Metadata Line: "3:22 • 45 RPM • DD-010" (y = 1656px, 700 Bold, 86px, -0.5px tracking, geometric circular dots)
+      const metaParts = [sideData.dur.trim(), state.rpm.trim(), sideData.cat.trim()].filter(Boolean);
+      const maxMetaWidth = 1480 * scale;
+      let metaFontSize = 86 * scale;
+      let metaTracking = -0.5 * scale;
+      ctx.font = `700 ${metaFontSize}px ${LABEL_FONT_STACK}`;
+
+      const measureMetaLine = (fSize, trk) => {
+        ctx.font = `700 ${fSize}px ${LABEL_FONT_STACK}`;
+        const gap = fSize * 0.34;
+        const dotR = fSize * 0.125;
+        let w = 0;
+        metaParts.forEach((part, idx) => {
+          w += measureTrackedTextWidth(ctx, part, trk);
+          if (idx < metaParts.length - 1) w += gap * 2 + dotR * 2;
+        });
+        return w;
+      };
+
+      const rawMetaWidth = measureMetaLine(metaFontSize, metaTracking);
+      if (rawMetaWidth > maxMetaWidth) {
+        const ratio = maxMetaWidth / rawMetaWidth;
+        metaFontSize = Math.max(52 * scale, metaFontSize * ratio);
+        metaTracking = metaTracking * ratio;
+      }
+
+      ctx.font = `700 ${metaFontSize}px ${LABEL_FONT_STACK}`;
+      const totalMetaWidth = measureMetaLine(metaFontSize, metaTracking);
+      const dotGap = metaFontSize * 0.34;
+      const dotRadius = metaFontSize * 0.125;
+      let metaCursorX = cx - totalMetaWidth / 2;
+      const metaY = 1656 * scale;
+
+      metaParts.forEach((part, idx) => {
+        const partW = measureTrackedTextWidth(ctx, part, metaTracking);
+        drawTrackedCenteredText(ctx, part, metaCursorX + partW / 2, metaY, metaTracking);
+        metaCursorX += partW;
+        if (idx < metaParts.length - 1) {
+          metaCursorX += dotGap + dotRadius;
+          ctx.beginPath();
+          ctx.arc(metaCursorX, metaY - metaFontSize * 0.03, dotRadius, 0, Math.PI * 2);
+          ctx.fill();
+          metaCursorX += dotRadius + dotGap;
+        }
+      });
+
+      // Curved Bottom Copyright Arc: "(c) Voltage & Wave, 2026" (R_arc = 842px, 600 SemiBold, 52px, +1.2px tracking)
+      const arcText = formatCopyrightLine();
+      if (arcText.length > 0) {
+        drawBottomCurvedText(ctx, arcText, cx, cy, 842 * scale, 52 * scale, 1.2 * scale, sideData.fg);
+      }
+
+      // 5. Authentic Matte Paper Texture applied across BOTH cardstock AND ink so ink looks printed into paper fibres
       if (state.grain > 0.005) {
         const layers = getPaperTexturePatterns(ctx);
         if (layers) {
-          const scaleFactor = size / 1024;
+          const tileScale = size / 1024;
           ctx.save();
-          ctx.scale(scaleFactor, scaleFactor);
+          ctx.scale(tileScale, tileScale);
 
-          // Multiply pass: carves matte paper pores on light/coloured stock
-          ctx.globalAlpha = Math.min(1, state.grain * 1.15);
+          // Multiply pass: carves matte cardstock grain into paper and printed ink alike
+          ctx.globalAlpha = Math.min(1, state.grain * 1.12);
           ctx.globalCompositeOperation = 'multiply';
           ctx.fillStyle = layers.darkPattern;
           ctx.fillRect(0, 0, 1024, 1024);
 
-          // Screen pass: illuminates matte paper tooth & fibres on dark/black stock
-          ctx.globalAlpha = Math.min(1, state.grain * 1.1);
+          // Screen pass: illuminates matte paper tooth & cellulose fibres on dark #1E1E1E stock & black ink
+          ctx.globalAlpha = Math.min(1, state.grain * 1.05);
           ctx.globalCompositeOperation = 'screen';
           ctx.fillStyle = layers.lightPattern;
           ctx.fillRect(0, 0, 1024, 1024);
@@ -564,78 +729,25 @@
         }
       }
 
-      // Subtle radial lighting falloff across paper surface
-      const radGrad = ctx.createRadialGradient(cx, cy * 0.9, labelRadius * 0.1, cx, cy, labelRadius);
-      radGrad.addColorStop(0, 'rgba(255, 255, 255, 0.03)');
-      radGrad.addColorStop(1, 'rgba(0, 0, 0, 0.10)');
+      // Subtle radial lighting falloff across matte paper surface
+      const radGrad = ctx.createRadialGradient(cx, cy * 0.92, labelRadius * 0.12, cx, cy, labelRadius);
+      radGrad.addColorStop(0, 'rgba(255, 255, 255, 0.025)');
+      radGrad.addColorStop(1, 'rgba(0, 0, 0, 0.085)');
       ctx.fillStyle = radGrad;
       ctx.fillRect(0, 0, size, size);
 
-      // 3. Recessed Inner Pressing Ring (embossed physical vinyl groove)
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(cx, cy, pressRingRadius, 0, Math.PI * 2);
-      ctx.lineWidth = Math.max(2, size * 0.0032);
-      ctx.strokeStyle = 'rgba(0, 0, 0, 0.34)';
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.arc(cx, cy + size * 0.0014, pressRingRadius, 0, Math.PI * 2);
-      ctx.lineWidth = Math.max(1.5, size * 0.0022);
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.11)';
-      ctx.stroke();
-      ctx.restore();
-
-      // 4. Typography (Bold Sans-Serif matching the Voltage & Wave series)
-      ctx.fillStyle = sideData.fg;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-
-      // Top Header: SIDE A / SIDE B
-      const sideFontSize = Math.round(size * 0.098);
-      ctx.font = `900 ${sideFontSize}px "Inter", "Helvetica Neue", Arial, sans-serif`;
-      ctx.fillText(sideData.side, cx, cy - labelRadius * 0.585);
-
-      // Main Track Title (auto-scales smoothly for longer titles so nothing ever clips)
-      const titleText = (sideData.title || 'Untitled').trim();
-      const maxTitleWidth = labelRadius * 1.62;
-      let titleFontSize = Math.round(size * 0.128);
-      ctx.font = `900 ${titleFontSize}px "Inter", "Helvetica Neue", Arial, sans-serif`;
-      let measuredTitleWidth = ctx.measureText(titleText).width;
-      if (measuredTitleWidth > maxTitleWidth) {
-        titleFontSize = Math.max(Math.round(size * 0.056), Math.floor(titleFontSize * (maxTitleWidth / measuredTitleWidth)));
-        ctx.font = `900 ${titleFontSize}px "Inter", "Helvetica Neue", Arial, sans-serif`;
-      }
-      ctx.fillText(titleText, cx, cy + labelRadius * 0.455);
-
-      // Metadata Line: Duration • RPM • Catalog Number
-      const metaText = `${sideData.dur.trim()} • ${state.rpm} • ${sideData.cat.trim()}`;
-      const maxMetaWidth = labelRadius * 1.48;
-      let metaFontSize = Math.round(size * 0.046);
-      ctx.font = `800 ${metaFontSize}px "Inter", "Helvetica Neue", Arial, sans-serif`;
-      const measuredMetaWidth = ctx.measureText(metaText).width;
-      if (measuredMetaWidth > maxMetaWidth) {
-        metaFontSize = Math.max(Math.round(size * 0.028), Math.floor(metaFontSize * (maxMetaWidth / measuredMetaWidth)));
-        ctx.font = `800 ${metaFontSize}px "Inter", "Helvetica Neue", Arial, sans-serif`;
-      }
-      ctx.fillText(metaText, cx, cy + labelRadius * 0.695);
-
-      // Curved Bottom Copyright Arc (balanced 38px @ 2048px scale)
-      const arcText = formatCopyrightLine();
-      if (arcText.length > 0) {
-        drawBottomCurvedText(ctx, arcText, cx, cy, labelRadius * 0.896, Math.round(size * 0.01855), sideData.fg);
-      }
-
-      // 5. Center Spindle Hole (punched out to off-white/cream backing or transparent alpha)
+      // 6. Die-Cut Center Spindle Hole (R_hole = 82px, warm off-white backing #EAE6DF with 2.5px inner rim shadow)
       ctx.save();
       ctx.beginPath();
       ctx.arc(cx, cy, spindleRadius, 0, Math.PI * 2);
       if (includeSurround) {
-        ctx.fillStyle = '#edece6';
+        ctx.fillStyle = '#eae6df';
         ctx.fill();
-        // Subtle inner punch bevel shadow
-        ctx.lineWidth = Math.max(1.5, size * 0.0025);
-        ctx.strokeStyle = 'rgba(0, 0, 0, 0.35)';
+        ctx.clip();
+        ctx.beginPath();
+        ctx.arc(cx, cy + 1.2 * scale, spindleRadius, 0, Math.PI * 2);
+        ctx.lineWidth = Math.max(1.5, 2.5 * scale);
+        ctx.strokeStyle = 'rgba(0, 0, 0, 0.28)';
         ctx.stroke();
       } else {
         ctx.globalCompositeOperation = 'destination-out';
@@ -651,8 +763,8 @@
         ctx.save();
         ctx.beginPath();
         ctx.arc(cx, cy, labelRadius, 0, Math.PI * 2);
-        ctx.lineWidth = Math.max(1.5, size * 0.002);
-        ctx.strokeStyle = 'rgba(0, 0, 0, 0.55)';
+        ctx.lineWidth = Math.max(1.5, 3 * scale);
+        ctx.strokeStyle = 'rgba(0, 0, 0, 0.5)';
         ctx.stroke();
         ctx.restore();
       }
@@ -667,20 +779,19 @@
       return mainPart || year;
     }
 
-    function drawBottomCurvedText(ctx, text, cx, cy, radius, fontSize, color) {
+    function drawBottomCurvedText(ctx, text, cx, cy, radius, fontSize, letterSpacing, color) {
       ctx.save();
-      ctx.font = `700 ${fontSize}px "Inter", "Helvetica Neue", Arial, sans-serif`;
+      ctx.font = `600 ${fontSize}px ${LABEL_FONT_STACK}`;
       ctx.fillStyle = color;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
 
       const chars = Array.from(text);
-      const letterSpacing = fontSize * 0.042;
-      const charWidths = chars.map(ch => ctx.measureText(ch).width + letterSpacing);
+      const charWidths = chars.map((ch, idx) => ctx.measureText(ch).width + (idx < chars.length - 1 ? letterSpacing : 0));
       const totalArcLength = charWidths.reduce((acc, w) => acc + w, 0);
       const totalAngle = totalArcLength / radius;
 
-      // Center around bottom dead center (+PI/2), reading left-to-right
+      // Center around bottom dead center (+PI/2), reading left-to-right along the inner perimeter
       let currentAngle = Math.PI / 2 + totalAngle / 2;
 
       for (let i = 0; i < chars.length; i++) {
@@ -716,7 +827,7 @@
       [frameA, frameB].forEach(f => {
         if (!f) return;
         f.classList.toggle('checkerboard', isAlpha);
-        f.classList.toggle('bg-[#1e1e1e]', !isAlpha);
+        f.classList.toggle('bg-[#1a1a1a]', !isAlpha);
       });
 
       const metaA = document.getElementById('previewMetaA');
@@ -970,7 +1081,12 @@
 
       // Ensure web fonts are loaded before first crisp canvas draw
       if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(renderAll);
+        document.fonts.ready.then(() => {
+          renderAll();
+        });
+      }
+      if (document.fonts && typeof document.fonts.addEventListener === 'function') {
+        document.fonts.addEventListener('loadingdone', renderAll);
       }
       renderAll();
     }
