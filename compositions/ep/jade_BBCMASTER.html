@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Interactive browser DAW showcase of Thousand Knives // Bossa Nova, BBC Radio R128 broadcast-mastered with dynamic Korg35 OTA circuit modeling, mono-maker sub-bass, live LUFS telemetry, 97th-bar decay tail, and fast offline 24-bit WAV rendering by Voltage &amp; Wave.">
+  <meta name="description" content="Interactive browser DAW showcase of Thousand Knives // Bossa Nova, BBC Radio R128 broadcast-mastered with the Parallel Korg35 Bite Engine, pre-VCF OTA saturation, live Korg35 Bite control, mono-maker sub-bass, and fast offline 24-bit WAV rendering by Voltage &amp; Wave.">
   <meta name="theme-color" content="#070a09">
-  <title>THOUSAND KNIVES // BOSSA NOVA // BBC BROADCAST MASTER // VOLTAGE &amp; WAVE</title>
+  <title>THOUSAND KNIVES // BOSSA NOVA // BBC R128 + PARALLEL KORG35 BITE // VOLTAGE &amp; WAVE</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,14 +72,14 @@
             <div>
               <div class="flex items-center gap-2">
                 <span class="font-mono font-bold text-white tracking-widest text-sm sm:text-base">VOLTAGE &amp; WAVE</span>
-                <span class="hidden sm:inline-block font-mono text-[10px] text-emerald-300 border border-emerald-500/40 bg-emerald-500/15 px-2 py-0.5 uppercase tracking-widest">BBC R128 Master · 118 BPM</span>
+                <span class="hidden sm:inline-block font-mono text-[10px] text-emerald-300 border border-emerald-500/40 bg-emerald-500/15 px-2 py-0.5 uppercase tracking-widest">BBC R128 + Korg35 Bite · 118 BPM</span>
               </div>
-              <p class="font-mono text-[10px] text-plum-400 uppercase tracking-widest">THOUSAND KNIVES // BOSSA NOVA // MS-10 · SQ-10 · VC-10 // 96 BARS + TAIL</p>
+              <p class="font-mono text-[10px] text-plum-400 uppercase tracking-widest">THOUSAND KNIVES // BOSSA NOVA // PARALLEL OTA BITE // 96 BARS + TAIL</p>
             </div>
           </a>
         </div>
 
-        <!-- Telemetry HUD (Includes Live Broadcast LUFS Readout) -->
+        <!-- Telemetry HUD -->
         <div class="flex items-center gap-2 sm:gap-3.5 bg-midnight-900/90 border border-midnight-850 px-3 py-1.5 rounded-sm font-mono">
           <div class="text-center pr-2 sm:pr-3 border-r border-midnight-850">
             <div class="text-[9px] text-plum-400 uppercase tracking-widest">Bar</div>
@@ -133,8 +133,8 @@
       <section class="bg-midnight-900/90 border border-midnight-850 rounded-sm p-4 sm:p-5 shadow-2xl">
         <div class="mb-4 px-3 py-2 rounded-sm bg-midnight-950 border border-emerald-500/35 flex items-start sm:items-center justify-between gap-2.5 font-mono text-[11px] text-plum-300">
           <div class="flex flex-col sm:flex-row items-start sm:items-center gap-1 sm:gap-2.5">
-            <span class="text-emerald-400 font-bold uppercase shrink-0">[1978 Nippon Columbia Tokyo Master — BBC R128 Broadcast Edition]</span>
-            <span>Mastered to BBC Radio R128 / FM / DAB+ specifications (96 bars + Bar 97 room decay tail): dynamic Korg35 OTA feedback circuit modeling, power-rail sag, mono-maker sub-bass (&lt; 110 Hz), stereo tape-head azimuth width, 3-band multiband compressor, and instant 24-bit WAV offline rendering.</span>
+            <span class="text-emerald-400 font-bold uppercase shrink-0">[1978 Nippon Columbia Tokyo Master — Parallel Korg35 Bite Edition]</span>
+            <span>Broadcast-ready BBC R128 master engineered with personality: pre-VCF OTA transistor overdrive, parallel band-passed Korg35 harmonic snarl (450Hz–4.2kHz), 2.8kHz pad excavation so leads slice through, mono-maker sub-bass (&lt; 110Hz), and Bar 97 decay tail.</span>
           </div>
           <span class="hidden xl:inline-block text-emerald-300 font-bold shrink-0">97 BARS · 03:17.3 · -1.0 dBTP</span>
         </div>
@@ -143,13 +143,13 @@
           <div class="flex-1 min-w-0">
             <div class="flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              <h1 class="font-mono text-xs sm:text-sm font-bold text-white uppercase tracking-widest">Thousand Knives // Bossa Nova — BBC R128 Tokyo Studio Master</h1>
+              <h1 class="font-mono text-xs sm:text-sm font-bold text-white uppercase tracking-widest">Thousand Knives // Bossa Nova — BBC R128 + Parallel Korg35 Bite</h1>
             </div>
             <div id="protocolCueBanner" class="mt-2.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] bg-midnight-950 border border-midnight-850 text-plum-200 px-3 py-1.5 rounded-sm">
               <div class="flex flex-col gap-0.5 min-w-0 flex-1">
                 <div>
                   <span class="text-gold-500 font-bold">STUDIO CUE:</span>
-                  <span id="protocolCueText" aria-live="polite">Ready for BBC Radio delivery: Korg35 dynamic OTA feedback modeling, sub-bass mono-maker (&lt; 110 Hz), 3-band broadcast multiband compression, Bar 97 silent decay tail, and 2-second offline 24-bit WAV rendering.</span>
+                  <span id="protocolCueText" aria-live="polite">Full analog personality restored: 70% clean sub/pitch core + 30% band-passed Korg35 asymmetric diode drive (adjustable via the Korg35 Bite slider) into a -1.0 dBTP BBC R128 broadcast limiter.</span>
                 </div>
               </div>
             </div>
@@ -167,17 +167,17 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 mb-4 font-mono text-[10px]">
-          <button type="button" onclick="jumpToProtocolCue(this)" data-proto-bar="0" data-proto-note="Book I // P-01 &amp; P-04 (Bars 01–16 — I. Ginza Rain): Velvet-weighted MS-10 bossa sub-bass summed to mono below 110 Hz for FM/DAB+ broadcast clarity, locked with sidechain pocket to the brush-and-rim kit." class="text-left bg-midnight-950 border border-midnight-850 hover:border-emerald-400/70 px-2.5 py-1.5 rounded-sm transition-colors cursor-pointer">
-            <span class="text-emerald-400 font-bold block">BOOK I // MONO SUB &amp; POCKET</span>
-            <span class="text-plum-300">Mono &lt; 110Hz + Sidechain Kick</span>
+          <button type="button" onclick="jumpToProtocolCue(this)" data-proto-bar="0" data-proto-note="PARALLEL KORG35 BITE // Pre-VCF OTA Drive + Band-Passed Snarl (Bars 01–16 — I. Ginza Rain): Keeps the 32' sub-triangle pure and mono below 110 Hz while driving upper harmonics (450Hz–4.2kHz) through a 3.1x Korg35 diode curve." class="text-left bg-midnight-950 border border-midnight-850 hover:border-emerald-400/70 px-2.5 py-1.5 rounded-sm transition-colors cursor-pointer">
+            <span class="text-emerald-400 font-bold block">CIRCUIT // PARALLEL KORG35 BITE</span>
+            <span class="text-plum-300">Clean Sub + 3.1x Harmonic Snarl</span>
           </button>
-          <button type="button" onclick="jumpToProtocolCue(this)" data-proto-bar="16" data-proto-note="Book II // P-07 &amp; P-08 (Bars 17–32 — II. Glass Marimba): Crystalline 5-step SQ-10 glass-marimba motif with dynamic Korg35 OTA feedback limiting, widened via 0.42ms dual-head tape azimuth &amp; dotted-8th BBD echo." class="text-left bg-midnight-950 border border-midnight-850 hover:border-amber-400/70 px-2.5 py-1.5 rounded-sm transition-colors cursor-pointer">
-            <span class="text-amber-400 font-bold block">BOOK II // KORG35 OTA MARIMBA</span>
-            <span class="text-plum-300">Dynamic Q Squash + Azimuth Width</span>
+          <button type="button" onclick="jumpToProtocolCue(this)" data-proto-bar="16" data-proto-note="BOOK II // Pre-VCF Driven Glass Marimba &amp; Tape Azimuth (Bars 17–32 — II. Glass Marimba): VCO mixer pushes the Korg35 lowpass into warm pre-filter saturation before dynamic Q limiting shapes the bell transient." class="text-left bg-midnight-950 border border-midnight-850 hover:border-amber-400/70 px-2.5 py-1.5 rounded-sm transition-colors cursor-pointer">
+            <span class="text-amber-400 font-bold block">BOOK II // PRE-VCF MARIMBA</span>
+            <span class="text-plum-300">OTA Pre-Drive + Azimuth Width</span>
           </button>
-          <button type="button" onclick="jumpToProtocolCue(this)" data-proto-bar="48" data-proto-note="Book III // V-01, V-02 &amp; V-07 (Bars 49–64 — IV. Velvet Pulse): Poised 20-Band VC-10 Analog Vocoder ('TO - KYO - BOS - SA / NE - ON - RAIN') carved cleanly into the mid-band over stereo chamber ensemble voicings." class="text-left bg-midnight-950 border border-midnight-850 hover:border-rose-400/70 px-2.5 py-1.5 rounded-sm transition-colors cursor-pointer">
-            <span class="text-rose-400 font-bold block">BOOK III // 20-BAND VOCODER</span>
-            <span class="text-plum-300">Tokyo Formants + Chamber Stereo</span>
+          <button type="button" onclick="jumpToProtocolCue(this)" data-proto-bar="48" data-proto-note="BOOK III // 2.8kHz Pocketed Chamber + Gritty 20-Band Vocoder (Bars 49–64 — IV. Velvet Pulse): -2.5dB pocket carved into the chamber pads at 2.8kHz lets the Korg35-driven vocoder formants cut effortlessly on BBC Radio." class="text-left bg-midnight-950 border border-midnight-850 hover:border-rose-400/70 px-2.5 py-1.5 rounded-sm transition-colors cursor-pointer">
+            <span class="text-rose-400 font-bold block">BOOK III // POCKETED VOCODER</span>
+            <span class="text-plum-300">2.8kHz Pad Carve + Formant Bite</span>
           </button>
           <button type="button" onclick="jumpToProtocolCue(this)" data-proto-bar="92" data-proto-note="BAR 97 // Broadcast Master Reverb &amp; BBD Echo Decay Tail (Bars 93–97): Bar 96 resolves on a sustained Gm9 chord while Bar 97 remains silent so the studio chamber reverb, BBD delay &amp; release envelopes decay naturally." class="text-left bg-midnight-950 border border-midnight-850 hover:border-slate-400/70 px-2.5 py-1.5 rounded-sm transition-colors cursor-pointer">
             <span class="text-slate-300 font-bold block">BAR 97 // BROADCAST DECAY TAIL</span>
@@ -232,30 +232,37 @@
             <div id="voiceLedGrid" class="grid grid-cols-3 sm:grid-cols-4 gap-1.5 font-mono text-[10px]"></div>
           </div>
 
-          <!-- Authentic MS-10 Korg35 VCF & Broadcast Mastering Panel -->
+          <!-- Authentic MS-10 Korg35 VCF, Parallel Bite & Broadcast Mastering Panel -->
           <div class="bg-midnight-950 border border-midnight-850 p-3 rounded-sm flex flex-col gap-2.5">
             <div class="flex items-center justify-between font-mono text-[10px]">
-              <span class="text-gold-400 font-bold uppercase tracking-wider">Korg35 Circuit &amp; BBC R128 Bus</span>
+              <span class="text-gold-400 font-bold uppercase tracking-wider">Korg35 Circuit &amp; Parallel Bite</span>
               <div class="flex items-center gap-2">
-                <span id="korgVcfReadout" class="text-plum-300 font-bold">AUTO // PEAK 3.4</span>
+                <span id="korgVcfReadout" class="text-plum-300 font-bold">BITE 68% // Q 4.2</span>
                 <button type="button" id="korgVcfResetBtn" class="px-1.5 py-0.5 rounded-sm bg-midnight-900 border border-plum-900 text-plum-300 hover:text-white text-[9px] uppercase cursor-pointer">Reset</button>
               </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 font-mono text-[9px]">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 font-mono text-[9px]">
               <div class="flex flex-col gap-1">
                 <div class="flex justify-between text-plum-300">
-                  <span>CUTOFF OFFSET</span>
+                  <span>KORG35 BITE</span>
+                  <span id="korgBiteVal" class="text-emerald-400 font-bold">68%</span>
+                </div>
+                <input id="korgBiteSlider" type="range" min="0" max="1.2" step="0.01" value="0.68" class="vw-slider w-full" aria-label="Parallel Korg35 Harmonic Bite">
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between text-plum-300">
+                  <span>CUTOFF</span>
                   <span id="korgCutoffVal" class="text-gold-400 font-bold">0%</span>
                 </div>
                 <input id="korgCutoffSlider" type="range" min="-0.85" max="1.0" step="0.01" value="0" class="vw-slider w-full" aria-label="MS-10 Korg35 Cutoff Offset">
               </div>
               <div class="flex flex-col gap-1">
                 <div class="flex justify-between text-plum-300">
-                  <span>PEAK (RESONANCE)</span>
-                  <span id="korgPeakVal" class="text-gold-400 font-bold">3.4</span>
+                  <span>PEAK (Q)</span>
+                  <span id="korgPeakVal" class="text-gold-400 font-bold">4.2</span>
                 </div>
-                <input id="korgPeakSlider" type="range" min="1.0" max="9.6" step="0.1" value="3.4" class="vw-slider w-full" aria-label="MS-10 Korg35 Peak Resonance">
+                <input id="korgPeakSlider" type="range" min="1.0" max="9.6" step="0.1" value="4.2" class="vw-slider w-full" aria-label="MS-10 Korg35 Peak Resonance">
               </div>
             </div>
 
@@ -289,7 +296,7 @@
               <h2 class="font-mono text-xs sm:text-sm font-bold text-white uppercase tracking-widest">BBC Broadcast Master Exporter &amp; Stem Router</h2>
               <span id="recSampleRateBadge" class="font-mono text-[10px] bg-midnight-950 border border-plum-700 text-gold-400 px-2 py-0.5 rounded-sm">24-BIT PCM WAV</span>
             </div>
-            <p class="text-xs text-plum-400 mt-1">Render sample-aligned 24-bit WAV masters in ~2 seconds via OfflineAudioContext (including Bar 97 reverb tail &amp; -1.0 dBTP limiter) or capture live.</p>
+            <p class="text-xs text-plum-400 mt-1">Render sample-aligned 24-bit WAV masters in ~2 seconds via OfflineAudioContext (including Parallel Korg35 Bite, Bar 97 reverb tail &amp; -1.0 dBTP limiter).</p>
           </div>
           <div class="flex flex-wrap items-center gap-2 font-mono text-xs shrink-0">
             <div class="inline-flex rounded-sm border border-plum-900 bg-midnight-950 p-0.5" role="group" aria-label="Recording mode">
@@ -335,7 +342,7 @@
   </main>
 
   <footer class="py-6 text-center border-t border-midnight-850 bg-midnight-950 relative z-20">
-    <p class="font-mono text-xs text-plum-400 uppercase tracking-widest">VOLTAGE &amp; WAVE // THOUSAND KNIVES // BOSSA NOVA — BBC R128 BROADCAST MASTER</p>
+    <p class="font-mono text-xs text-plum-400 uppercase tracking-widest">VOLTAGE &amp; WAVE // THOUSAND KNIVES // BOSSA NOVA — BBC R128 + PARALLEL KORG35 BITE</p>
   </footer>
 
   <script>
@@ -352,7 +359,8 @@
     let ac = null;
     let masterGainValue = 0.92;
     let korgCutoffOffset = 0.0;
-    let korgPeakSetting = 3.4;
+    let korgPeakSetting = 4.2;
+    let korgBiteSetting = 0.68; // Parallel band-passed Korg35 OTA harmonic drive (0.0 to 1.2)
     let sq10ResetSteps = 5;
     let sq10UserLocked = false;
 
@@ -459,37 +467,37 @@
     }
 
     // =========================================================================
-    // 2. KORG MS-10, SQ-10 & VC-10 PATCH DATA (BROADCAST MASTER)
+    // 2. KORG MS-10, SQ-10 & VC-10 PATCH DATA (PARALLEL KORG35 BITE MASTER)
     // =========================================================================
     const VC10_ENS_S = [8, 's', 0, null, 0, null, 0, 0, 5.5, 2.0, 0, 0, null, null, 0, 2.4, 2.0, 5.2, 2.2];
 
     const PATCH_DATA = {
-      kick:    { name: "MS10 Kick",   rgb: "244, 63, 94",   s: [32,'t',0,2,0,null,0,0,4.1,5.6,0,0,null,null,0,0,1.22,0,0.82] },
-      snare:   { name: "MS10 Rim/Snr",rgb: "251, 113, 133", s: [16,'n',0,null,0,7.5,0,0,7.2,4.4,0,5.5,'s',0,0,0,0.68,0,0.32] },
+      kick:    { name: "MS10 Kick",   rgb: "244, 63, 94",   s: [32,'t',0,2,0,null,0,0,4.1,6.0,0,0,null,null,0,0,1.22,0,0.82] },
+      snare:   { name: "MS10 Rim/Snr",rgb: "251, 113, 133", s: [16,'n',0,null,0,7.5,0,0,7.2,4.6,0,5.5,'s',0,0,0,0.68,0,0.32] },
       hat:     { name: "Brush Hat",   rgb: "253, 164, 175", s: [0,'n',0,null,0,0,0,0,9.1,2.6,0,1.0,'s',0,0,0,0.24,0,0.09] },
-      bass:    { name: "MS10 Bossa",  rgb: "16, 185, 129",  s: [16,'q',0,null,0,null,0,0,4.2,3.4,0,6.0,null,null,0,0.02,1.28,1.2,0.22] },
-      arp:     { name: "SQ10 Marimba",rgb: "251, 191, 36",  s: [8,'s',0,null,0,null,0,0,6.2,3.4,0,0,null,null,0,0.08,1.38,0.8,0.34] },
+      bass:    { name: "MS10 Bossa",  rgb: "16, 185, 129",  s: [16,'q',0,null,0,null,0,0,4.2,4.2,0,6.0,null,null,0,0.02,1.28,1.2,0.22] },
+      arp:     { name: "SQ10 Marimba",rgb: "251, 191, 36",  s: [8,'s',0,null,0,null,0,0,6.2,4.0,0,0,null,null,0,0.08,1.38,0.8,0.34] },
       ens1:    { name: "VC10 Chmb 1", rgb: "148, 163, 184", s: VC10_ENS_S },
       ens2:    { name: "VC10 Chmb 2", rgb: "100, 116, 139", s: VC10_ENS_S },
       ens3:    { name: "VC10 Chmb 3", rgb: "203, 213, 225", s: VC10_ENS_S },
-      vocoder: { name: "VC10 20-Bnd", rgb: "251, 113, 133", s: [8,'s',0,null,0,null,0,0,6.7,3.4,0,0,null,null,0,0.18,1.85,4.6,0.48] },
+      vocoder: { name: "VC10 20-Bnd", rgb: "251, 113, 133", s: [8,'s',0,null,0,null,0,0,6.7,3.6,0,0,null,null,0,0.18,1.85,4.6,0.48] },
       whisper: { name: "Tape Air",    rgb: "253, 186, 116", s: [0,'n',0,null,0,6.0,0,0,8.1,2.8,0,0,'s',0,0,0.5,1.9,3.6,0.75] }
     };
 
     const BASE_VOLUMES = {
-      kick: 1.16, snare: 0.66, hat: 0.40,
+      kick: 1.18, snare: 0.68, hat: 0.42,
       bass: 1.24,
-      arp: 0.72,
-      ens1: 0.30, ens2: 0.30, ens3: 0.30,
-      vocoder: 0.88, whisper: 0.42
+      arp: 0.74,
+      ens1: 0.29, ens2: 0.29, ens3: 0.29,
+      vocoder: 0.90, whisper: 0.42
     };
 
     const SCORE_PARTS = [
-      { id: 'part1', num: 'TRK 01', title: 'MS-10 VELVET BOSSA BASS', spec: 'BOOK I P-01 & P-08 // MONO-MAKER (<110HZ) + VELVET SUB', color: '#10b981', rgb: '16, 185, 129',  voices: ['bass'], gain: 1.0, muted: false, solo: false },
-      { id: 'part2', num: 'TRK 02', title: 'MS-10 BRUSH & RIM POCKET',spec: 'BOOK I P-04 // SIDECHAIN KICK + GATED RIM + BRUSH',      color: '#f43f5e', rgb: '244, 63, 94',   voices: ['kick', 'snare', 'hat'], gain: 1.0, muted: false, solo: false },
-      { id: 'part3', num: 'TRK 03', title: 'SQ-10 GLASS MARIMBA HOOK',spec: 'BOOK II P-07 + P-08 // KORG35 OTA + AZIMUTH WIDTH',     color: '#fbbf24', rgb: '251, 191, 36',  voices: ['arp'], gain: 1.0, muted: false, solo: false },
-      { id: 'part4', num: 'TRK 04', title: 'VC-10 CHAMBER ENSEMBLE',  spec: 'BOOK III V-06 + P-03 // STEREO CHAMBER VOICINGS & PAD',   color: '#94a3b8', rgb: '148, 163, 184', voices: ['ens1', 'ens2', 'ens3'], gain: 1.0, muted: false, solo: false },
-      { id: 'part5', num: 'TRK 05', title: 'VC-10 20-BAND VOCODER',   spec: 'BOOK III V-01/V-02 // TOKYO FORMANT & PINK AIR',         color: '#fb7185', rgb: '251, 113, 133', voices: ['vocoder', 'whisper'], gain: 1.0, muted: false, solo: false }
+      { id: 'part1', num: 'TRK 01', title: 'MS-10 VELVET BOSSA BASS', spec: 'BOOK I P-01 & P-08 // MONO SUB + PARALLEL KORG35 SNARL', color: '#10b981', rgb: '16, 185, 129',  voices: ['bass'], gain: 1.0, muted: false, solo: false },
+      { id: 'part2', num: 'TRK 02', title: 'MS-10 BRUSH & RIM POCKET',spec: 'BOOK I P-04 // SIDECHAIN KICK + KORG35 RIM SNAP',         color: '#f43f5e', rgb: '244, 63, 94',   voices: ['kick', 'snare', 'hat'], gain: 1.0, muted: false, solo: false },
+      { id: 'part3', num: 'TRK 03', title: 'SQ-10 GLASS MARIMBA HOOK',spec: 'BOOK II P-07 + P-08 // PRE-VCF OTA + AZIMUTH WIDTH',     color: '#fbbf24', rgb: '251, 191, 36',  voices: ['arp'], gain: 1.0, muted: false, solo: false },
+      { id: 'part4', num: 'TRK 04', title: 'VC-10 CHAMBER ENSEMBLE',  spec: 'BOOK III V-06 + P-03 // 2.8KHZ POCKETED STEREO PADS',    color: '#94a3b8', rgb: '148, 163, 184', voices: ['ens1', 'ens2', 'ens3'], gain: 1.0, muted: false, solo: false },
+      { id: 'part5', num: 'TRK 05', title: 'VC-10 20-BAND VOCODER',   spec: 'BOOK III V-01/V-02 // GRITTY TOKYO FORMANTS + AIR',      color: '#fb7185', rgb: '251, 113, 133', voices: ['vocoder', 'whisper'], gain: 1.0, muted: false, solo: false }
     ];
 
     const DAW_TRACK_DEFS = [
@@ -502,10 +510,10 @@
     ];
 
     // =========================================================================
-    // 3. BBC RADIO R128 BROADCAST MASTERING ENGINE & KORG35 CIRCUIT MODEL
+    // 3. PARALLEL KORG35 BITE ENGINE & BBC RADIO R128 BROADCAST MASTERING BUS
     // =========================================================================
     let masterOut = null, masterBus = null, masterAnalyser = null, masterLimiter = null, masterTrim = null, masterSoftClip = null;
-    let railSagGainNode = null;
+    let railSagGainNode = null, liveBiteReturnNodes = [];
     const TRIM_GAIN = 0.72;
 
     function makeSoftClipCurve() {
@@ -523,34 +531,62 @@
     let recMode = 'ALL', isRecording = false, autoStopAtLoopEnd = false, recStartTime = 0;
     let recNode = null, recBuffers = {}, recPeaks = {}, renderedTakes = [];
 
-    // Musical Korg35 OTA diode-feedback curve for plucked/percussive voices (Glass Marimba, Rim, Vocoder carrier)
-    function makeKorg35ChipCurve(drive = 1.48, diodeAsym = 0.09) {
+    // Hard-driven asymmetric Korg35 OTA diode-feedback curve (used on pre-VCF & band-passed Parallel Bite path!)
+    function makeKorg35ChipCurve(drive = 2.95, diodeAsym = 0.22) {
       const n = 2048, curve = new Float32Array(n);
       const norm = Math.tanh(drive);
       for (let i = 0; i < n; i++) {
         const x = (i / 1024) - 1;
-        const biased = x + diodeAsym * (x * x - 0.12);
+        const biased = x + diodeAsym * (x * x - 0.14);
         const shaped = biased >= 0
-          ? Math.tanh(biased * drive * 1.06)
-          : Math.tanh(biased * drive * 0.94);
+          ? Math.tanh(biased * drive * 1.14)
+          : Math.tanh(biased * drive * 0.90);
         curve[i] = shaped / norm;
       }
       return curve;
     }
 
-    // Ultra-transparent Neve Class-A Master Transformer Glue Curve
-    function makeNeveClassACurve(drive = 1.14, bias = 0.04) {
+    // Neve Class-A Master Transformer Glue Curve (warmth & punch without clipping)
+    function makeNeveClassACurve(drive = 1.24, bias = 0.06) {
       const n = 2048, curve = new Float32Array(n);
       const norm = Math.tanh(drive);
       for (let i = 0; i < n; i++) {
         const x = (i / 1024) - 1;
         const biased = x + bias * (x * x - 0.12);
         const shaped = biased >= 0
-          ? Math.tanh(biased * drive * 1.02)
-          : Math.tanh(biased * drive * 0.98);
+          ? Math.tanh(biased * drive * 1.04)
+          : Math.tanh(biased * drive * 0.96);
         curve[i] = shaped / norm;
       }
       return curve;
+    }
+
+    // Parallel Korg35 Bite Stage: 100% clean fundamental core + band-passed (450Hz-4.2kHz) 3.1x Korg35 diode snarl!
+    function attachParallelKorg35Bite(ctx, sourceNode, destNode, drive = 3.1, bpHz = 1450, bpQ = 0.85, baseWeight = 0.34, biteGainList = null) {
+      const cleanPath = ctx.createGain();
+      cleanPath.gain.value = 0.86;
+      sourceNode.connect(cleanPath);
+      cleanPath.connect(destNode);
+
+      const bpPre = ctx.createBiquadFilter();
+      bpPre.type = 'bandpass';
+      bpPre.frequency.value = bpHz;
+      bpPre.Q.value = bpQ;
+
+      const korg35Shaper = ctx.createWaveShaper();
+      korg35Shaper.curve = makeKorg35ChipCurve(drive, 0.22);
+      korg35Shaper.oversample = '4x';
+
+      const biteReturn = ctx.createGain();
+      biteReturn.gain.value = baseWeight * korgBiteSetting;
+      biteReturn._baseWeight = baseWeight;
+
+      sourceNode.connect(bpPre);
+      bpPre.connect(korg35Shaper);
+      korg35Shaper.connect(biteReturn);
+      biteReturn.connect(destNode);
+
+      if (biteGainList) biteGainList.push(biteReturn);
     }
 
     function createTokyoRoomImpulse(ctx, durationSec = 1.50, decayRate = 2.6) {
@@ -604,7 +640,6 @@
       if (hostVoice && hostVoice.all) hostVoice.all.push(driftLfo);
     }
 
-    // Dual-Head Tape Azimuth Stereo Imager (0.42ms L/R offset — mono-compatible on FM/DAB)
     function createTapeAzimuthWidth(ctx, inputNode, azimuthSec = 0.00042) {
       const merger = ctx.createChannelMerger(2);
       const dlyL = ctx.createDelay(0.05); dlyL.delayTime.value = 0.0001;
@@ -621,32 +656,33 @@
         const hpf = ctx.createBiquadFilter(); hpf.type = 'highpass'; hpf.frequency.value = 34;
         const velvetBody = ctx.createBiquadFilter(); velvetBody.type = 'peaking'; velvetBody.frequency.value = 88; velvetBody.Q.value = 1.0; velvetBody.gain.value = 3.0;
         const mudDip = ctx.createBiquadFilter(); mudDip.type = 'peaking'; mudDip.frequency.value = 215; mudDip.Q.value = 1.2; mudDip.gain.value = -3.0;
-        const fingerWarmth = ctx.createBiquadFilter(); fingerWarmth.type = 'peaking'; fingerWarmth.frequency.value = 680; fingerWarmth.Q.value = 1.3; fingerWarmth.gain.value = 2.4;
-        inputNode.connect(hpf); hpf.connect(velvetBody); velvetBody.connect(mudDip); mudDip.connect(fingerWarmth);
-        return fingerWarmth;
+        const snarlPresence = ctx.createBiquadFilter(); snarlPresence.type = 'peaking'; snarlPresence.frequency.value = 920; snarlPresence.Q.value = 1.3; snarlPresence.gain.value = 2.8;
+        inputNode.connect(hpf); hpf.connect(velvetBody); velvetBody.connect(mudDip); mudDip.connect(snarlPresence);
+        return snarlPresence;
       }
       if (partId === 'part2') {
-        const kickThump = ctx.createBiquadFilter(); kickThump.type = 'peaking'; kickThump.frequency.value = 60; kickThump.Q.value = 1.1; kickThump.gain.value = 3.2;
-        const mudDip = ctx.createBiquadFilter(); mudDip.type = 'peaking'; mudDip.frequency.value = 310; mudDip.Q.value = 1.2; mudDip.gain.value = -2.6;
-        const rimCrisp = ctx.createBiquadFilter(); rimCrisp.type = 'peaking'; rimCrisp.frequency.value = 2250; rimCrisp.Q.value = 1.3; rimCrisp.gain.value = 2.8;
-        inputNode.connect(kickThump); kickThump.connect(mudDip); mudDip.connect(rimCrisp);
-        return rimCrisp;
+        const kickThump = ctx.createBiquadFilter(); kickThump.type = 'peaking'; kickThump.frequency.value = 60; kickThump.Q.value = 1.1; kickThump.gain.value = 3.4;
+        const mudDip = ctx.createBiquadFilter(); mudDip.type = 'peaking'; mudDip.frequency.value = 310; mudDip.Q.value = 1.2; mudDip.gain.value = -2.8;
+        const rimSnap = ctx.createBiquadFilter(); rimSnap.type = 'peaking'; rimSnap.frequency.value = 2400; rimSnap.Q.value = 1.3; rimSnap.gain.value = 3.2;
+        inputNode.connect(kickThump); kickThump.connect(mudDip); mudDip.connect(rimSnap);
+        return rimSnap;
       }
       if (partId === 'part3') {
         const hpf = ctx.createBiquadFilter(); hpf.type = 'highpass'; hpf.frequency.value = 260;
-        const bellShimmer = ctx.createBiquadFilter(); bellShimmer.type = 'peaking'; bellShimmer.frequency.value = 1850; bellShimmer.Q.value = 1.3; bellShimmer.gain.value = 3.0;
+        const bellShimmer = ctx.createBiquadFilter(); bellShimmer.type = 'peaking'; bellShimmer.frequency.value = 1950; bellShimmer.Q.value = 1.3; bellShimmer.gain.value = 3.2;
         inputNode.connect(hpf); hpf.connect(bellShimmer);
         return bellShimmer;
       }
       if (partId === 'part4') {
+        // 2.8kHz Presence Excavation (-2.5dB) so Glass Marimba & Vocoder bite slice right through!
         const hpf = ctx.createBiquadFilter(); hpf.type = 'highpass'; hpf.frequency.value = 210;
         const chamberBody = ctx.createBiquadFilter(); chamberBody.type = 'peaking'; chamberBody.frequency.value = 540; chamberBody.Q.value = 1.1; chamberBody.gain.value = 2.6;
-        const airSilk = ctx.createBiquadFilter(); airSilk.type = 'peaking'; airSilk.frequency.value = 2800; airSilk.Q.value = 1.1; airSilk.gain.value = 2.2;
-        inputNode.connect(hpf); hpf.connect(chamberBody); chamberBody.connect(airSilk);
-        return airSilk;
+        const leadPocketCarve = ctx.createBiquadFilter(); leadPocketCarve.type = 'peaking'; leadPocketCarve.frequency.value = 2800; leadPocketCarve.Q.value = 1.2; leadPocketCarve.gain.value = -2.5;
+        inputNode.connect(hpf); hpf.connect(chamberBody); chamberBody.connect(leadPocketCarve);
+        return leadPocketCarve;
       }
       const hpf = ctx.createBiquadFilter(); hpf.type = 'highpass'; hpf.frequency.value = 220;
-      const formantFocus = ctx.createBiquadFilter(); formantFocus.type = 'peaking'; formantFocus.frequency.value = 1350; formantFocus.Q.value = 1.2; formantFocus.gain.value = 3.0;
+      const formantFocus = ctx.createBiquadFilter(); formantFocus.type = 'peaking'; formantFocus.frequency.value = 1450; formantFocus.Q.value = 1.2; formantFocus.gain.value = 3.2;
       inputNode.connect(hpf); hpf.connect(formantFocus);
       return formantFocus;
     }
@@ -668,6 +704,7 @@
     // Unified Broadcast DSP Graph Builder (powers both Live AudioContext & Fast OfflineAudioContext)
     function buildBroadcastDspGraph(ctx, isOffline = false) {
       const { whiteBuf, pinkBuf } = createNoiseBuffers(ctx);
+      const biteGainList = [];
 
       const stereoSumBus = ctx.createGain();
       stereoSumBus.gain.value = 0.78;
@@ -726,12 +763,12 @@
       nevePresence.type = 'peaking';
       nevePresence.frequency.value = 3100;
       nevePresence.Q.value = 0.85;
-      nevePresence.gain.value = 1.6;
+      nevePresence.gain.value = 1.8;
 
       const neveAirShelf = ctx.createBiquadFilter();
       neveAirShelf.type = 'highshelf';
       neveAirShelf.frequency.value = 9500;
-      neveAirShelf.gain.value = 1.6;
+      neveAirShelf.gain.value = 1.8;
 
       const studioConvolver = ctx.createConvolver();
       studioConvolver.buffer = createTokyoRoomImpulse(ctx, 1.50, 2.6);
@@ -739,7 +776,7 @@
       studioReverbReturn.gain.value = 0.25;
 
       const classATransformer = ctx.createWaveShaper();
-      classATransformer.curve = makeNeveClassACurve(1.14, 0.04);
+      classATransformer.curve = makeNeveClassACurve(1.24, 0.06);
       classATransformer.oversample = '4x';
 
       // 3. 3-Band BBC R128 Multiband Broadcast Compressor (Low < 140Hz, Mid 140Hz-2.8kHz, High > 2.8kHz)
@@ -909,12 +946,12 @@
 
       const voiceMap = {};
       Object.keys(PATCH_DATA).forEach(id => {
-        voiceMap[id] = buildVoiceOnContext(ctx, id, PATCH_DATA[id], pBuses, whiteBuf, pinkBuf, isOffline);
+        voiceMap[id] = buildVoiceOnContext(ctx, id, PATCH_DATA[id], pBuses, whiteBuf, pinkBuf, isOffline, biteGainList);
       });
 
       return {
         masterOut: mOut, masterBus: mBus, masterLimiter: mLimiter, masterTrim: mTrim, masterSoftClip: mSoftClip,
-        railSagNode, partBuses: pBuses, partDynamicGains: pDynGains, partDuckGains: pDuckGains,
+        railSagNode, biteGainList, partBuses: pBuses, partDynamicGains: pDynGains, partDuckGains: pDuckGains,
         partAnalysers: pAnalysers, tracks: voiceMap, whiteBuf, pinkBuf
       };
     }
@@ -931,6 +968,7 @@
       masterTrim = g.masterTrim;
       masterSoftClip = g.masterSoftClip;
       railSagGainNode = g.railSagNode;
+      liveBiteReturnNodes = g.biteGainList;
       partBuses = g.partBuses;
       partDynamicGains = g.partDynamicGains;
       partDuckGains = g.partDuckGains;
@@ -953,7 +991,7 @@
       setupDawCaptureTap();
     }
 
-    function buildVoiceOnContext(ctx, id, pData, pBuses, whiteBuf, pinkBuf, isOffline = false) {
+    function buildVoiceOnContext(ctx, id, pData, pBuses, whiteBuf, pinkBuf, isOffline = false, biteGainList = null) {
       const s = pData.s, v = { all: [], P: pData }, N = (f, ...a) => ctx[f](...a);
       const src = (t, f) => { const o = N('createOscillator'); o.type = t; o.frequency.value = f; o.start(); v.all.push(o); return o; };
       const G = (g = 1) => { const n = N('createGain'); n.gain.value = g; return n; };
@@ -963,7 +1001,7 @@
       v.eg = cs();
       v.vcf = N('createBiquadFilter');
       v.vcf.type = 'lowpass';
-      const pre = G(0.48);
+      const pre = G(0.52);
       const vca = G(0);
 
       if (id === 'snare') {
@@ -980,12 +1018,8 @@
         v.osc.connect(bodyGain); bodyGain.connect(pre);
         v.osc2.connect(rimGain); rimGain.connect(pre);
 
-        const korg35Rim = N('createWaveShaper');
-        korg35Rim.curve = makeKorg35ChipCurve(1.44, 0.08);
-
         pre.connect(v.vcf);
-        v.vcf.connect(korg35Rim);
-        korg35Rim.connect(vca);
+        attachParallelKorg35Bite(ctx, v.vcf, vca, 2.8, 1950, 1.0, 0.44, biteGainList);
       } else if (id === 'hat') {
         const wn = G(0.28);
         nz(whiteBuf).connect(wn);
@@ -1005,52 +1039,56 @@
         pre.connect(v.vcf);
         v.vcf.connect(vca);
       } else if (id === 'bass') {
-        // Velvet-weighted MS-10 Studio Sub-Bass & Singing Portamento Lead (clean unclipped core + sub-triangle)
+        // Velvet-weighted MS-10 Bossa Sub-Bass + Pre-VCF OTA Overdrive + Parallel Band-Passed Korg35 Snarl!
         v.osc = src('square', 110);
         v.osc2 = src('triangle', 55);
         v.osc3 = src('sawtooth', 110);
         attachAnalogueDrift(ctx, v.osc, 0.21, 6, v);
         attachAnalogueDrift(ctx, v.osc2, 0.29, -5, v);
 
-        const sqGain  = G(0.48);
-        const subGain = G(0.68);
-        const sawGain = G(0.20);
+        const sqGain  = G(0.52);
+        const subGain = G(0.64);
+        const sawGain = G(0.26);
 
         v.osc.connect(sqGain); sqGain.connect(pre);
         v.osc2.connect(subGain); subGain.connect(pre);
         v.osc3.connect(sawGain); sawGain.connect(pre);
+
+        // Pre-VCF OTA saturation: drives the Korg35 lowpass filter before cutoff smooths harsh fizz
+        const otaPreDrive = N('createWaveShaper');
+        otaPreDrive.curve = makeKorg35ChipCurve(1.65, 0.14);
 
         const lowShelf = N('createBiquadFilter');
         lowShelf.type = 'lowshelf';
         lowShelf.frequency.value = 105;
         lowShelf.gain.value = 4.6;
 
-        pre.connect(v.vcf);
+        pre.connect(otaPreDrive);
+        otaPreDrive.connect(v.vcf);
         v.vcf.connect(lowShelf);
-        lowShelf.connect(vca);
+        attachParallelKorg35Bite(ctx, lowShelf, vca, 3.1, 880, 0.85, 0.48, biteGainList);
       } else if (id === 'arp') {
-        // Crystalline SQ-10 Glass Marimba Motif with Korg35 OTA harmonic bell
+        // Crystalline SQ-10 Glass Marimba Motif with Pre-VCF OTA Drive + Parallel Korg35 Harmonic Bite
         v.osc = src('triangle', 440);
         v.osc2 = src('sine', 880);
         v.osc3 = src('sawtooth', 440);
         attachAnalogueDrift(ctx, v.osc, 0.25, 7, v);
         attachAnalogueDrift(ctx, v.osc2, 0.37, -6, v);
 
-        const triBlend = G(0.60);
+        const triBlend = G(0.58);
         const bellBlend = G(0.32);
-        const sawEdge = G(0.20);
+        const sawEdge = G(0.24);
 
         v.osc.connect(triBlend); triBlend.connect(pre);
         v.osc2.connect(bellBlend); bellBlend.connect(pre);
         v.osc3.connect(sawEdge); sawEdge.connect(pre);
 
-        const korg35Marimba = N('createWaveShaper');
-        korg35Marimba.curve = makeKorg35ChipCurve(1.48, 0.09);
-        korg35Marimba.oversample = '2x';
+        const otaPreDrive = N('createWaveShaper');
+        otaPreDrive.curve = makeKorg35ChipCurve(1.60, 0.12);
 
-        pre.connect(v.vcf);
-        v.vcf.connect(korg35Marimba);
-        korg35Marimba.connect(vca);
+        pre.connect(otaPreDrive);
+        otaPreDrive.connect(v.vcf);
+        attachParallelKorg35Bite(ctx, v.vcf, vca, 2.9, 1750, 0.90, 0.46, biteGainList);
       } else if (id.startsWith('ens')) {
         v.osc = src('sawtooth', 220);
         v.osc2 = src('sawtooth', 221.0);
@@ -1069,7 +1107,7 @@
         pre.connect(v.vcf);
         v.vcf.connect(vca);
       } else if (id === 'vocoder') {
-        // Poised VC-10 20-Band Analog Vocoder (Book III V-01 & V-07)
+        // Poised VC-10 20-Band Analog Vocoder with Korg35 Carrier Grit
         v.osc = src('sawtooth', 110);
         v.osc2 = src('sawtooth', 220.4);
         attachAnalogueDrift(ctx, v.osc, 0.27, 7, v);
@@ -1079,10 +1117,11 @@
         v.osc2.connect(octGain);
         octGain.connect(pre);
 
-        const carrierWarm = N('createWaveShaper');
-        carrierWarm.curve = makeKorg35ChipCurve(1.46, 0.08);
-        pre.connect(carrierWarm);
+        const carrierDrive = N('createWaveShaper');
+        carrierDrive.curve = makeKorg35ChipCurve(2.4, 0.18);
+        pre.connect(carrierDrive);
 
+        const vcSumNode = G(1.0);
         v.vcBands = [];
         VC10_BAND_FREQS.forEach(centerHz => {
           const bp = N('createBiquadFilter');
@@ -1091,22 +1130,20 @@
           bp.Q.value = 8.6;
 
           const bandVca = G(0.15);
-          carrierWarm.connect(bp);
+          carrierDrive.connect(bp);
           bp.connect(bandVca);
-          bandVca.connect(vca);
+          bandVca.connect(vcSumNode);
           v.vcBands.push({ hz: centerHz, bp, gain: bandVca });
         });
+        attachParallelKorg35Bite(ctx, vcSumNode, vca, 2.6, 1500, 0.85, 0.38, biteGainList);
       } else {
-        // Tight, punchy MS-10 32' Triangle Sub Kick (Book I P-04)
+        // Tight, punchy MS-10 32' Triangle Sub Kick with Parallel Korg35 Knock
         v.osc = src('triangle', 110);
         attachAnalogueDrift(ctx, v.osc, 0.35, 4, v);
-        const korg35Kick = N('createWaveShaper');
-        korg35Kick.curve = makeKorg35ChipCurve(1.42, 0.08);
 
         v.osc.connect(pre);
         pre.connect(v.vcf);
-        v.vcf.connect(korg35Kick);
-        korg35Kick.connect(vca);
+        attachParallelKorg35Bite(ctx, v.vcf, vca, 2.7, 680, 0.90, 0.36, biteGainList);
       }
 
       const vsum = G(0.5);
@@ -1193,22 +1230,26 @@
 
     function applyKorgVcfOverride() {
       const readout = document.getElementById('korgVcfReadout');
+      const biteValEl = document.getElementById('korgBiteVal');
       const cutValEl = document.getElementById('korgCutoffVal');
       const peakValEl = document.getElementById('korgPeakVal');
 
+      if (biteValEl) biteValEl.textContent = `${Math.round(korgBiteSetting * 100)}%`;
       if (cutValEl) cutValEl.textContent = `${korgCutoffOffset >= 0 ? '+' : ''}${Math.round(korgCutoffOffset * 100)}%`;
       if (peakValEl) peakValEl.textContent = korgPeakSetting.toFixed(1);
       if (readout) {
-        const modeTxt = Math.abs(korgCutoffOffset) < 0.02 ? 'AUTO' : `${korgCutoffOffset > 0 ? '+' : ''}${Math.round(korgCutoffOffset * 100)}%`;
-        readout.textContent = `${modeTxt} // PEAK ${korgPeakSetting.toFixed(1)}`;
+        readout.textContent = `BITE ${Math.round(korgBiteSetting * 100)}% // Q ${korgPeakSetting.toFixed(1)}`;
       }
 
       if (!ac) return;
       const now = ac.currentTime;
+      liveBiteReturnNodes.forEach(bNode => {
+        bNode.gain.setTargetAtTime((bNode._baseWeight || 0.4) * korgBiteSetting, now, 0.02);
+      });
       ['bass', 'arp', 'ens1', 'ens2', 'ens3'].forEach(vid => {
         const trk = tracks[vid];
         if (trk && trk.vcf) {
-          const scale = vid === 'bass' ? 1.10 : (vid === 'arp' ? 1.15 : 0.95);
+          const scale = vid === 'bass' ? 1.18 : (vid === 'arp' ? 1.22 : 0.95);
           trk.vcf.Q.setTargetAtTime(korgPeakSetting * scale, now, 0.02);
         }
       });
@@ -1243,7 +1284,6 @@
       BAR_EVENTS.length = 0;
 
       for (let b = 0; b < TOTAL_BARS; b++) {
-        // Bar 97 (index 96): Dedicated silent broadcast mastering tail so studio chamber reverb & BBD echo ring out naturally!
         if (b >= MUSICAL_BARS) {
           BAR_EVENTS.push([]);
           continue;
@@ -1747,9 +1787,9 @@
             v.osc3.frequency.setValueAtTime(freq * 0.5, at);
           }
         }
-        // Component-Level Korg35 Dynamic OTA Feedback on Glass Marimba plucks
-        if (ev.voiceId === 'arp' && v.vcf) {
-          const baseQ = korgPeakSetting * 1.15;
+        // Component-Level Korg35 Dynamic OTA Feedback on Bass & Glass Marimba plucks
+        if ((ev.voiceId === 'bass' || ev.voiceId === 'arp') && v.vcf) {
+          const baseQ = korgPeakSetting * (ev.voiceId === 'bass' ? 1.18 : 1.22);
           const squashedQ = baseQ * (1.0 - 0.16 * vel);
           v.vcf.Q.cancelScheduledValues(at);
           v.vcf.Q.setValueAtTime(squashedQ, at);
@@ -1787,7 +1827,6 @@
           v.osc.frequency.setValueAtTime(132, at);
           v.osc.frequency.exponentialRampToValueAtTime(44, at + 0.055);
         }
-        // Subtle low-end sidechain pocket on bass & 1978 power-rail sag on Kick hits
         if (duckMap.part1) {
           const bassDuck = duckMap.part1.gain;
           bassDuck.cancelScheduledValues(at);
@@ -1853,7 +1892,7 @@
         printBtn.textContent = '⏳ Rendering 97-Bar Master...';
       }
       if (exportList) {
-        exportList.innerHTML = `<p class="col-span-full text-[11px] text-emerald-400 font-bold animate-pulse">⚡ RENDERING 97-BAR BBC R128 BROADCAST MASTER OFFLINE (${(sr/1000).toFixed(1)} kHz / 24-BIT)...</p>`;
+        exportList.innerHTML = `<p class="col-span-full text-[11px] text-emerald-400 font-bold animate-pulse">⚡ RENDERING 97-BAR BBC R128 + KORG35 BITE MASTER OFFLINE (${(sr/1000).toFixed(1)} kHz / 24-BIT)...</p>`;
       }
 
       try {
@@ -2886,8 +2925,14 @@
         document.getElementById('scopeWaveBtn').className = 'px-2.5 py-1 rounded-sm border border-plum-900 bg-midnight-950 text-plum-400 hover:text-white uppercase cursor-pointer';
       });
 
+      const biteSlider = document.getElementById('korgBiteSlider');
       const cutSlider = document.getElementById('korgCutoffSlider');
       const peakSlider = document.getElementById('korgPeakSlider');
+
+      biteSlider?.addEventListener('input', (e) => {
+        korgBiteSetting = parseFloat(e.target.value);
+        applyKorgVcfOverride();
+      });
 
       cutSlider?.addEventListener('input', (e) => {
         korgCutoffOffset = parseFloat(e.target.value);
@@ -2900,10 +2945,12 @@
       });
 
       document.getElementById('korgVcfResetBtn')?.addEventListener('click', () => {
+        korgBiteSetting = 0.68;
         korgCutoffOffset = 0.0;
-        korgPeakSetting = 3.4;
+        korgPeakSetting = 4.2;
+        if (biteSlider) biteSlider.value = '0.68';
         if (cutSlider) cutSlider.value = '0';
-        if (peakSlider) peakSlider.value = '3.4';
+        if (peakSlider) peakSlider.value = '4.2';
         applyKorgVcfOverride();
       });
 
