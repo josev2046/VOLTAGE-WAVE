@@ -1,0 +1,2735 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive browser DAW showcase of Mambo Voltaje (128), an industrial voltage-controlled Pérez Prado Mambo composition with continuous legato portamento trumpet phrasing for Korg MS-10, SQ-10 &amp; VC-10 by Voltage &amp; Wave.">
+  <meta name="theme-color" content="#070604">
+  <title>MAMBO VOLTAJE (128) // INDUSTRIAL VOLTAGE PÉREZ PRADO // VOLTAGE &amp; WAVE</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <script>
+    if (window.tailwind) {
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
+            gridTemplateColumns: { '16': 'repeat(16, minmax(0, 1fr))' },
+            colors: {
+              gold: { 300: '#fde047', 400: '#facc15', 500: '#eab308', 600: '#ca8a04' },
+              plum: { 200: '#fed7aa', 300: '#fdba74', 400: '#fb923c', 500: '#f97316', 600: '#ea580c', 700: '#c2410c', 900: '#7c2d12', 950: '#431407' },
+              midnight: { 850: '#19140e', 900: '#100c08', 950: '#070604' }
+            }
+          }
+        }
+      };
+    }
+  </script>
+  <style>
+    body { background-color: #070604; color: #fefce8; overflow-x: hidden; }
+    .scanlines::before {
+      content: " "; display: block; position: fixed; inset: 0;
+      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.22) 50%),
+                  linear-gradient(90deg, rgba(250, 204, 21, 0.04), rgba(244, 63, 94, 0.02), rgba(249, 115, 22, 0.03));
+      z-index: 50; background-size: 100% 2px, 3px 100%; pointer-events: none; opacity: 0.32;
+    }
+    .bg-synth-grid {
+      background-image: linear-gradient(to right, rgba(250, 204, 21, 0.045) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(244, 63, 94, 0.035) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .glow-text { text-shadow: 0 0 14px rgba(250, 204, 21, 0.78); }
+    input[type="range"].vw-slider { -webkit-appearance: none; appearance: none; background: #431407; height: 4px; border-radius: 2px; outline: none; }
+    input[type="range"].vw-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 12px; height: 16px; background: #facc15; border: 1px solid #070604; border-radius: 2px; cursor: pointer; box-shadow: 0 0 8px rgba(250, 204, 21, 0.7); }
+    input[type="range"].vw-slider::-moz-range-thumb { width: 12px; height: 16px; background: #facc15; border: 1px solid #070604; border-radius: 2px; cursor: pointer; }
+    .score-note { transition: transform 0.05s ease, filter 0.05s ease, box-shadow 0.05s ease; }
+    .score-note.active { filter: brightness(1.32); transform: scaleY(1.06); box-shadow: 0 0 12px var(--note-glow, rgba(250, 204, 21, 0.85)); z-index: 15; }
+    input[type="range"].vw-slider:focus-visible { outline: 2px solid #facc15; outline-offset: 5px; }
+    button:focus-visible, a:focus-visible, select:focus-visible { outline: 2px solid #facc15; outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, ::before, ::after { animation: none !important; transition: none !important; }
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #070604; }
+    ::-webkit-scrollbar-thumb { background: #7c2d12; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #facc15; }
+  </style>
+</head>
+<body class="antialiased relative selection:bg-gold-400 selection:text-midnight-950 flex flex-col min-h-screen">
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <!-- Fixed Telemetry & Transport Header -->
+  <header class="fixed w-full z-40 top-0 bg-midnight-950/95 backdrop-blur-md border-b border-midnight-850">
+    <div class="max-w-[96rem] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between py-2.5 gap-3">
+        <!-- Brand & Study Identity -->
+        <a href="https://voltageandwave.co.uk/compositions/" aria-label="Voltage &amp; Wave compositions" class="flex items-center gap-3 group min-w-0">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true" class="text-gold-400 w-6 h-6 shrink-0 group-hover:text-rose-400 transition-colors">
+            <path d="M2 12h4v-7h6v14h6v-7h4"/>
+          </svg>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="font-mono font-bold text-white tracking-widest text-sm sm:text-base whitespace-nowrap">VOLTAGE &amp; WAVE</span>
+              <span class="hidden sm:inline-block font-mono text-[10px] text-gold-300 border border-gold-500/40 bg-gold-500/10 px-2 py-0.5 uppercase tracking-widest whitespace-nowrap">Mambo Voltaje · 128 BPM</span>
+            </div>
+            <p class="font-mono text-[10px] text-rose-400 uppercase tracking-wider truncate">MS-10 · SQ-10 · VC-10 // Legato Horn-Bell Trumpet &amp; Pérez Prado // 96 Bars</p>
+          </div>
+        </a>
+
+        <!-- Telemetry HUD -->
+        <div class="order-3 xl:order-2 w-full xl:w-auto flex items-center justify-between sm:justify-start gap-3 sm:gap-4 bg-midnight-900/95 border border-midnight-850 px-3 py-1.5 rounded-sm font-mono">
+          <div class="text-center pr-3 border-r border-midnight-850">
+            <div class="text-[9px] text-gold-400 uppercase tracking-widest">Bar</div>
+            <div id="hudBar" class="text-sm sm:text-lg font-bold text-gold-300 glow-text leading-none mt-0.5">01<span class="text-plum-700 text-xs">/96</span></div>
+          </div>
+          <div class="text-center pr-3 border-r border-midnight-850">
+            <div class="text-[9px] text-gold-400 uppercase tracking-widest">Beat</div>
+            <div id="hudBeat" class="text-sm sm:text-lg font-bold text-white leading-none mt-0.5">1.1</div>
+          </div>
+          <div class="text-left pr-3 border-r border-midnight-850 min-w-[125px] sm:min-w-[155px]">
+            <div class="text-[9px] text-gold-400 uppercase tracking-widest">Act</div>
+            <div id="hudSection" class="text-xs sm:text-sm font-bold text-rose-400 leading-none mt-1 truncate">I. HAVANA VOLTAGE</div>
+          </div>
+          <div class="text-left pr-3 border-r border-midnight-850 min-w-[78px] sm:min-w-[92px]">
+            <div class="text-[9px] text-gold-400 uppercase tracking-widest">Harmony</div>
+            <div id="hudChord" class="text-sm sm:text-lg font-bold text-gold-300 leading-none mt-0.5 truncate">Gm6</div>
+          </div>
+          <div class="text-center">
+            <div class="text-[9px] text-gold-400 uppercase tracking-widest">SQ-10</div>
+            <div class="flex items-center justify-center mt-1.5">
+              <span id="sqTrigLed" class="w-2.5 h-2.5 rounded-full bg-gold-500/30 border border-gold-500/60 transition-all duration-75" title="SQ-10 Industrial Montuno Reset Pulse"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Transport Controls -->
+        <div class="order-2 xl:order-3 flex items-center gap-2 font-mono text-xs shrink-0">
+          <button id="playBtn" class="inline-flex items-center gap-1.5 bg-gold-400 hover:bg-gold-300 text-midnight-950 px-3.5 sm:px-4 py-2 font-bold uppercase tracking-wider rounded-sm transition-all shadow-[0_0_15px_rgba(250,204,21,0.35)] cursor-pointer">
+            <span id="playIcon" aria-hidden="true">▶</span> <span id="playLabel">Play</span>
+          </button>
+          <button id="stopBtn" class="inline-flex items-center gap-1.5 bg-midnight-900 hover:bg-midnight-850 border border-plum-900 text-plum-300 px-3 py-2 font-bold uppercase tracking-wider rounded-sm transition-colors cursor-pointer disabled:opacity-40 disabled:pointer-events-none" disabled>
+            <span aria-hidden="true">■</span> Stop
+          </button>
+          <button id="loopBtn" type="button" aria-pressed="true" title="Toggle 96-Bar Loop" class="px-2.5 py-2 border border-gold-500/50 bg-gold-500/15 text-gold-300 font-bold uppercase tracking-wider rounded-sm transition-colors cursor-pointer">
+            Loop: On
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="pt-32 xl:pt-20 pb-12 flex-1 relative z-10">
+    <div class="fixed inset-0 bg-synth-grid pointer-events-none [mask-image:linear-gradient(to_bottom,white,transparent)] -z-10" aria-hidden="true"></div>
+    <div class="max-w-[96rem] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-6 mt-4">
+
+      <!-- 1. Arrangement & Protocol Matrix Section -->
+      <section class="bg-midnight-900/90 border border-midnight-850 rounded-sm p-4 sm:p-5 shadow-2xl">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2 pb-3 mb-4 border-b border-midnight-850">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse shrink-0"></span>
+              <h1 class="font-mono text-sm sm:text-base font-bold text-white uppercase tracking-widest">Mambo Voltaje (128) // Continuous Legato Mambo Trumpet &amp; Pérez Prado</h1>
+            </div>
+            <p class="text-xs text-plum-200/85 mt-1 leading-relaxed max-w-4xl">
+              128 BPM Havana Mambo rewired as cheeky industrial voltage: acid-biting Tumbao bass, metallic oil-drum congas &amp; anvil cowbells, 8-step ring-mod clav-montuno, continuous legato portamento electric-metal trumpet phrases with breath-swells &amp; lip-slurs, and VC-10 robot-grunt "UGH! / DI-LO!" bursts.
+            </p>
+          </div>
+          <div class="font-mono text-xs text-gold-300 font-bold bg-midnight-950 border border-gold-500/35 px-3 py-1.5 rounded-sm self-start lg:self-center shrink-0">
+            96 BARS · 03:00.0
+          </div>
+        </div>
+
+        <!-- 8-Act Navigation Grid -->
+        <div class="mb-4">
+          <div class="font-mono text-[10px] text-plum-400 uppercase tracking-widest mb-2">Arrangement Acts (Click to Jump)</div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 font-mono text-[10px]" id="sectionNav">
+            <button data-jump="0"  class="sec-pill text-left px-2.5 py-1.5 rounded-sm border border-gold-400 bg-gold-500/20 text-gold-300 font-bold uppercase tracking-wider cursor-pointer transition-colors truncate">I. Havana Voltage (1–8)</button>
+            <button data-jump="8"  class="sec-pill text-left px-2.5 py-1.5 rounded-sm border border-plum-900 bg-midnight-950 text-plum-300 hover:border-gold-400/50 hover:text-white uppercase tracking-wider cursor-pointer transition-colors truncate">II. Metal Montuno (9–20)</button>
+            <button data-jump="20" class="sec-pill text-left px-2.5 py-1.5 rounded-sm border border-plum-900 bg-midnight-950 text-plum-300 hover:border-gold-400/50 hover:text-white uppercase tracking-wider cursor-pointer transition-colors truncate">III. Legato Horn (21–36)</button>
+            <button data-jump="36" class="sec-pill text-left px-2.5 py-1.5 rounded-sm border border-plum-900 bg-midnight-950 text-plum-300 hover:border-gold-400/50 hover:text-white uppercase tracking-wider cursor-pointer transition-colors truncate">IV. D7b9 Fuego (37–48)</button>
+            <button data-jump="48" class="sec-pill text-left px-2.5 py-1.5 rounded-sm border border-plum-900 bg-midnight-950 text-plum-300 hover:border-gold-400/50 hover:text-white uppercase tracking-wider cursor-pointer transition-colors truncate">V. Anvil &amp; "UGH!" (49–60)</button>
+            <button data-jump="60" class="sec-pill text-left px-2.5 py-1.5 rounded-sm border border-plum-900 bg-midnight-950 text-plum-300 hover:border-gold-400/50 hover:text-white uppercase tracking-wider cursor-pointer transition-colors truncate">VI. Bbmaj7 Lift (61–72)</button>
+            <button data-jump="72" class="sec-pill text-left px-2.5 py-1.5 rounded-sm border border-plum-900 bg-midnight-950 text-plum-300 hover:border-gold-400/50 hover:text-white uppercase tracking-wider cursor-pointer transition-colors truncate">VII. Lip-Trill Gliss (73–80)</button>
+            <button data-jump="80" class="sec-pill text-left px-2.5 py-1.5 rounded-sm border border-plum-900 bg-midnight-950 text-plum-300 hover:border-gold-400/50 hover:text-white uppercase tracking-wider cursor-pointer transition-colors truncate">VIII. Mambo Finale (81–96)</button>
+          </div>
+        </div>
+
+        <!-- 4 Hardware Cue Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 mb-3 font-mono text-[10px]">
+          <button type="button" onclick="jumpToProtocolCue(this)" data-proto-bar="0" data-proto-note="TRK 01 &amp; TRK 03 // Industrial Oil-Drum Conga &amp; Acid Tumbao Bass (Bars 01–08 — Act I): Wavefolded MS-10 Tumbao bass locked to metallic oil-drum congas, rim-clangs &amp; anvil cowbells." class="text-left bg-midnight-950 border border-midnight-850 hover:border-cyan-400/70 px-3 py-2 rounded-sm transition-colors cursor-pointer">
+            <span class="text-cyan-400 font-bold block">TRK 01 &amp; 03 // INDUSTRIAL TUMBAO</span>
+            <span class="text-plum-200/90">Oil-Drum Conga + Acid Bass</span>
+          </button>
+          <button type="button" onclick="jumpToProtocolCue(this)" data-proto-bar="8" data-proto-note="TRK 04 // Book II P-07 8-Step Ring-Mod Clav-Montuno (Bars 09–20 — Act II): Cheeky metallic clavinet-montuno ostinato panned Left (-52%) with inharmonic bell clang &amp; dotted-8th BBD echo." class="text-left bg-midnight-950 border border-midnight-850 hover:border-gold-400/70 px-3 py-2 rounded-sm transition-colors cursor-pointer">
+            <span class="text-gold-400 font-bold block">TRK 04 // 8-STEP METAL MONTUNO</span>
+            <span class="text-plum-200/90">Ring-Mod Clav + BBD Echo</span>
+          </button>
+          <button type="button" onclick="jumpToProtocolCue(this)" data-proto-bar="20" data-proto-note="TRK 02 // Continuous Legato Portamento Mambo Trumpet (Bars 21–36 &amp; 73–80 — Acts III &amp; VII): Unbroken single-breath horn phrases with real brass formant resonances (1.2kHz/2.4kHz), smooth lip-glides, dynamic crescendo swells &amp; delayed vibrato." class="text-left bg-midnight-950 border border-midnight-850 hover:border-orange-400/70 px-3 py-2 rounded-sm transition-colors cursor-pointer">
+            <span class="text-orange-400 font-bold block">TRK 02 // LEGATO HORN-BELL TRUMPET</span>
+            <span class="text-plum-200/90">Continuous Glides + Brass Formants</span>
+          </button>
+          <button type="button" onclick="jumpToProtocolCue(this)" data-proto-bar="48" data-proto-note="TRK 05 // VC-10 Robot-Prado 'UGH! / DI-LO!' &amp; Sub-Trombone (Bars 49–96 — Acts V–VIII): Dramatic full-band stops answered by cheeky formant-barked 'UGH! / DI-LO!' shouts &amp; gritty trombone blasts (+56% R)." class="text-left bg-midnight-950 border border-midnight-850 hover:border-emerald-400/70 px-3 py-2 rounded-sm transition-colors cursor-pointer">
+            <span class="text-emerald-400 font-bold block">TRK 05 // 'UGH! / DI-LO!' &amp; TROMBONE</span>
+            <span class="text-plum-200/90">Cheeky Formant Grunts + Brass</span>
+          </button>
+        </div>
+
+        <!-- Live Cue Status Strip -->
+        <div id="protocolCueBanner" class="mb-4 font-mono text-[11px] bg-midnight-950 border border-midnight-850 text-plum-200 px-3 py-2 rounded-sm flex items-start gap-2">
+          <span class="text-gold-400 font-bold shrink-0">CUE:</span>
+          <span id="protocolCueText" aria-live="polite" class="leading-snug">Select any act pill, cue card, or bar cell below to audition the 128 BPM Mambo Voltaje—now featuring continuous, single-breath legato portamento trumpet phrases with brass-bell formants and lip-slur glides.</span>
+        </div>
+
+        <!-- 96-Bar Arrangement Matrix -->
+        <div id="barMatrix" class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-16 gap-1"></div>
+      </section>
+
+      <!-- 2. Partiture / 5-Track Score Lanes -->
+      <section class="bg-midnight-900/90 border border-midnight-850 rounded-sm shadow-2xl overflow-hidden">
+        <div class="bg-midnight-950 border-b border-midnight-850 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <h2 class="font-mono text-xs font-bold text-gold-400 uppercase tracking-widest">Partiture / 5-Track Score Lanes</h2>
+            <span id="systemBadge" class="font-mono text-[11px] bg-midnight-900 border border-plum-900 text-plum-200 px-2.5 py-0.5 rounded-sm">SYSTEM 01 // BARS 01–04 (I. HAVANA VOLTAGE)</span>
+          </div>
+          <div class="inline-flex rounded-sm border border-plum-900 bg-midnight-900 p-0.5 font-mono text-[11px]">
+            <button id="view4Btn" type="button" aria-pressed="true" class="px-2.5 py-1 rounded-sm bg-gold-500/20 text-gold-300 font-bold uppercase cursor-pointer transition-colors">4-Bar System</button>
+            <button id="view16Btn" type="button" aria-pressed="false" class="px-2.5 py-1 rounded-sm text-plum-300 hover:text-white uppercase cursor-pointer transition-colors">16-Bar Window</button>
+            <button id="view96Btn" type="button" aria-pressed="false" class="px-2.5 py-1 rounded-sm text-plum-300 hover:text-white uppercase cursor-pointer transition-colors">96-Bar Score</button>
+          </div>
+        </div>
+        <div id="partitureBody" class="divide-y divide-midnight-850/90"></div>
+      </section>
+
+      <!-- 3. Oscilloscope & Hardware Synthesis Controls -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Oscilloscope Monitor -->
+        <div class="lg:col-span-7 bg-midnight-900/90 border border-midnight-850 rounded-sm p-4 flex flex-col">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+              <h2 class="font-mono text-xs font-bold text-white uppercase tracking-widest">Oscilloscope Monitor</h2>
+            </div>
+            <div class="inline-flex rounded-sm border border-plum-900 bg-midnight-950 p-0.5 font-mono text-[10px]">
+              <button id="scopeWaveBtn" type="button" aria-pressed="true" class="px-2.5 py-0.5 rounded-sm bg-gold-500/20 text-gold-300 font-bold uppercase cursor-pointer transition-colors">Wave</button>
+              <button id="scopeFreqBtn" type="button" aria-pressed="false" class="px-2.5 py-0.5 rounded-sm text-plum-300 hover:text-white uppercase cursor-pointer transition-colors">Freq</button>
+            </div>
+          </div>
+          <div class="relative flex-1 min-h-[220px] bg-midnight-950 border border-midnight-850 rounded-sm overflow-hidden">
+            <canvas id="scopeCanvas" role="img" aria-label="Oscilloscope showing the live output of each voice" class="absolute inset-0 w-full h-full block"></canvas>
+          </div>
+        </div>
+
+        <!-- Active Channels & Hardware Patch Panel -->
+        <div class="lg:col-span-5 bg-midnight-900/90 border border-midnight-850 rounded-sm p-4 flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center justify-between mb-2.5">
+              <h2 class="font-mono text-xs font-bold text-white uppercase tracking-widest">Active Channels (8 Voices)</h2>
+              <span id="elapsedClock" class="font-mono text-xs text-gold-400 font-bold">00:00.0 / 03:00.0</span>
+            </div>
+            <div id="voiceLedGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 font-mono text-[10px]"></div>
+          </div>
+
+          <!-- Authentic MS-10 Korg35 VCF & SQ-10 Reset Patch Panel -->
+          <div class="bg-midnight-950 border border-midnight-850 p-3 rounded-sm flex flex-col gap-3">
+            <div class="flex items-center justify-between font-mono text-[10px]">
+              <span class="text-gold-400 font-bold uppercase tracking-wider">MS-10 Korg35 &amp; Industrial Bus</span>
+              <div class="flex items-center gap-2">
+                <span id="korgVcfReadout" class="text-plum-300 font-bold">AUTO // PEAK 6.6</span>
+                <button type="button" id="korgVcfResetBtn" class="px-1.5 py-0.5 rounded-sm bg-midnight-900 border border-plum-900 text-plum-300 hover:text-white text-[9px] uppercase cursor-pointer">Reset</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-[9px]">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex justify-between text-plum-200">
+                  <span>CUTOFF OFFSET</span>
+                  <span id="korgCutoffVal" class="text-gold-400 font-bold">0%</span>
+                </div>
+                <input id="korgCutoffSlider" type="range" min="-0.85" max="1.0" step="0.01" value="0" class="vw-slider w-full" aria-label="MS-10 Korg35 Cutoff Offset">
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <div class="flex justify-between text-plum-200">
+                  <span>PEAK (KORG35 Q)</span>
+                  <span id="korgPeakVal" class="text-gold-400 font-bold">6.6</span>
+                </div>
+                <input id="korgPeakSlider" type="range" min="1.0" max="9.6" step="0.1" value="6.6" class="vw-slider w-full" aria-label="MS-10 Korg35 Peak Resonance">
+              </div>
+            </div>
+
+            <!-- SQ-10 TRIG OUT -> RESET IN Step Length Selector -->
+            <div class="pt-2 border-t border-midnight-850 flex flex-wrap items-center justify-between gap-2 font-mono text-[9px]">
+              <span class="text-plum-300 uppercase">SQ-10 MONTUNO RESET:</span>
+              <div class="inline-flex rounded-sm border border-plum-900 bg-midnight-900 p-0.5" role="group" aria-label="SQ-10 Reset Step Length">
+                <button type="button" data-sq-steps="auto" aria-pressed="true" title="Follow score: 8 steps (I-III), 6 steps (IV-V), 7 steps (VI-VIII)" class="sq-step-btn px-2 py-0.5 rounded-sm bg-gold-500/20 text-gold-300 font-bold cursor-pointer transition-colors">Auto</button>
+                <button type="button" data-sq-steps="8" aria-pressed="false" class="sq-step-btn px-2 py-0.5 rounded-sm text-plum-400 hover:text-white cursor-pointer transition-colors">8-Step</button>
+                <button type="button" data-sq-steps="6" aria-pressed="false" class="sq-step-btn px-2 py-0.5 rounded-sm text-plum-400 hover:text-white cursor-pointer transition-colors">6-Step</button>
+                <button type="button" data-sq-steps="7" aria-pressed="false" class="sq-step-btn px-2 py-0.5 rounded-sm text-plum-400 hover:text-white cursor-pointer transition-colors">7-Step</button>
+                <button type="button" data-sq-steps="5" aria-pressed="false" class="sq-step-btn px-2 py-0.5 rounded-sm text-plum-400 hover:text-white cursor-pointer transition-colors">5-Step</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-midnight-950 border border-midnight-850 p-3 rounded-sm flex items-center justify-between gap-4">
+            <label for="masterGainSlider" class="font-mono text-xs text-plum-300 uppercase tracking-wider shrink-0">Master Out</label>
+            <input id="masterGainSlider" type="range" min="0" max="1.4" step="0.01" value="0.92" class="vw-slider w-full">
+            <span id="masterGainVal" class="font-mono text-xs text-gold-400 font-bold w-10 text-right">92%</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Stem Exporter & Virtual Router Section -->
+      <section id="dawRecorderPanel" class="bg-midnight-900/90 border border-midnight-850 rounded-sm p-4 sm:p-5 shadow-2xl">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 mb-4 border-b border-midnight-850">
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="recHeaderLed" class="w-2 h-2 rounded-full bg-plum-700"></span>
+              <h2 class="font-mono text-xs sm:text-sm font-bold text-white uppercase tracking-widest">Stem Exporter &amp; Virtual Router</h2>
+              <span id="recSampleRateBadge" class="font-mono text-[10px] bg-midnight-950 border border-plum-700 text-gold-400 px-2 py-0.5 rounded-sm">24-BIT PCM WAV</span>
+            </div>
+            <p class="text-xs text-plum-300 mt-1">Capture sample-aligned 24-bit WAV stems printed through the industrial wavefolded &amp; parallel-smashed console bus.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 font-mono text-xs shrink-0">
+            <div class="inline-flex rounded-sm border border-plum-900 bg-midnight-950 p-0.5" role="group" aria-label="Recording mode">
+              <button type="button" data-rec-mode="ALL" aria-pressed="true" class="rec-mode-btn disabled:opacity-40 disabled:pointer-events-none px-2.5 py-1 rounded-sm bg-gold-500/20 text-gold-300 font-bold uppercase cursor-pointer transition-colors">Master + Stems</button>
+              <button type="button" data-rec-mode="STEMS" aria-pressed="false" class="rec-mode-btn disabled:opacity-40 disabled:pointer-events-none px-2.5 py-1 rounded-sm text-plum-400 hover:text-white uppercase cursor-pointer transition-colors">Stems Only</button>
+            </div>
+            <button type="button" id="recLiveBtn" class="inline-flex items-center gap-1.5 bg-red-600 hover:bg-red-500 text-white px-3.5 py-1.5 font-bold uppercase tracking-wider rounded-sm transition-colors cursor-pointer shadow-[0_0_12px_rgba(220,38,38,0.35)]">
+              <span id="recLiveIcon" aria-hidden="true">●</span> <span id="recLiveLabel">Rec Live</span>
+            </button>
+            <button type="button" id="printFullBtn" class="inline-flex items-center gap-1.5 bg-midnight-950 hover:bg-midnight-900 border border-gold-500/50 text-gold-400 px-3 py-1.5 font-bold uppercase tracking-wider rounded-sm transition-colors cursor-pointer">⚡ Print 96-Bar Study</button>
+          </div>
+        </div>
+        <div id="dawTrackGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 mb-4 font-mono"></div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-3 border-t border-midnight-850/80">
+          <div class="lg:col-span-5 bg-midnight-950 border border-midnight-850 p-3 rounded-sm flex flex-col justify-between gap-2.5 font-mono">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold text-white uppercase tracking-wider">Audio Interface Routing</span>
+              <span id="sinkChannelInfo" class="text-[10px] text-plum-300">2-Ch Stereo Out</span>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <select id="audioOutputSelect" aria-label="Audio Output Device" class="flex-1 bg-midnight-900 border border-plum-900 text-plum-200 text-[11px] px-2.5 py-1.5 rounded-sm outline-none focus:border-gold-400">
+                <option value="">System Default Audio Output</option>
+              </select>
+              <button type="button" id="refreshDevicesBtn" class="px-2.5 py-1.5 bg-midnight-900 hover:bg-midnight-850 border border-plum-700 text-plum-200 text-[10px] font-bold uppercase rounded-sm cursor-pointer">Scan Outs</button>
+            </div>
+          </div>
+          <div class="lg:col-span-7 bg-midnight-950 border border-midnight-850 p-3 rounded-sm flex flex-col justify-between gap-2 font-mono">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] font-bold text-white uppercase tracking-wider">Exported 24-Bit Stems</span>
+                <span id="recTimerLabel" class="text-[11px] text-plum-400">00:00.0</span>
+              </div>
+              <button type="button" id="downloadAllWavBtn" disabled class="px-3 py-1 rounded-sm bg-gold-500/20 border border-gold-500/50 text-gold-300 disabled:opacity-30 disabled:pointer-events-none hover:bg-gold-500/30 text-[10px] font-bold uppercase tracking-wider cursor-pointer transition-colors">↓ Download All</button>
+            </div>
+            <div id="wavExportList" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 min-h-[54px] items-center">
+              <p class="col-span-full text-[11px] text-plum-400">Arm tracks above and press <span class="text-red-400 font-bold">Rec Live</span> or <span class="text-gold-400 font-bold">Print 96-Bar Study</span>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="py-6 text-center border-t border-midnight-850 bg-midnight-950 relative z-20">
+    <p class="font-mono text-xs text-plum-400 uppercase tracking-widest">VOLTAGE &amp; WAVE // MAMBO VOLTAJE (128) // INDUSTRIAL VOLTAGE PÉREZ PRADO</p>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. MUSICAL & KORG HARDWARE CONSTANTS (128 BPM, CONTINUOUS LEGATO TRUMPET)
+    // =========================================================================
+    function midiToFreq(m, cents = 0) {
+      return 440 * Math.pow(2, ((m - 69) + cents / 100) / 12);
+    }
+    const mapFc = v => 40 * Math.pow(2, v * 0.9);
+    const tm    = v => v <= 0 ? 0.003 : 0.003 * Math.pow(10, 0.36 * v);
+    const dm    = v => Math.max(0.06, tm(v));
+
+    let ac = null;
+    let masterGainValue = 0.92;
+    let korgCutoffOffset = 0.0;
+    let korgPeakSetting = 6.6;
+    let sq10ResetSteps = 8;
+    let sq10UserLocked = false;
+
+    function clampFreq(hz) {
+      return Math.max(20, Math.min(ac ? ac.sampleRate * 0.45 : 20000, hz));
+    }
+
+    const BPM = 128; // Crisp Havana ballroom mambo tempo (96 bars = 180.00s / 03:00.0)
+    const BEAT_SEC = 60 / BPM;
+    const BAR_SEC = 4 * BEAT_SEC;
+    const TOTAL_BARS = 96;
+    const LOOP_SEC = TOTAL_BARS * BAR_SEC;
+
+    function formatClock(sec) {
+      const tenths = Math.floor(Math.max(0, sec) * 10 + 1e-6);
+      const mins = Math.floor(tenths / 600);
+      const rem = ((tenths % 600) / 10).toFixed(1).padStart(4, '0');
+      return `${String(mins).padStart(2, '0')}:${rem}`;
+    }
+
+    // 8-Act Evolving Arrangement (8 + 12 + 16 + 12 + 12 + 12 + 8 + 16 = 96 Bars)
+    const SECTIONS = [
+      {
+        id: 'HAVANA_VOLTAGE', label: 'I. HAVANA VOLTAGE', short: 'HAVANA', startBar: 0, endBar: 7,
+        desc: '8 Bars // Open Beat-1 anticipation, oil-drum Conga tumbao on Beat 4/4+, rim-clangs & anvil cowbell',
+        actMix: { part1: 1.08, part2: 0.78, part3: 1.08, part4: 0.78, part5: 0.84 }
+      },
+      {
+        id: 'MONTUNO_8', label: 'II. METAL MONTUNO', short: 'MONTUNO', startBar: 8, endBar: 19,
+        desc: '12 Bars // Cheeky 8-step ring-mod Clav-Montuno (-52% L) locks into the 2–3 Son Clave',
+        actMix: { part1: 1.04, part2: 0.78, part3: 1.04, part4: 1.24, part5: 0.80 }
+      },
+      {
+        id: 'PRADO_BRASS', label: 'III. LEGATO HORN', short: 'LEGATO', startBar: 20, endBar: 35,
+        desc: '16 Bars // Continuous legato portamento electric-metal trumpet answered by Trombone & "DI-LO!" shouts',
+        actMix: { part1: 1.04, part2: 1.04, part3: 1.06, part4: 1.14, part5: 0.96 }
+      },
+      {
+        id: 'D7B9_FUEGO', label: 'IV. D7b9 FUEGO', short: 'FUEGO', startBar: 36, endBar: 47,
+        desc: '12 Bars // Fiery minor-mambo progression (Gm6 -> D7b9 -> Cm9 -> D7b9) with lip-slurred horn lines',
+        actMix: { part1: 1.06, part2: 1.06, part3: 1.06, part4: 1.16, part5: 0.98 }
+      },
+      {
+        id: 'CONGA_UGH', label: 'V. ANVIL & "UGH!"', short: 'UGH!', startBar: 48, endBar: 59,
+        desc: '12 Bars // SURPRISE 1: Dramatic Pérez Prado band stops—oil-drum & anvil breaks punctuated by "UGH! / MAM-BO!"',
+        actMix: { part1: 1.10, part2: 0.74, part3: 1.12, part4: 1.06, part5: 1.26 }
+      },
+      {
+        id: 'BBMAJ7_LIFT', label: 'VI. Bbmaj7 LIFT', short: 'Bbmaj7', startBar: 60, endBar: 71,
+        desc: '12 Bars // SURPRISE 2: Sunlit relative-major lift (Cm9 -> F13 -> Bbmaj7#11 -> D7alt) with soaring legato horn',
+        actMix: { part1: 1.02, part2: 1.06, part3: 1.02, part4: 1.08, part5: 1.14 }
+      },
+      {
+        id: 'TRUMPET_SHAKE', label: 'VII. LIP-TRILL GLISS', short: 'GLISS', startBar: 72, endBar: 79,
+        desc: '8 Bars // Continuous half-step lip-trills & dramatic octave glissandos trading blows with Trombone',
+        actMix: { part1: 1.06, part2: 1.10, part3: 1.04, part4: 1.16, part5: 1.04 }
+      },
+      {
+        id: 'MAMBO_FINALE', label: 'VIII. MAMBO FINALE', short: 'FINALE', startBar: 80, endBar: 95,
+        desc: '16 Bars // Full industrial-mambo voltage culminating in the 4-bar Gm6/9 stinger coda (Bars 93–96)',
+        actMix: { part1: 1.08, part2: 1.08, part3: 1.08, part4: 1.16, part5: 1.16 }
+      }
+    ];
+
+    const CHORDS_MAMBO_2BAR = [
+      { name: 'Gm6',       rootMidi: 43, chord: [62, 64, 67, 70] },
+      { name: 'D7(b9)',    rootMidi: 38, chord: [63, 66, 69, 72] }
+    ];
+
+    const CHORDS_FUEGO_4BAR = [
+      { name: 'Gm6',       rootMidi: 43, chord: [62, 64, 67, 70] },
+      { name: 'D7(b9)',    rootMidi: 38, chord: [63, 66, 69, 72] },
+      { name: 'Cm9',       rootMidi: 36, chord: [62, 63, 67, 70] },
+      { name: 'D7(b9)',    rootMidi: 38, chord: [63, 66, 69, 72] }
+    ];
+
+    const CHORDS_BBMAJ7_4BAR = [
+      { name: 'Cm9',       rootMidi: 36, chord: [62, 63, 67, 70] },
+      { name: 'F13',       rootMidi: 41, chord: [62, 64, 69, 72] },
+      { name: 'Bbmaj7#11', rootMidi: 46, chord: [62, 64, 69, 72] },
+      { name: 'D7alt',     rootMidi: 38, chord: [63, 66, 70, 72] }
+    ];
+
+    const CHORDS_CODA_4BAR = [
+      { name: 'Cm9',       rootMidi: 36, chord: [62, 63, 67, 70] },
+      { name: 'D7(b9)',    rootMidi: 38, chord: [63, 66, 69, 72] },
+      { name: 'Gm6/9',     rootMidi: 43, chord: [64, 67, 70, 74] },
+      { name: 'Gm6/9',     rootMidi: 43, chord: [64, 67, 70, 74] }
+    ];
+
+    const VC10_BAND_FREQS = [
+      125, 160, 200, 250, 315, 400, 500, 630, 800, 1000,
+      1250, 1600, 2000, 2500, 3150, 4000, 5000, 6300, 7100, 8000
+    ];
+
+    const VC10_PRADO_SYLLABLES = {
+      UGH: { name: 'UGH!',  f1: 580, f2: 1020, f3: 2380 },
+      DI:  { name: 'DI-',   f1: 380, f2: 2150, f3: 2780 },
+      LO:  { name: 'LO!',   f1: 480, f2: 880,  f3: 2300 },
+      MAM: { name: 'MAM-',  f1: 740, f2: 1240, f3: 2500 },
+      BO:  { name: 'BO!',   f1: 460, f2: 840,  f3: 2280 }
+    };
+
+    function getSectionForBar(barIdx) {
+      return SECTIONS.find(s => barIdx >= s.startBar && barIdx <= s.endBar) || SECTIONS[0];
+    }
+
+    function getChordForBar(barIdx) {
+      if (barIdx >= 92) return CHORDS_CODA_4BAR[barIdx - 92];
+      const sec = getSectionForBar(barIdx);
+      const localBar = barIdx - sec.startBar;
+      if (sec.id === 'BBMAJ7_LIFT') return CHORDS_BBMAJ7_4BAR[localBar % 4];
+      if (sec.id === 'D7B9_FUEGO' || sec.id === 'CONGA_UGH') return CHORDS_FUEGO_4BAR[localBar % 4];
+      return CHORDS_MAMBO_2BAR[barIdx % 2];
+    }
+
+    // =========================================================================
+    // 2. KORG MS-10, SQ-10 & VC-10 PATCH DATA (LEGATO HORN-BELL TRUMPET)
+    // =========================================================================
+    const PATCH_DATA = {
+      congaLo:   { name: "P-04 OilConga", rgb: "244, 63, 94",  s: [32,'t',0,2,0,null,0,0,4.6,6.8,0,0,null,null,0,0,1.1,0,0.80] },
+      quintoSlp: { name: "P-05 RimClang", rgb: "251, 146, 60", s: [0,'n',0,null,0,8.2,0,0,7.8,5.4,0,6.0,'s',0,0,0,0.45,0,0.18] },
+      cowbell:   { name: "P-04 AnvilBell",rgb: "148, 163, 184",s: [8,'p',0,null,0,0,0,0,8.6,6.8,0,1.0,'s',0,0,0.004,0.32,0,0.12] },
+      babyBass:  { name: "P-01 AcidTumb", rgb: "34, 211, 238", s: [16,'s',0,null,0,null,0,0,4.8,6.4,0,4.5,null,null,0,0.006,1.15,2.0,0.20] },
+      metalBrass:{ name: "P-08 LegatoTrp",rgb: "250, 204, 21", s: [8,'s',0,null,0,null,0,0,7.4,5.4,0,0,null,null,0,0.028,1.85,7.8,0.34] },
+      montuno:   { name: "P-07 RingClav", rgb: "132, 204, 22", s: [8,'p',0,null,0,null,0,0,7.4,6.4,0,0,null,null,0,0.004,1.00,0.2,0.14] },
+      trombone:  { name: "V-03 GritTrom", rgb: "16, 185, 129", s: [16,'s',0,null,0,null,0,0,6.6,6.0,0,0,null,null,0,0.016,1.45,4.2,0.26] },
+      pradoGrunt:{ name: "V-01 RobotUgh", rgb: "167, 139, 250",s: [8,'s',0,null,0,null,0,0,7.2,5.0,0,0,null,null,0,0.010,0.95,2.4,0.18] }
+    };
+
+    const BASE_VOLUMES = {
+      congaLo: 1.36, quintoSlp: 0.94, cowbell: 0.60,
+      babyBass: 1.34, metalBrass: 1.06,
+      montuno: 0.90,
+      trombone: 0.88, pradoGrunt: 0.98
+    };
+
+    const SCORE_PARTS = [
+      { id: 'part1', num: 'TRK 01', title: 'MS-10 ACID-TUMBAO BASS',     spec: 'BOOK I P-01 // WAVEFOLDED TUMBAO & BEAT-4 ANTICIPATION', color: '#22d3ee', rgb: '34, 211, 238',  voices: ['babyBass'], gain: 1.0, muted: false, solo: false },
+      { id: 'part2', num: 'TRK 02', title: 'LEGATO PORTAMENTO TRUMPET',  spec: 'P-08 CONTINUOUS HORN-BELL // LIP-GLIDES & BREATH SWELLS', color: '#facc15', rgb: '250, 204, 21',  voices: ['metalBrass'], gain: 1.0, muted: false, solo: false },
+      { id: 'part3', num: 'TRK 03', title: 'OIL-DRUM CONGA & ANVIL BELL',spec: 'BOOK I P-04 & P-05 // INDUSTRIAL TUMBAO & RIM-CLANGS',   color: '#f43f5e', rgb: '244, 63, 94',   voices: ['congaLo', 'quintoSlp', 'cowbell'], gain: 1.0, muted: false, solo: false },
+      { id: 'part4', num: 'TRK 04', title: 'SQ-10 8-STEP RING-MOD CLAV', spec: 'BOOK II P-07 // PAN LEFT (-52%) METALLIC GUAJEO + BBD',  color: '#84cc16', rgb: '132, 204, 22',  voices: ['montuno'], gain: 1.0, muted: false, solo: false },
+      { id: 'part5', num: 'TRK 05', title: 'VC-10 "UGH!" & GRIT TROMBONE',spec:'BOOK III V-01 & V-03 // ROBOT PRADO (+56% R) & TROMB',  color: '#10b981', rgb: '16, 185, 129',  voices: ['trombone', 'pradoGrunt'], gain: 1.0, muted: false, solo: false }
+    ];
+
+    const DAW_TRACK_DEFS = [
+      { id: 'master', num: 'MST', name: 'Master_Mix',              fileSlug: '00_Master_Mix',              channels: 2, color: '#facc15', armed: true },
+      { id: 'part1',  num: 'T01', name: 'MS10_AcidTumbao_Bass',    fileSlug: '01_MS10_AcidTumbao_Bass',    channels: 1, color: '#22d3ee', armed: true },
+      { id: 'part2',  num: 'T02', name: 'Legato_Portamento_Horn',  fileSlug: '02_Legato_Portamento_Horn',  channels: 1, color: '#facc15', armed: true },
+      { id: 'part3',  num: 'T03', name: 'OilDrum_Conga_AnvilBell', fileSlug: '03_OilDrum_Conga_AnvilBell', channels: 1, color: '#f43f5e', armed: true },
+      { id: 'part4',  num: 'T04', name: 'SQ10_8Step_RingModClav',  fileSlug: '04_SQ10_8Step_RingModClav',  channels: 1, color: '#84cc16', armed: true },
+      { id: 'part5',  num: 'T05', name: 'VC10_RobotUgh_Trombone',  fileSlug: '05_VC10_RobotUgh_Trombone',  channels: 1, color: '#10b981', armed: true }
+    ];
+
+    // =========================================================================
+    // 3. PUNCHY PARALLEL RE-AMPING: API/NEVE IRON, BRASS-BELL FORMANTS & 3D STEREO
+    // =========================================================================
+    let masterOut = null, masterBus = null, masterAnalyser = null, masterLimiter = null, masterTrim = null, masterSoftClip = null;
+    const TRIM_GAIN = 0.68;
+    function makeSoftClipCurve() {
+      const n = 2049, curve = new Float32Array(n), ceil = 0.98;
+      for (let i = 0; i < n; i++) {
+        const x = (i / (n - 1)) * 2 - 1;
+        curve[i] = ceil * Math.tanh(x * 0.90) / Math.tanh(0.90);
+      }
+      return curve;
+    }
+    let partBuses = {}, partDynamicGains = {}, partDuckGains = {}, partAnalysers = {}, tracks = {};
+    let nW = null, nP = null, montunoDelay = null, brassChamberDelay = null, percRoomDelay = null;
+    let scopeMode = 'WAVE';
+    let recMode = 'ALL', isRecording = false, autoStopAtLoopEnd = false, recStartTime = 0;
+    let recNode = null, recBuffers = {}, recPeaks = {}, renderedTakes = [];
+
+    function makeConsoleIronCurve(drive = 1.65, bias = 0.10) {
+      const n = 2048, curve = new Float32Array(n);
+      const norm = Math.tanh(drive);
+      for (let i = 0; i < n; i++) {
+        const x = (i / 1024) - 1;
+        const biased = x + bias * (x * x - 0.12);
+        const shaped = biased >= 0
+          ? Math.tanh(biased * drive * 1.05)
+          : Math.tanh(biased * drive * 0.95);
+        curve[i] = shaped / norm;
+      }
+      return curve;
+    }
+
+    function makeElectricMetalFolderCurve(drive = 3.0, foldDepth = 0.30) {
+      const n = 2048, curve = new Float32Array(n);
+      for (let i = 0; i < n; i++) {
+        const x = (i / 1024) - 1;
+        const folded = Math.sin(x * drive * 1.48) * foldDepth + Math.tanh(x * drive * 1.28) * (1 - foldDepth * 0.55);
+        curve[i] = Math.max(-0.98, Math.min(0.98, folded));
+      }
+      return curve;
+    }
+
+    function createWoodyRoomImpulse(durationSec = 1.25, decayRate = 3.1) {
+      const len = Math.floor(ac.sampleRate * durationSec);
+      const impulse = ac.createBuffer(2, len, ac.sampleRate);
+      for (let ch = 0; ch < 2; ch++) {
+        const data = impulse.getChannelData(ch);
+        let lp = 0;
+        for (let i = 0; i < len; i++) {
+          const t = i / len;
+          const early = i < ac.sampleRate * 0.042 && (i % 331 === 0 || i % 541 === 0) ? (Math.random() * 2 - 1) * 0.48 : 0;
+          const white = (Math.random() * 2 - 1) * Math.pow(1 - t, decayRate);
+          lp = lp * 0.62 + (white + early) * 0.38;
+          data[i] = lp;
+        }
+      }
+      return impulse;
+    }
+
+    function attachAnalogueDrift(osc, rateHz, depthCents, hostVoice) {
+      if (!osc || !ac) return;
+      const driftLfo = ac.createOscillator();
+      driftLfo.type = 'sine';
+      driftLfo.frequency.value = rateHz;
+      const driftDepth = ac.createGain();
+      driftDepth.gain.value = depthCents;
+      driftLfo.connect(driftDepth);
+      driftDepth.connect(osc.detune);
+      driftLfo.start();
+      if (hostVoice && hostVoice.all) hostVoice.all.push(driftLfo);
+    }
+
+    function createBbdStereoChorus(inputNode, depthMs = 0.0020, rateHz = 0.64, wetMix = 0.36) {
+      const merger = ac.createChannelMerger(2);
+      const dryL = ac.createGain(); dryL.gain.value = 1.0;
+      const dryR = ac.createGain(); dryR.gain.value = 1.0;
+      const wetL = ac.createGain(); wetL.gain.value = wetMix;
+      const wetR = ac.createGain(); wetR.gain.value = wetMix;
+
+      const dlyL = ac.createDelay(0.1); dlyL.delayTime.value = 0.014;
+      const dlyR = ac.createDelay(0.1); dlyR.delayTime.value = 0.020;
+
+      const lfoL = ac.createOscillator(); lfoL.type = 'sine'; lfoL.frequency.value = rateHz;
+      const lfoR = ac.createOscillator(); lfoR.type = 'sine'; lfoR.frequency.value = rateHz * 1.13;
+
+      const modL = ac.createGain(); modL.gain.value = depthMs;
+      const modR = ac.createGain(); modR.gain.value = depthMs;
+
+      lfoL.connect(modL); modL.connect(dlyL.delayTime);
+      lfoR.connect(modR); modR.connect(dlyR.delayTime);
+      lfoL.start(); lfoR.start();
+
+      inputNode.connect(dryL); inputNode.connect(dryR);
+      inputNode.connect(dlyL); inputNode.connect(dlyR);
+      dlyL.connect(wetL); dlyR.connect(wetR);
+
+      dryL.connect(merger, 0, 0); wetL.connect(merger, 0, 0);
+      dryR.connect(merger, 0, 1); wetR.connect(merger, 0, 1);
+      return merger;
+    }
+
+    function buildTrackChannelStrip(partId, inputNode) {
+      if (partId === 'part1') {
+        const hpf = ac.createBiquadFilter(); hpf.type = 'highpass'; hpf.frequency.value = 34;
+        const lowBody = ac.createBiquadFilter(); lowBody.type = 'peaking'; lowBody.frequency.value = 88; lowBody.Q.value = 1.0; lowBody.gain.value = 3.4;
+        const boxDip = ac.createBiquadFilter(); boxDip.type = 'peaking'; boxDip.frequency.value = 210; boxDip.Q.value = 1.2; boxDip.gain.value = -3.0;
+        const acidPluck = ac.createBiquadFilter(); acidPluck.type = 'peaking'; acidPluck.frequency.value = 920; acidPluck.Q.value = 1.3; acidPluck.gain.value = 3.2;
+        inputNode.connect(hpf); hpf.connect(lowBody); lowBody.connect(boxDip); boxDip.connect(acidPluck);
+        return acidPluck;
+      }
+      if (partId === 'part2') {
+        // Acoustic Brass-Bell Acoustic Formant EQ for TRK 02 (1.15kHz trumpet flare + 2.45kHz brass bite + warm 250Hz chest)
+        const hpf = ac.createBiquadFilter(); hpf.type = 'highpass'; hpf.frequency.value = 150;
+        const brassChest = ac.createBiquadFilter(); brassChest.type = 'peaking'; brassChest.frequency.value = 250; brassChest.Q.value = 1.0; brassChest.gain.value = 2.8;
+        const bellFormant1 = ac.createBiquadFilter(); bellFormant1.type = 'peaking'; bellFormant1.frequency.value = 1150; bellFormant1.Q.value = 1.6; bellFormant1.gain.value = 3.6;
+        const bellFormant2 = ac.createBiquadFilter(); bellFormant2.type = 'peaking'; bellFormant2.frequency.value = 2450; bellFormant2.Q.value = 1.5; bellFormant2.gain.value = 3.8;
+        const silkRoll = ac.createBiquadFilter(); silkRoll.type = 'lowpass'; silkRoll.frequency.value = 6400; silkRoll.Q.value = 0.7;
+        inputNode.connect(hpf); hpf.connect(brassChest); brassChest.connect(bellFormant1); bellFormant1.connect(bellFormant2); bellFormant2.connect(silkRoll);
+        return silkRoll;
+      }
+      if (partId === 'part3') {
+        const congaThump = ac.createBiquadFilter(); congaThump.type = 'peaking'; congaThump.frequency.value = 68; congaThump.Q.value = 1.1; congaThump.gain.value = 3.4;
+        const mudDip = ac.createBiquadFilter(); mudDip.type = 'peaking'; mudDip.frequency.value = 310; mudDip.Q.value = 1.2; mudDip.gain.value = -2.8;
+        const metalClang = ac.createBiquadFilter(); metalClang.type = 'peaking'; metalClang.frequency.value = 2500; metalClang.Q.value = 1.3; metalClang.gain.value = 3.8;
+        inputNode.connect(congaThump); congaThump.connect(mudDip); mudDip.connect(metalClang);
+        return metalClang;
+      }
+      if (partId === 'part4') {
+        const hpf = ac.createBiquadFilter(); hpf.type = 'highpass'; hpf.frequency.value = 200;
+        const pianoBody = ac.createBiquadFilter(); pianoBody.type = 'peaking'; pianoBody.frequency.value = 360; pianoBody.Q.value = 1.2; pianoBody.gain.value = 2.4;
+        const ringSnap = ac.createBiquadFilter(); ringSnap.type = 'peaking'; ringSnap.frequency.value = 1650; ringSnap.Q.value = 1.3; ringSnap.gain.value = 3.8;
+        inputNode.connect(hpf); hpf.connect(pianoBody); pianoBody.connect(ringSnap);
+        return ringSnap;
+      }
+      const hpf = ac.createBiquadFilter(); hpf.type = 'highpass'; hpf.frequency.value = 150;
+      const vocalChest = ac.createBiquadFilter(); vocalChest.type = 'peaking'; vocalChest.frequency.value = 980; vocalChest.Q.value = 1.1; vocalChest.gain.value = 3.4;
+      inputNode.connect(hpf); hpf.connect(vocalChest);
+      return vocalChest;
+    }
+
+    function applyActMixAutomation(secId, atTime = null) {
+      if (!ac) return;
+      const sec = SECTIONS.find(s => s.id === secId) || SECTIONS[0];
+      const mix = sec.actMix || { part1: 1, part2: 1, part3: 1, part4: 1, part5: 1 };
+      const t = atTime !== null ? atTime : ac.currentTime;
+      Object.entries(mix).forEach(([partId, targetMult]) => {
+        const dynNode = partDynamicGains[partId];
+        if (dynNode) {
+          dynNode.gain.cancelScheduledValues(t);
+          dynNode.gain.setTargetAtTime(targetMult, t, 0.16);
+        }
+      });
+    }
+
+    function initAudioEngine() {
+      if (ac) return;
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      ac = new AudioCtx();
+
+      const stereoSumBus = ac.createGain();
+      stereoSumBus.gain.value = 0.78;
+      stereoSumBus.channelCount = 2;
+      stereoSumBus.channelCountMode = 'explicit';
+      stereoSumBus.channelInterpretation = 'speakers';
+
+      const pultecLowBoost = ac.createBiquadFilter();
+      pultecLowBoost.type = 'peaking';
+      pultecLowBoost.frequency.value = 58;
+      pultecLowBoost.Q.value = 0.8;
+      pultecLowBoost.gain.value = 3.4;
+
+      const pultecLowAtten = ac.createBiquadFilter();
+      pultecLowAtten.type = 'peaking';
+      pultecLowAtten.frequency.value = 250;
+      pultecLowAtten.Q.value = 1.0;
+      pultecLowAtten.gain.value = -2.4;
+
+      const nevePresence = ac.createBiquadFilter();
+      nevePresence.type = 'peaking';
+      nevePresence.frequency.value = 3200;
+      nevePresence.Q.value = 0.85;
+      nevePresence.gain.value = 2.0;
+
+      const neveAirShelf = ac.createBiquadFilter();
+      neveAirShelf.type = 'highshelf';
+      neveAirShelf.frequency.value = 9500;
+      neveAirShelf.gain.value = 1.8;
+
+      const studioConvolver = ac.createConvolver();
+      studioConvolver.buffer = createWoodyRoomImpulse(1.25, 3.1);
+      const studioReverbReturn = ac.createGain();
+      studioReverbReturn.gain.value = 0.22;
+
+      const classATransformer = ac.createWaveShaper();
+      classATransformer.curve = makeConsoleIronCurve(1.65, 0.10);
+      classATransformer.oversample = '4x';
+
+      // Parallel New-York Style Industrial Punch Bus
+      const dryMixPath = ac.createGain();
+      dryMixPath.gain.value = 0.86;
+
+      const parallelSmashComp = ac.createDynamicsCompressor();
+      parallelSmashComp.threshold.value = -24.0;
+      parallelSmashComp.knee.value = 6;
+      parallelSmashComp.ratio.value = 9.0;
+      parallelSmashComp.attack.value = 0.015;
+      parallelSmashComp.release.value = 0.095;
+
+      const parallelSmashReturn = ac.createGain();
+      parallelSmashReturn.gain.value = 0.35;
+
+      const parallelSum = ac.createGain();
+      parallelSum.gain.value = 1.0;
+
+      const busGlueComp = ac.createDynamicsCompressor();
+      busGlueComp.threshold.value = -12.0;
+      busGlueComp.knee.value = 8;
+      busGlueComp.ratio.value = 2.0;
+      busGlueComp.attack.value = 0.025;
+      busGlueComp.release.value = 0.18;
+
+      masterOut = ac.createGain();
+      masterOut.gain.value = masterGainValue;
+      masterBus = ac.createGain();
+      masterBus.gain.value = 1.0;
+      masterBus.channelCount = 2;
+      masterBus.channelCountMode = 'explicit';
+      masterBus.channelInterpretation = 'speakers';
+
+      masterLimiter = ac.createDynamicsCompressor();
+      masterLimiter.threshold.value = -1.5;
+      masterLimiter.knee.value = 2;
+      masterLimiter.ratio.value = 14;
+      masterLimiter.attack.value = 0.004;
+      masterLimiter.release.value = 0.10;
+
+      masterTrim = ac.createGain();
+      masterTrim.gain.value = TRIM_GAIN;
+      masterSoftClip = ac.createWaveShaper();
+      masterSoftClip.curve = makeSoftClipCurve();
+      masterSoftClip.oversample = '4x';
+
+      masterAnalyser = ac.createAnalyser();
+      masterAnalyser.fftSize = 1024;
+      masterAnalyser.smoothingTimeConstant = 0.74;
+
+      // Dotted-eighth BBD Echo on TRK 04 (Ring-Mod Clav-Montuno panned Left -> Echo bounces Right)
+      montunoDelay = ac.createDelay(1.5);
+      montunoDelay.delayTime.value = BEAT_SEC * 0.75;
+      const bbdWow = ac.createOscillator();
+      bbdWow.type = 'sine';
+      bbdWow.frequency.value = 0.52;
+      const bbdWowGain = ac.createGain();
+      bbdWowGain.gain.value = 0.0018;
+      bbdWow.connect(bbdWowGain);
+      bbdWowGain.connect(montunoDelay.delayTime);
+      bbdWow.start();
+
+      const montunoDelayFilter = ac.createBiquadFilter();
+      montunoDelayFilter.type = 'lowpass';
+      montunoDelayFilter.frequency.value = 2500;
+      const montunoFeedback = ac.createGain();
+      montunoFeedback.gain.value = 0.34;
+      const montunoSend = ac.createGain();
+      montunoSend.gain.value = 0.28;
+      const montunoEchoPan = ac.createStereoPanner();
+      montunoEchoPan.pan.value = 0.52;
+
+      montunoDelay.connect(montunoDelayFilter);
+      montunoDelayFilter.connect(montunoFeedback);
+      montunoFeedback.connect(montunoDelay);
+      montunoDelayFilter.connect(montunoSend);
+      montunoSend.connect(montunoEchoPan);
+      montunoEchoPan.connect(stereoSumBus);
+
+      // Slapback Ballroom Echo on TRK 02 (Legato Portamento Trumpet) & TRK 05 (Prado Grunts & Trombone)
+      brassChamberDelay = ac.createDelay(1.5);
+      brassChamberDelay.delayTime.value = BEAT_SEC * 0.5;
+      const leadFilter = ac.createBiquadFilter();
+      leadFilter.type = 'lowpass';
+      leadFilter.frequency.value = 2900;
+      const leadFb = ac.createGain();
+      leadFb.gain.value = 0.30;
+      const leadSend = ac.createGain();
+      leadSend.gain.value = 0.26;
+      brassChamberDelay.connect(leadFilter);
+      leadFilter.connect(leadFb);
+      leadFb.connect(brassChamberDelay);
+      leadFilter.connect(leadSend);
+      leadSend.connect(stereoSumBus);
+
+      // Tight Industrial Club Room Ambience on TRK 03 (Oil-Drum Conga & Anvil Bell)
+      percRoomDelay = ac.createDelay(0.5);
+      percRoomDelay.delayTime.value = 0.042;
+      const drmLp = ac.createBiquadFilter();
+      drmLp.type = 'lowpass';
+      drmLp.frequency.value = 2900;
+      const drmFb = ac.createGain();
+      drmFb.gain.value = 0.24;
+      const drmSend = ac.createGain();
+      drmSend.gain.value = 0.26;
+      percRoomDelay.connect(drmLp);
+      drmLp.connect(drmFb);
+      drmFb.connect(percRoomDelay);
+      drmLp.connect(drmSend);
+      drmSend.connect(stereoSumBus);
+
+      const trackPanMap = {
+        part1: 0.0,
+        part2: 0.0,
+        part3: 0.0,
+        part4: -0.52,
+        part5: 0.56
+      };
+
+      const trackReverbSendMap = {
+        part1: 0.04,
+        part2: 0.38,
+        part3: 0.20,
+        part4: 0.14,
+        part5: 0.34
+      };
+
+      SCORE_PARTS.forEach(part => {
+        const rawBus = ac.createGain();
+        rawBus.gain.value = 1.0;
+
+        const eqOut = buildTrackChannelStrip(part.id, rawBus);
+
+        const dynGain = ac.createGain();
+        dynGain.gain.value = SECTIONS[0].actMix[part.id] || 1.0;
+        eqOut.connect(dynGain);
+
+        const duckGain = ac.createGain();
+        duckGain.gain.value = 1.0;
+        dynGain.connect(duckGain);
+
+        partBuses[part.id] = rawBus;
+        partDynamicGains[part.id] = dynGain;
+        partDuckGains[part.id] = duckGain;
+
+        const panner = ac.createStereoPanner();
+        panner.pan.value = trackPanMap[part.id] || 0.0;
+
+        const revSend = ac.createGain();
+        revSend.gain.value = trackReverbSendMap[part.id] || 0.2;
+        duckGain.connect(revSend);
+        revSend.connect(studioConvolver);
+
+        if (part.id === 'part2') {
+          const chorused = createBbdStereoChorus(duckGain, 0.0018, 0.64, 0.34);
+          chorused.connect(stereoSumBus);
+          duckGain.connect(brassChamberDelay);
+        } else if (part.id === 'part4') {
+          duckGain.connect(panner);
+          panner.connect(stereoSumBus);
+          duckGain.connect(montunoDelay);
+        } else {
+          duckGain.connect(panner);
+          panner.connect(stereoSumBus);
+          if (part.id === 'part5') duckGain.connect(brassChamberDelay);
+          if (part.id === 'part3') duckGain.connect(percRoomDelay);
+        }
+
+        const an = ac.createAnalyser();
+        an.fftSize = 1024;
+        an.smoothingTimeConstant = 0.74;
+        duckGain.connect(an);
+        partAnalysers[part.id] = an;
+      });
+
+      studioConvolver.connect(studioReverbReturn);
+      studioReverbReturn.connect(pultecLowBoost);
+      stereoSumBus.connect(pultecLowBoost);
+
+      pultecLowBoost.connect(pultecLowAtten);
+      pultecLowAtten.connect(nevePresence);
+      nevePresence.connect(neveAirShelf);
+      neveAirShelf.connect(classATransformer);
+
+      classATransformer.connect(dryMixPath);
+      classATransformer.connect(parallelSmashComp);
+      parallelSmashComp.connect(parallelSmashReturn);
+
+      dryMixPath.connect(parallelSum);
+      parallelSmashReturn.connect(parallelSum);
+
+      parallelSum.connect(busGlueComp);
+      busGlueComp.connect(masterOut);
+      masterOut.connect(masterTrim);
+      masterTrim.connect(masterLimiter);
+      masterLimiter.connect(masterSoftClip);
+      masterSoftClip.connect(masterBus);
+      masterBus.connect(masterAnalyser);
+      masterBus.connect(ac.destination);
+      ac.cp = stereoSumBus;
+
+      const L = ac.sampleRate * 3;
+      nW = ac.createBuffer(1, L, ac.sampleRate);
+      nP = ac.createBuffer(1, L, ac.sampleRate);
+      const w = nW.getChannelData(0), p = nP.getChannelData(0);
+      let a = 0, b = 0, c = 0, d = 0, e = 0, f = 0, g = 0;
+      for (let i = 0; i < L; i++) {
+        const x = Math.random() * 2 - 1;
+        w[i] = x;
+        a = 0.99886 * a + x * 0.0555179;
+        b = 0.99332 * b + x * 0.0750759;
+        c = 0.96900 * c + x * 0.1538520;
+        d = 0.86650 * d + x * 0.3104856;
+        e = 0.55000 * e + x * 0.5329522;
+        f = -0.7616 * f - x * 0.0168980;
+        p[i] = (a + b + c + d + e + f + g + x * 0.5362) * 0.12;
+        g = x * 0.115926;
+      }
+
+      const noiseFloorSrc = ac.createBufferSource();
+      noiseFloorSrc.buffer = nP;
+      noiseFloorSrc.loop = true;
+      const noiseFloorFilter = ac.createBiquadFilter();
+      noiseFloorFilter.type = 'bandpass';
+      noiseFloorFilter.frequency.value = 1100;
+      noiseFloorFilter.Q.value = 0.65;
+      const noiseFloorGain = ac.createGain();
+      noiseFloorGain.gain.value = 0.0012;
+      noiseFloorSrc.connect(noiseFloorFilter);
+      noiseFloorFilter.connect(noiseFloorGain);
+      noiseFloorGain.connect(masterBus);
+      noiseFloorSrc.start();
+
+      Object.keys(PATCH_DATA).forEach(id => { tracks[id] = buildVoice(id, PATCH_DATA[id]); });
+      applyMixerGains();
+      applyKorgVcfOverride();
+
+      const srBadge = document.getElementById('recSampleRateBadge');
+      if (srBadge) srBadge.textContent = `${(ac.sampleRate / 1000).toFixed(1)} kHz // 24-BIT WAV`;
+      updateSinkChannelInfo();
+      setupDawCaptureTap();
+    }
+
+    function buildVoice(id, pData) {
+      const s = pData.s, v = { all: [], P: pData }, N = (f, ...a) => ac[f](...a);
+      const src = (t, f) => { const o = N('createOscillator'); o.type = t; o.frequency.value = f; o.start(); v.all.push(o); return o; };
+      const G = (g = 1) => { const n = N('createGain'); n.gain.value = g; return n; };
+      const cs = () => { const o = N('createConstantSource'); o.offset.value = 0; o.start(); v.all.push(o); return o; };
+      const nz = b => { const o = N('createBufferSource'); o.buffer = b; o.loop = true; o.start(); v.all.push(o); return o; };
+
+      v.eg = cs();
+      v.vcf = N('createBiquadFilter');
+      v.vcf.type = 'lowpass';
+      const pre = G(0.48);
+      const vca = G(0);
+
+      if (id === 'pradoGrunt') {
+        v.osc = src('sawtooth', 130.81);
+        v.osc2 = src('square', 130.81);
+        v.osc2.detune.value = 14;
+        attachAnalogueDrift(v.osc, 0.37, 14, v);
+
+        const chestSaw = G(0.64);
+        const chestSq = G(0.46);
+        const vocalBreath = G(0.24);
+        v.osc.connect(chestSaw); chestSaw.connect(pre);
+        v.osc2.connect(chestSq); chestSq.connect(pre);
+        nz(nP).connect(vocalBreath); vocalBreath.connect(pre);
+
+        const gruntDrive = N('createWaveShaper');
+        gruntDrive.curve = makeElectricMetalFolderCurve(2.4, 0.25);
+        pre.connect(gruntDrive);
+
+        v.vcBands = [];
+        VC10_BAND_FREQS.forEach(centerHz => {
+          const bp = N('createBiquadFilter');
+          bp.type = 'bandpass';
+          bp.frequency.value = centerHz;
+          bp.Q.value = 8.4;
+
+          const bandVca = G(0.16);
+          gruntDrive.connect(bp);
+          bp.connect(bandVca);
+          bandVca.connect(vca);
+          v.vcBands.push({ hz: centerHz, bp, gain: bandVca });
+        });
+      } else if (id === 'trombone') {
+        v.osc = src('sawtooth', 98.00);
+        v.osc2 = src('square', 146.83);
+        v.osc2.detune.value = 10;
+        attachAnalogueDrift(v.osc, 0.23, 9, v);
+        attachAnalogueDrift(v.osc2, 0.31, -9, v);
+
+        const tbnFund = G(0.66);
+        const tbnFifth = G(0.40);
+        v.osc.connect(tbnFund); tbnFund.connect(pre);
+        v.osc2.connect(tbnFifth); tbnFifth.connect(pre);
+
+        const tbnFolder = N('createWaveShaper');
+        tbnFolder.curve = makeElectricMetalFolderCurve(2.5, 0.26);
+
+        pre.connect(v.vcf);
+        v.vcf.connect(tbnFolder);
+        tbnFolder.connect(vca);
+      } else if (id === 'quintoSlp') {
+        const wn = G(0.42);
+        nz(nW).connect(wn);
+        wn.connect(pre);
+        v.osc = src('square', 330);
+        v.osc2 = src('triangle', 612);
+        attachAnalogueDrift(v.osc, 0.35, 8, v);
+        attachAnalogueDrift(v.osc2, 0.49, 10, v);
+
+        const slapBody = G(0.56);
+        const rimPing = G(0.36);
+        v.osc.connect(slapBody); slapBody.connect(pre);
+        v.osc2.connect(rimPing); rimPing.connect(pre);
+
+        const rimFolder = N('createWaveShaper');
+        rimFolder.curve = makeElectricMetalFolderCurve(2.2, 0.22);
+
+        pre.connect(v.vcf);
+        v.vcf.connect(rimFolder);
+        rimFolder.connect(vca);
+      } else if (id === 'cowbell') {
+        v.osc = src('square', 540);
+        v.osc2 = src('square', 812);
+        const bell1 = G(0.50);
+        const bell2 = G(0.50);
+        v.osc.connect(bell1); bell1.connect(pre);
+        v.osc2.connect(bell2); bell2.connect(pre);
+
+        const bellBp = N('createBiquadFilter');
+        bellBp.type = 'bandpass';
+        bellBp.frequency.value = 760;
+        bellBp.Q.value = 3.0;
+
+        const anvilDrive = N('createWaveShaper');
+        anvilDrive.curve = makeConsoleIronCurve(2.1, 0.16);
+
+        pre.connect(bellBp);
+        bellBp.connect(anvilDrive);
+        anvilDrive.connect(vca);
+      } else if (id === 'babyBass') {
+        v.osc = src('sawtooth', 98.00);
+        v.osc2 = src('square', 98.00);
+        v.oscSub = src('triangle', 49.00);
+        attachAnalogueDrift(v.osc, 0.21, 8, v);
+        attachAnalogueDrift(v.osc2, 0.29, -7, v);
+
+        const sawBody = G(0.64);
+        const sqEdge = G(0.34);
+        const subFund = G(0.76);
+        v.osc.connect(sawBody); sawBody.connect(pre);
+        v.osc2.connect(sqEdge); sqEdge.connect(pre);
+        v.oscSub.connect(subFund); subFund.connect(pre);
+
+        const subShelf = N('createBiquadFilter');
+        subShelf.type = 'lowshelf';
+        subShelf.frequency.value = 115;
+        subShelf.gain.value = 5.2;
+
+        const bassIron = N('createWaveShaper');
+        bassIron.curve = makeConsoleIronCurve(1.85, 0.14);
+
+        pre.connect(v.vcf);
+        v.vcf.connect(bassIron);
+        bassIron.connect(subShelf);
+        subShelf.connect(vca);
+      } else if (id === 'metalBrass') {
+        // Real-Trumpet-Inspired Continuous Legato Portamento Synth Horn (TRK 02):
+        // - Dual slightly-detuned brass-bore sawtooths + warm sub-octave triangle + breath-noise air
+        // - Continuous legato pitch glides (setTargetAtTime) without cutting off the envelope mid-phrase!
+        // - Breath-pressure dynamic swells (envelope rises on sustained notes just like a real brass player!)
+        v.osc = src('sawtooth', 392.00);
+        v.osc2 = src('sawtooth', 392.00);
+        v.osc2.detune.value = 11;
+        v.oscSub = src('triangle', 196.00);
+        attachAnalogueDrift(v.osc, 0.21, 8, v);
+        attachAnalogueDrift(v.osc2, 0.33, -8, v);
+
+        const saw1 = G(0.66);
+        const saw2 = G(0.52);
+        const subBody = G(0.50);
+        const breathNoise = G(0.08);
+        const breathBp = N('createBiquadFilter');
+        breathBp.type = 'bandpass';
+        breathBp.frequency.value = 2800;
+        breathBp.Q.value = 1.8;
+
+        v.osc.connect(saw1); saw1.connect(pre);
+        v.osc2.connect(saw2); saw2.connect(pre);
+        v.oscSub.connect(subBody); subBody.connect(pre);
+        nz(nP).connect(breathBp); breathBp.connect(breathNoise); breathNoise.connect(pre);
+
+        v.vibOsc = src('sine', 6.4);
+        v.vibGain = G(0);
+        v.vibOsc.connect(v.vibGain);
+        v.vibGain.connect(v.osc.frequency);
+        v.vibGain.connect(v.osc2.frequency);
+
+        const postDiode = N('createWaveShaper');
+        postDiode.curve = makeConsoleIronCurve(2.05, 0.15);
+        postDiode.oversample = '4x';
+
+        pre.connect(v.vcf);
+        v.vcf.connect(postDiode);
+        postDiode.connect(vca);
+      } else if (id === 'montuno') {
+        v.osc = src('square', 392.00);
+        v.osc2 = src('triangle', 950.20);
+        attachAnalogueDrift(v.osc, 0.27, 8, v);
+        attachAnalogueDrift(v.osc2, 0.39, -8, v);
+
+        const pnoFund = G(0.64);
+        const pnoMetal = G(0.38);
+        v.osc.connect(pnoFund); pnoFund.connect(pre);
+        v.osc2.connect(pnoMetal); pnoMetal.connect(pre);
+
+        const clavFolder = N('createWaveShaper');
+        clavFolder.curve = makeElectricMetalFolderCurve(2.4, 0.28);
+
+        pre.connect(v.vcf);
+        v.vcf.connect(clavFolder);
+        clavFolder.connect(vca);
+      } else {
+        v.osc = src('triangle', 165);
+        v.osc2 = src('square', 82);
+        attachAnalogueDrift(v.osc, 0.39, 6, v);
+        const headGain = G(0.68);
+        const shellGain = G(0.46);
+        v.osc.connect(headGain); headGain.connect(pre);
+        v.osc2.connect(shellGain); shellGain.connect(pre);
+
+        const drumIron = N('createWaveShaper');
+        drumIron.curve = makeConsoleIronCurve(1.9, 0.15);
+
+        pre.connect(v.vcf);
+        v.vcf.connect(drumIron);
+        drumIron.connect(vca);
+      }
+
+      const vsum = G(0.5), clip = N('createWaveShaper');
+      clip.curve = new Float32Array([0, 0, 2]);
+      vsum.connect(clip);
+      clip.connect(vca.gain);
+      const ge = G(0.92);
+      v.eg.connect(ge);
+      ge.connect(vsum);
+
+      v.out = G(BASE_VOLUMES[id]);
+      vca.connect(v.out);
+      const ownerPart = SCORE_PARTS.find(p => p.voices.includes(id));
+      if (ownerPart && partBuses[ownerPart.id]) v.out.connect(partBuses[ownerPart.id]);
+      else v.out.connect(ac.cp);
+
+      v.an = ac.createAnalyser();
+      v.an.fftSize = 2048;
+      v.an.smoothingTimeConstant = 0.74;
+      v.out.connect(v.an);
+
+      const t = ac.currentTime;
+      v.vcf.frequency.setTargetAtTime(clampFreq(mapFc(s[8])), t, 0.02);
+      v.vcf.Q.setTargetAtTime(s[9] * (id === 'metalBrass' ? 1.15 : 1.25), t, 0.02);
+      return v;
+    }
+
+    const hold = (o, t) => {
+      try { if (o.cancelAndHoldAtTime) { o.cancelAndHoldAtTime(t); return; } } catch (e) {}
+      o.cancelScheduledValues(t);
+    };
+
+    function schedOn(v, at, vel = 1.0, cleanMonoBreath = false, customAttack = null) {
+      const s = v.P.s, o = v.eg.offset;
+      const a = customAttack !== null ? customAttack : tm(s[15]);
+      const h = tm(s[14]);
+      const peak = Math.max(0.12, Math.min(1.0, vel));
+      hold(o, at);
+      if (cleanMonoBreath) {
+        o.setTargetAtTime(0, at, 0.0014);
+        o.setValueAtTime(0, at + 0.004);
+        o.linearRampToValueAtTime(peak, at + 0.004 + a);
+      } else {
+        o.setValueAtTime(0, at);
+        o.linearRampToValueAtTime(peak, at + a);
+      }
+      const startHold = at + (cleanMonoBreath ? 0.004 : 0) + a + (s[14] ? h : 0);
+      o.setValueAtTime(peak, startHold);
+      o.setTargetAtTime((s[17] / 10) * peak, startHold, dm(s[16]) / 3);
+    }
+
+    function schedOff(v, at, customRelease = null) {
+      const o = v.eg.offset;
+      hold(o, at);
+      const rel = customRelease !== null ? customRelease : Math.max(0.005, Math.min(0.45, dm(v.P.s[18]) / 3));
+      o.setTargetAtTime(0, at, rel);
+    }
+
+    function triggerPradoGrunt(v, ev, at) {
+      if (!v || !v.vcBands) return;
+      const syllable = ev.syllable || VC10_PRADO_SYLLABLES.UGH;
+      const durSec = ev.durSec || ((ev.durBeats || 0.35) * BEAT_SEC);
+      const pitchHz = midiToFreq(ev.midi || 48, 0);
+
+      if (v.osc) {
+        v.osc.frequency.cancelScheduledValues(at);
+        v.osc.frequency.setValueAtTime(pitchHz * 1.12, at);
+        v.osc.frequency.exponentialRampToValueAtTime(pitchHz * 0.88, at + durSec * 0.9);
+      }
+      if (v.osc2) {
+        v.osc2.frequency.cancelScheduledValues(at);
+        v.osc2.frequency.setValueAtTime(pitchHz * 1.12, at);
+        v.osc2.frequency.exponentialRampToValueAtTime(pitchHz * 0.88, at + durSec * 0.9);
+      }
+
+      v.vcBands.forEach(band => {
+        const d1 = Math.log2(band.hz / syllable.f1);
+        const d2 = Math.log2(band.hz / syllable.f2);
+        const d3 = Math.log2(band.hz / syllable.f3);
+
+        const g1 = Math.exp(-(d1 * d1) / 0.14) * 1.25;
+        const g2 = Math.exp(-(d2 * d2) / 0.12) * 1.06;
+        const g3 = Math.exp(-(d3 * d3) / 0.16) * 0.65;
+        const targetGain = Math.min(1.35, 0.04 + g1 + g2 + g3);
+
+        hold(band.gain.gain, at);
+        band.gain.gain.setTargetAtTime(targetGain, at, 0.010);
+      });
+      schedOn(v, at, ev.vel !== undefined ? ev.vel : 0.98, true, 0.010);
+      schedOff(v, at + durSec, 0.09);
+    }
+
+    function computeKorg35Cutoff(baseHz) {
+      const mult = Math.pow(4.2, korgCutoffOffset);
+      return clampFreq(baseHz * mult);
+    }
+
+    function applyKorgVcfOverride() {
+      const readout = document.getElementById('korgVcfReadout');
+      const cutValEl = document.getElementById('korgCutoffVal');
+      const peakValEl = document.getElementById('korgPeakVal');
+
+      if (cutValEl) cutValEl.textContent = `${korgCutoffOffset >= 0 ? '+' : ''}${Math.round(korgCutoffOffset * 100)}%`;
+      if (peakValEl) peakValEl.textContent = korgPeakSetting.toFixed(1);
+      if (readout) {
+        const modeTxt = Math.abs(korgCutoffOffset) < 0.02 ? 'AUTO' : `${korgCutoffOffset > 0 ? '+' : ''}${Math.round(korgCutoffOffset * 100)}%`;
+        readout.textContent = `${modeTxt} // PEAK ${korgPeakSetting.toFixed(1)}`;
+      }
+
+      if (!ac) return;
+      const now = ac.currentTime;
+      ['babyBass', 'metalBrass', 'montuno', 'trombone'].forEach(vid => {
+        const trk = tracks[vid];
+        if (trk && trk.vcf) {
+          const scale = vid === 'metalBrass' ? 1.15 : 1.20;
+          trk.vcf.Q.setTargetAtTime(korgPeakSetting * scale, now, 0.02);
+        }
+      });
+    }
+
+    function applyMixerGains() {
+      if (!ac) return;
+      const anySolo = SCORE_PARTS.some(p => p.solo);
+      SCORE_PARTS.forEach(part => {
+        const active = anySolo ? part.solo : !part.muted;
+        const mult = active ? part.gain : 0;
+        part.voices.forEach(vid => {
+          if (tracks[vid] && tracks[vid].out) tracks[vid].out.gain.setTargetAtTime(BASE_VOLUMES[vid] * mult, ac.currentTime, 0.02);
+        });
+      });
+    }
+
+    // =========================================================================
+    // 4. 96-BAR MAMBO VOLTAJE (128 BPM) SCORE — CONTINUOUS LEGATO TRUMPET
+    // =========================================================================
+    const BAR_EVENTS = [];
+
+    function buildScoreEvents() {
+      BAR_EVENTS.length = 0;
+
+      for (let b = 0; b < TOTAL_BARS; b++) {
+        const sec = getSectionForBar(b);
+        const chord = getChordForBar(b);
+        const localBar = b - sec.startBar;
+        const isAnswerBar = (b % 2 === 1);
+        const isCoda = (b >= 92);
+        const isPradoStop = (sec.id === 'CONGA_UGH' && (localBar === 3 || localBar === 7 || localBar === 11));
+        const events = [];
+
+        const defaultCycleSteps =
+          sec.id === 'D7B9_FUEGO' || sec.id === 'CONGA_UGH' ? 6 :
+          sec.id === 'BBMAJ7_LIFT' || sec.id === 'MAMBO_FINALE' ? 7 : 8;
+        const effectiveSqSteps = sq10UserLocked ? sq10ResetSteps : defaultCycleSteps;
+
+        // ---------------------------------------------------------------------
+        // TRK 03 (part3): OIL-DRUM CONGA, RIM-CLANG & ANVIL COWBELL (2–3 Son Clave)
+        // ---------------------------------------------------------------------
+        if (b === 95) {
+          events.push({ type: 'congaLo',   partId: 'part3', voiceId: 'congaLo',   rawBeatOff: 0.00, durSec: 0.22, vel: 1.00, label: 'STINGER!' });
+          events.push({ type: 'quintoSlp', partId: 'part3', voiceId: 'quintoSlp', rawBeatOff: 0.00, durSec: 0.16, vel: 0.96, label: 'CLANG!' });
+          events.push({ type: 'cowbell',   partId: 'part3', voiceId: 'cowbell',   rawBeatOff: 0.00, durSec: 0.25, vel: 0.94, label: 'ANVIL!' });
+        } else if (isPradoStop) {
+          events.push({ type: 'congaLo',   partId: 'part3', voiceId: 'congaLo',   rawBeatOff: 0.00, durSec: 0.18, vel: 1.00, label: 'STOP HIT!' });
+          events.push({ type: 'quintoSlp', partId: 'part3', voiceId: 'quintoSlp', rawBeatOff: 0.00, durSec: 0.14, vel: 0.96, label: 'CLANG!' });
+          events.push({ type: 'quintoSlp', partId: 'part3', voiceId: 'quintoSlp', rawBeatOff: 3.50, durSec: 0.10, vel: 0.88, label: 'PICKUP' });
+          events.push({ type: 'quintoSlp', partId: 'part3', voiceId: 'quintoSlp', rawBeatOff: 3.75, durSec: 0.10, vel: 0.94, label: 'PICKUP' });
+        } else {
+          events.push({ type: 'congaLo', partId: 'part3', voiceId: 'congaLo', rawBeatOff: 0.00, durSec: 0.14, vel: 0.86, label: 'TUMBAO' });
+          events.push({ type: 'congaLo', partId: 'part3', voiceId: 'congaLo', rawBeatOff: 3.00, durSec: 0.22, vel: 1.00, label: 'OPEN CONG' });
+          events.push({ type: 'congaLo', partId: 'part3', voiceId: 'congaLo', rawBeatOff: 3.50, durSec: 0.22, vel: 0.94, label: 'OPEN 4+' });
+          if (isAnswerBar) {
+            events.push({ type: 'congaLo', partId: 'part3', voiceId: 'congaLo', rawBeatOff: 1.50, durSec: 0.16, vel: 0.84, label: 'CONG 2+' });
+          }
+
+          const claveHits = isAnswerBar
+            ? [0.00, 0.75, 1.50, 2.50, 3.00]
+            : [1.00, 2.00, 3.00, 3.75];
+          claveHits.forEach((off) => {
+            events.push({
+              type: 'quintoSlp', partId: 'part3', voiceId: 'quintoSlp', rawBeatOff: off, durSec: 0.09,
+              vel: (off === 1.00 || off === 3.00) ? 0.96 : 0.78,
+              label: (off === 1.00 || off === 3.00) ? 'RIM !' : 'CLAVE'
+            });
+          });
+
+          [0.00, 1.00, 1.50, 2.00, 3.00, 3.50].forEach(off => {
+            const onBeat = (off % 1 === 0);
+            events.push({
+              type: 'cowbell', partId: 'part3', voiceId: 'cowbell', rawBeatOff: off,
+              durSec: onBeat ? 0.09 : 0.055,
+              vel: onBeat ? 0.88 : 0.56,
+              label: onBeat ? 'ANVIL' : 'BELL &'
+            });
+          });
+        }
+
+        // ---------------------------------------------------------------------
+        // TRK 01 (part1): MS-10 ACID-TUMBAO BASS
+        // ---------------------------------------------------------------------
+        const r = chord.rootMidi;
+        if (b === 95) {
+          events.push({
+            type: 'note', partId: 'part1', voiceId: 'babyBass', rawBeatOff: 0.00, durBeats: 0.65,
+            midi: 43, cutoffHz: 340, envPeakHz: 860, vel: 1.00, label: 'G2 STING!'
+          });
+        } else if (isPradoStop) {
+          events.push({
+            type: 'note', partId: 'part1', voiceId: 'babyBass', rawBeatOff: 0.00, durBeats: 0.55,
+            midi: r, cutoffHz: 320, envPeakHz: 780, vel: 1.00, label: 'STOP BASS'
+          });
+        } else {
+          const tumbao = isAnswerBar
+            ? [
+                { off: 0.00, int: 0,  dur: 0.65, glide: 0,     vel: 0.96, lbl: 'TUMB R' },
+                { off: 1.50, int: 7,  dur: 0.85, glide: 0.018, vel: 0.94, lbl: 'TUMB 5' },
+                { off: 3.00, int: 12, dur: 0.45, glide: 0.020, vel: 0.96, lbl: 'OCT POP' },
+                { off: 3.50, int: 7,  dur: 0.45, glide: 0.018, vel: 0.98, lbl: 'ANTIC 5' }
+              ]
+            : [
+                { off: 0.00, int: 0,  dur: 0.85, glide: 0,     vel: 1.00, lbl: 'TUMB R' },
+                { off: 1.50, int: 7,  dur: 0.85, glide: 0.018, vel: 0.94, lbl: 'TUMB 5' },
+                { off: 3.00, int: 0,  dur: 0.45, glide: 0.015, vel: 0.92, lbl: 'TUMB R' },
+                { off: 3.50, int: 12, dur: 0.45, glide: 0.020, vel: 0.98, lbl: 'ANTIC 8' }
+              ];
+
+          tumbao.forEach(n => {
+            events.push({
+              type: 'note', partId: 'part1', voiceId: 'babyBass', rawBeatOff: n.off, durBeats: n.dur,
+              midi: r + n.int,
+              cutoffHz: n.int >= 7 ? 330 : 260,
+              envPeakHz: n.int >= 7 ? 820 : 660,
+              glideSec: n.glide,
+              vel: n.vel,
+              cleanMonoBreath: true,
+              label: n.lbl
+            });
+          });
+        }
+
+        // ---------------------------------------------------------------------
+        // TRK 04 (part4): SQ-10 8-STEP RING-MOD CLAV-MONTUNO (Pan Left -52%)
+        // ---------------------------------------------------------------------
+        if (b >= 8 && !isPradoStop && b < 95) {
+          const montunoNotes = [
+            chord.chord[0] + 12,
+            chord.chord[2] + 12,
+            chord.chord[1] + 12,
+            chord.chord[3] + 12,
+            chord.chord[2] + 12,
+            chord.chord[0] + 12,
+            chord.chord[3] + 12,
+            chord.chord[1] + 12
+          ];
+          const montunoGrid = [0.00, 0.50, 1.00, 1.50, 2.00, 2.50, 3.00, 3.50];
+          const introSweep = sec.id === 'MONTUNO_8' ? (localBar / 12) * 1100 : 1000;
+          const filterCut = isCoda ? 2600 : (1550 + introSweep + 450 * ((b % 4) / 4));
+
+          montunoGrid.forEach((off, idx) => {
+            const globalStep = (b * montunoGrid.length) + idx;
+            const sqStep = globalStep % effectiveSqSteps;
+            const midi = montunoNotes[sqStep % montunoNotes.length];
+            const syncopatedAccent = (idx === 1 || idx === 3 || idx === 6);
+            events.push({
+              type: 'note', partId: 'part4', voiceId: 'montuno', rawBeatOff: off,
+              durBeats: syncopatedAccent ? 0.24 : 0.16,
+              midi,
+              cutoffHz: filterCut,
+              envPeakHz: syncopatedAccent ? filterCut * 1.65 : filterCut * 1.35,
+              vel: syncopatedAccent ? 0.94 : 0.72,
+              label: `MNT S${sqStep + 1}`
+            });
+          });
+        }
+
+        // ---------------------------------------------------------------------
+        // TRK 02 (part2): CONTINUOUS LEGATO PORTAMENTO TRUMPET PHRASES
+        // (Single-breath continuous phrases with smooth portamento glides & lip-slurs!)
+        // ---------------------------------------------------------------------
+        if (isCoda) {
+          if (b === 92) {
+            events.push({ type: 'legatoTrumpet', partId: 'part2', voiceId: 'metalBrass', rawBeatOff: 0.25, durBeats: 3.55, midi: 77, slideTo: 74, slideAt: 0.45, glideSec: 0.085, shake: 12, vel: 0.96, label: 'GLIDE F5->D5' });
+          } else if (b === 93) {
+            events.push({ type: 'legatoTrumpet', partId: 'part2', voiceId: 'metalBrass', rawBeatOff: 0.25, durBeats: 3.55, midi: 75, slideTo: 78, slideAt: 0.45, glideSec: 0.085, shake: 16, vel: 0.98, label: 'SLUR Eb5->F#5' });
+          } else if (b === 94) {
+            events.push({ type: 'legatoTrumpet', partId: 'part2', voiceId: 'metalBrass', rawBeatOff: 0.00, durBeats: 3.85, midi: 76, slideTo: 81, slideAt: 0.35, glideSec: 0.11, diveTo: 79, shake: 22, vel: 1.00, label: 'SWELL E5->A5~' });
+          } else {
+            events.push({ type: 'legatoTrumpet', partId: 'part2', voiceId: 'metalBrass', rawBeatOff: 0.00, durBeats: 0.75, midi: 79, shake: 8, vel: 1.00, label: 'MAMBO G5!' });
+          }
+        } else if (isPradoStop) {
+          events.push({ type: 'legatoTrumpet', partId: 'part2', voiceId: 'metalBrass', rawBeatOff: 0.00, durBeats: 0.65, midi: 76, diveTo: 69, shake: 10, vel: 1.00, label: 'FALL E5->A4!' });
+        } else if (sec.id === 'TRUMPET_SHAKE') {
+          // Act VII (Bars 73–80): Continuous half-step lip-trill & octave glissando phrase
+          if (!isAnswerBar) {
+            events.push({
+              type: 'legatoTrumpet', partId: 'part2', voiceId: 'metalBrass', rawBeatOff: 0.25, durBeats: 3.55,
+              midi: 87, slideTo: 86, slideAt: 0.30, glideSec: 0.065, diveTo: 79, shake: 22, vel: 1.00, label: 'TRILL Eb6->D6'
+            });
+          }
+        } else if (sec.id === 'PRADO_BRASS' || sec.id === 'D7B9_FUEGO' || sec.id === 'BBMAJ7_LIFT' || sec.id === 'MAMBO_FINALE') {
+          // Continuous Legato Portamento Phrases (NO choppy separated notes!):
+          // Each phrase is a single continuous breath with multi-stage portamento pitch glides & crescendo swells!
+          const mod8 = localBar % 8;
+          if (mod8 === 0) {
+            // Long continuous phrase: starts on 6th E5, glides down to D5, slurs across Bb4 -> C#5 -> D5!
+            events.push({
+              type: 'legatoTrumpet', partId: 'part2', voiceId: 'metalBrass', rawBeatOff: 0.50, durBeats: 3.35,
+              midi: 76,
+              steps: [
+                { atBeat: 0.85, midi: 74, glide: 0.075 },
+                { atBeat: 1.65, midi: 70, glide: 0.085 },
+                { atBeat: 2.35, midi: 73, glide: 0.070 },
+                { atBeat: 2.85, midi: 74, glide: 0.080 }
+              ],
+              shake: 16, vel: 0.98, label: 'LEGATO E5~D5'
+            });
+          } else if (mod8 === 2) {
+            // Continuous lyrical response: scoops into G5, slurs smoothly down F5 -> E5 -> C#5 fall!
+            events.push({
+              type: 'legatoTrumpet', partId: 'part2', voiceId: 'metalBrass', rawBeatOff: 0.50, durBeats: 3.35,
+              midi: 79,
+              steps: [
+                { atBeat: 1.25, midi: 77, glide: 0.075 },
+                { atBeat: 1.95, midi: 76, glide: 0.075 },
+                { atBeat: 2.65, midi: 73, glide: 0.110 }
+              ],
+              diveTo: 67, shake: 18, vel: 0.98, label: 'SLUR G5~C#5'
+            });
+          } else if (mod8 === 4) {
+            // Warm lower-register horn-bell legato line (E4 -> D4 -> Bb3 -> C#4 -> D4)
+            events.push({
+              type: 'legatoTrumpet', partId: 'part2', voiceId: 'metalBrass', rawBeatOff: 0.50, durBeats: 3.35,
+              midi: 64,
+              steps: [
+                { atBeat: 0.85, midi: 62, glide: 0.075 },
+                { atBeat: 1.65, midi: 58, glide: 0.085 },
+                { atBeat: 2.35, midi: 61, glide: 0.070 },
+                { atBeat: 2.85, midi: 62, glide: 0.080 }
+              ],
+              shake: 14, vel: 0.96, label: 'HORN E4~D4'
+            });
+          } else if (mod8 === 6) {
+            // Dramatic rising portamento swell: Eb5 (b9) -> E5 (6th) -> soaring A5 (9th) with lip-fall!
+            events.push({
+              type: 'legatoTrumpet', partId: 'part2', voiceId: 'metalBrass', rawBeatOff: 0.50, durBeats: 3.35,
+              midi: 75,
+              steps: [
+                { atBeat: 1.15, midi: 76, glide: 0.070 },
+                { atBeat: 1.95, midi: 81, glide: 0.115 }
+              ],
+              diveTo: 74, shake: 22, vel: 1.00, label: 'GLISS Eb5->A5'
+            });
+          } else if (isAnswerBar && sec.id === 'BBMAJ7_LIFT') {
+            events.push({
+              type: 'legatoTrumpet', partId: 'part2', voiceId: 'metalBrass', rawBeatOff: 0.50, durBeats: 3.20,
+              midi: 76,
+              steps: [
+                { atBeat: 1.65, midi: 81, glide: 0.110 }
+              ],
+              diveTo: 76, shake: 18, vel: 0.98, label: 'LIFT E5->A5'
+            });
+          }
+        }
+
+        // ---------------------------------------------------------------------
+        // TRK 05 (part5): VC-10 "UGH! / DI-LO!" PRADO GRUNTS & TROMBONE PEDAL
+        // ---------------------------------------------------------------------
+        if (b === 95) {
+          events.push({ type: 'pradoGrunt', partId: 'part5', voiceId: 'pradoGrunt', rawBeatOff: 2.00, durBeats: 0.85, midi: 46, syllable: VC10_PRADO_SYLLABLES.UGH, vel: 1.00, label: 'PRADO UGH!' });
+        } else if (isPradoStop) {
+          if (localBar === 3) {
+            events.push({ type: 'pradoGrunt', partId: 'part5', voiceId: 'pradoGrunt', rawBeatOff: 1.50, durBeats: 0.85, midi: 46, syllable: VC10_PRADO_SYLLABLES.UGH, vel: 1.00, label: 'PRADO UGH!' });
+          } else if (localBar === 7) {
+            events.push({ type: 'pradoGrunt', partId: 'part5', voiceId: 'pradoGrunt', rawBeatOff: 1.25, durBeats: 0.45, midi: 50, syllable: VC10_PRADO_SYLLABLES.DI,  vel: 0.96, label: 'DI-' });
+            events.push({ type: 'pradoGrunt', partId: 'part5', voiceId: 'pradoGrunt', rawBeatOff: 1.85, durBeats: 0.65, midi: 46, syllable: VC10_PRADO_SYLLABLES.LO,  vel: 1.00, label: 'LO!' });
+          } else {
+            events.push({ type: 'pradoGrunt', partId: 'part5', voiceId: 'pradoGrunt', rawBeatOff: 1.25, durBeats: 0.45, midi: 48, syllable: VC10_PRADO_SYLLABLES.MAM, vel: 0.96, label: 'MAM-' });
+            events.push({ type: 'pradoGrunt', partId: 'part5', voiceId: 'pradoGrunt', rawBeatOff: 1.85, durBeats: 0.65, midi: 43, syllable: VC10_PRADO_SYLLABLES.BO,  vel: 1.00, label: 'BO!' });
+          }
+        } else if (isAnswerBar && (sec.id === 'PRADO_BRASS' || sec.id === 'D7B9_FUEGO' || sec.id === 'TRUMPET_SHAKE' || sec.id === 'MAMBO_FINALE')) {
+          events.push({ type: 'trombone',   partId: 'part5', voiceId: 'trombone',   rawBeatOff: 0.00, durBeats: 0.65, midi: 50, vel: 0.94, label: 'TBN D3!' });
+          events.push({ type: 'trombone',   partId: 'part5', voiceId: 'trombone',   rawBeatOff: 1.00, durBeats: 0.65, midi: 54, vel: 0.96, label: 'TBN F#3!' });
+          events.push({ type: 'trombone',   partId: 'part5', voiceId: 'trombone',   rawBeatOff: 2.00, durBeats: 0.75, midi: 55, vel: 0.98, label: 'TBN G3!' });
+          events.push({ type: 'pradoGrunt', partId: 'part5', voiceId: 'pradoGrunt', rawBeatOff: 3.00, durBeats: 0.55, midi: 46, syllable: VC10_PRADO_SYLLABLES.UGH, vel: 0.96, label: 'UGH!' });
+        }
+
+        events.forEach((ev, i) => {
+          ev.domKey = `bar${b}_ev${i}`;
+        });
+        BAR_EVENTS.push(events);
+      }
+    }
+
+    // =========================================================================
+    // 5. LOOKAHEAD SCHEDULER & KORG HARDWARE DISPATCHER
+    // =========================================================================
+    let isPlaying = false, loopEnabled = true, viewMode = '4BAR', displayedSystem = 0;
+    let anchorAudioTime = 0, anchorSongTime = 0, nextBarIndex = 0;
+    let schedulerTimer = null, rafId = null, visualQueue = [], endTimer = null;
+    function clearEndTimer() { if (endTimer) { clearTimeout(endTimer); endTimer = null; } }
+
+    function scheduleWindow() {
+      if (!isPlaying || !ac) return;
+      const now = ac.currentTime;
+      const currentSongTime = anchorSongTime + (now - anchorAudioTime);
+      const horizon = currentSongTime + 0.25;
+
+      while (nextBarIndex * BAR_SEC < horizon) {
+        const atPassBoundary = nextBarIndex >= TOTAL_BARS && nextBarIndex % TOTAL_BARS === 0;
+        if (atPassBoundary && (!loopEnabled || autoStopAtLoopEnd)) {
+          if (!endTimer) {
+            const stopDelay = Math.max(0, (nextBarIndex * BAR_SEC - currentSongTime) * 1000);
+            endTimer = setTimeout(() => {
+              endTimer = null;
+              if (!isPlaying || (loopEnabled && !autoStopAtLoopEnd)) return;
+              const autoP = autoStopAtLoopEnd;
+              autoStopAtLoopEnd = false;
+              if (autoP && isRecording) stopDawRecording();
+              stopPlayback();
+            }, stopDelay);
+          }
+          break;
+        }
+
+        const barIdx = nextBarIndex % TOTAL_BARS;
+        const barStartSongTime = nextBarIndex * BAR_SEC;
+        const sec = getSectionForBar(barIdx);
+
+        const barStartAudio = Math.max(now, anchorAudioTime + (barStartSongTime - anchorSongTime));
+        applyActMixAutomation(sec.id, barStartAudio);
+
+        const events = BAR_EVENTS[barIdx];
+
+        for (let i = 0; i < events.length; i++) {
+          const ev = events[i];
+          const clockSlop = ev.rawBeatOff === 0 ? 0 : (Math.random() - 0.5) * 0.005;
+          const evSongTime = barStartSongTime + ev.rawBeatOff * BEAT_SEC + clockSlop;
+          if (evSongTime >= anchorSongTime - 1e-6) {
+            triggerAudioEvent(ev, Math.max(now, anchorAudioTime + (evSongTime - anchorSongTime)));
+          }
+        }
+        nextBarIndex++;
+      }
+    }
+
+    function triggerAudioEvent(ev, at) {
+      const v = tracks[ev.voiceId];
+      if (!v) return;
+      const durSec = ev.durSec || (ev.durBeats * BEAT_SEC);
+      const vel = ev.vel !== undefined ? ev.vel : 1.0;
+
+      if (ev.type === 'note') {
+        const freq = midiToFreq(ev.midi, ev.cents || 0);
+        if (v.osc) {
+          v.osc.frequency.cancelScheduledValues(at);
+          if (ev.glideSec && ev.glideSec > 0) v.osc.frequency.setTargetAtTime(freq, at, ev.glideSec);
+          else v.osc.frequency.setValueAtTime(freq, at);
+        }
+        if (v.osc2) {
+          v.osc2.frequency.cancelScheduledValues(at);
+          if (ev.voiceId === 'montuno') {
+            v.osc2.frequency.setValueAtTime(freq * 2.424, at);
+          } else {
+            if (ev.glideSec && ev.glideSec > 0) v.osc2.frequency.setTargetAtTime(freq, at, ev.glideSec);
+            else v.osc2.frequency.setValueAtTime(freq, at);
+          }
+        }
+        if (v.oscSub) {
+          v.oscSub.frequency.cancelScheduledValues(at);
+          if (ev.glideSec && ev.glideSec > 0) v.oscSub.frequency.setTargetAtTime(freq * 0.5, at, ev.glideSec);
+          else v.oscSub.frequency.setValueAtTime(freq * 0.5, at);
+        }
+        if (ev.cutoffHz && v.vcf) {
+          v.vcf.frequency.cancelScheduledValues(at);
+          if (ev.envPeakHz) {
+            v.vcf.frequency.setValueAtTime(computeKorg35Cutoff(ev.envPeakHz), at);
+            v.vcf.frequency.exponentialRampToValueAtTime(computeKorg35Cutoff(ev.cutoffHz), at + Math.min(0.11, durSec * 0.85));
+          } else {
+            v.vcf.frequency.setTargetAtTime(computeKorg35Cutoff(ev.cutoffHz), at, 0.015);
+          }
+        }
+        schedOn(v, at, vel, Boolean(ev.cleanMonoBreath), ev.customAttack !== undefined ? ev.customAttack : null);
+        schedOff(v, at + durSec, ev.customRelease !== undefined ? ev.customRelease : null);
+      } else if (ev.type === 'legatoTrumpet') {
+        // Continuous Single-Breath Legato Portamento Mambo Trumpet:
+        // 1. Soft lip-scoop attack into initial pitch (40ms)
+        // 2. Smooth continuous portamento glides across all intermediate notes without re-triggering the envelope!
+        // 3. Brass breath crescendo swell (filter opens smoothly as player leans into the sustained note!)
+        // 4. Delayed warm lip vibrato + authentic brass lip-fall at phrase end
+        const startFreq = midiToFreq(ev.midi, 0);
+        const setPitchTrack = (osc, mult = 1.0) => {
+          if (!osc) return;
+          osc.frequency.cancelScheduledValues(at);
+          osc.frequency.setValueAtTime(startFreq * mult * 0.9438, at);
+          osc.frequency.exponentialRampToValueAtTime(startFreq * mult, at + 0.042);
+
+          if (ev.steps && Array.isArray(ev.steps)) {
+            ev.steps.forEach(st => {
+              const tStep = at + st.atBeat * BEAT_SEC;
+              const fTarget = midiToFreq(st.midi, 0) * mult;
+              osc.frequency.setTargetAtTime(fTarget, tStep, st.glide || 0.075);
+            });
+          } else if (ev.slideTo) {
+            const tSlide = at + (ev.slideAt || 0.4) * durSec;
+            osc.frequency.setTargetAtTime(midiToFreq(ev.slideTo, 0) * mult, tSlide, ev.glideSec || 0.08);
+          }
+
+          if (ev.diveTo && durSec > 0.35) {
+            const lastMidi = (ev.steps && ev.steps.length) ? ev.steps[ev.steps.length - 1].midi : (ev.slideTo || ev.midi);
+            const lastFreq = midiToFreq(lastMidi, 0) * mult;
+            osc.frequency.setValueAtTime(lastFreq, at + durSec * 0.78);
+            osc.frequency.exponentialRampToValueAtTime(midiToFreq(ev.diveTo, 0) * mult, at + durSec);
+          }
+        };
+
+        setPitchTrack(v.osc, 1.0);
+        setPitchTrack(v.osc2, 1.0);
+        setPitchTrack(v.oscSub, 0.5);
+
+        // Brass player breath crescendo: filter blooms open over the first 45% of the phrase!
+        if (v.vcf) {
+          v.vcf.frequency.cancelScheduledValues(at);
+          v.vcf.frequency.setValueAtTime(computeKorg35Cutoff(1350), at);
+          v.vcf.frequency.exponentialRampToValueAtTime(computeKorg35Cutoff(3200), at + Math.min(0.45, durSec * 0.45));
+          v.vcf.frequency.setTargetAtTime(computeKorg35Cutoff(2200), at + durSec * 0.55, 0.25);
+        }
+
+        // Delayed expressive trumpet vibrato
+        if (v.vibGain) {
+          const depth = ev.shake || 14;
+          hold(v.vibGain.gain, at);
+          v.vibGain.gain.setValueAtTime(0.4, at);
+          v.vibGain.gain.setTargetAtTime(depth, at + Math.min(0.28, durSec * 0.35), 0.14);
+        }
+
+        // Continuous single-breath envelope with crescendo swell
+        const o = v.eg.offset;
+        const peak = Math.max(0.15, Math.min(1.0, vel));
+        hold(o, at);
+        o.setValueAtTime(0, at);
+        o.linearRampToValueAtTime(peak * 0.78, at + 0.032);
+        o.linearRampToValueAtTime(peak, at + Math.min(0.42, durSec * 0.45));
+        o.setTargetAtTime(peak * 0.88, at + Math.min(0.42, durSec * 0.45), 0.35);
+        schedOff(v, at + durSec, 0.16);
+      } else if (ev.type === 'trombone') {
+        const freq = midiToFreq(ev.midi, 0);
+        if (v.osc) {
+          v.osc.frequency.cancelScheduledValues(at);
+          v.osc.frequency.setValueAtTime(freq * 0.96, at);
+          v.osc.frequency.exponentialRampToValueAtTime(freq, at + 0.035);
+        }
+        if (v.osc2) {
+          v.osc2.frequency.cancelScheduledValues(at);
+          v.osc2.frequency.setValueAtTime(freq * 1.4983, at);
+        }
+        if (v.vcf) {
+          v.vcf.frequency.cancelScheduledValues(at);
+          v.vcf.frequency.setValueAtTime(computeKorg35Cutoff(1550), at);
+          v.vcf.frequency.exponentialRampToValueAtTime(computeKorg35Cutoff(780), at + Math.min(0.22, durSec * 0.85));
+        }
+        schedOn(v, at, vel, true, 0.016);
+        schedOff(v, at + durSec, 0.14);
+      } else if (ev.type === 'pradoGrunt') {
+        triggerPradoGrunt(v, ev, at);
+      } else if (ev.type === 'congaLo') {
+        if (v.osc) {
+          v.osc.frequency.cancelScheduledValues(at);
+          v.osc.frequency.setValueAtTime(185, at);
+          v.osc.frequency.exponentialRampToValueAtTime(76, at + 0.065);
+        }
+        if (v.osc2) {
+          v.osc2.frequency.cancelScheduledValues(at);
+          v.osc2.frequency.setValueAtTime(92, at);
+          v.osc2.frequency.exponentialRampToValueAtTime(58, at + 0.08);
+        }
+        if (partDuckGains.part1) {
+          const bassDuck = partDuckGains.part1.gain;
+          bassDuck.cancelScheduledValues(at);
+          bassDuck.setValueAtTime(1.0, at);
+          bassDuck.linearRampToValueAtTime(0.68, at + 0.006);
+          bassDuck.setTargetAtTime(1.0, at + 0.014, 0.065);
+        }
+        schedOn(v, at, vel);
+        schedOff(v, at + durSec);
+      } else if (ev.type === 'quintoSlp') {
+        if (v.osc) {
+          v.osc.frequency.cancelScheduledValues(at);
+          v.osc.frequency.setValueAtTime(350, at);
+          v.osc.frequency.exponentialRampToValueAtTime(240, at + 0.03);
+        }
+        schedOn(v, at, vel);
+        schedOff(v, at + durSec);
+      } else if (ev.type === 'cowbell') {
+        schedOn(v, at, vel);
+        schedOff(v, at + durSec);
+      }
+
+      if (!document.hidden) visualQueue.push({
+        time: at,
+        offTime: at + durSec,
+        partId: ev.partId,
+        voiceId: ev.voiceId,
+        label: ev.label,
+        domKey: ev.domKey
+      });
+    }
+
+    function silenceAllVoices() {
+      if (!ac) return;
+      const now = ac.currentTime;
+      Object.values(tracks).forEach(v => {
+        if (v && v.eg) {
+          v.eg.offset.cancelScheduledValues(now);
+          v.eg.offset.setValueAtTime(0, now);
+        }
+      });
+      Object.values(partDuckGains).forEach(dg => {
+        if (dg && dg.gain) {
+          dg.gain.cancelScheduledValues(now);
+          dg.gain.setValueAtTime(1.0, now);
+        }
+      });
+      visualQueue = [];
+      const trigLed = document.getElementById('sqTrigLed');
+      if (trigLed) { trigLed.style.opacity = ''; trigLed.style.backgroundColor = ''; trigLed.style.boxShadow = ''; }
+      document.querySelectorAll('.score-note.active').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('[data-voice-led]').forEach(el => {
+        el.style.opacity = '0.25';
+        el.style.boxShadow = 'none';
+      });
+    }
+
+    function startPlayback() {
+      initAudioEngine();
+      if (ac.state === 'suspended') ac.resume();
+      if (isPlaying) {
+        const elapsed = Math.max(0, ac.currentTime - anchorAudioTime);
+        anchorSongTime = (anchorSongTime + elapsed) % LOOP_SEC;
+        isPlaying = false;
+        clearInterval(schedulerTimer);
+        clearEndTimer();
+        silenceAllVoices();
+        updateTransportUI();
+        return;
+      }
+      isPlaying = true;
+      anchorAudioTime = ac.currentTime + 0.03;
+      nextBarIndex = Math.floor(anchorSongTime / BAR_SEC);
+      clearInterval(schedulerTimer);
+      clearEndTimer();
+      scheduleWindow();
+      schedulerTimer = setInterval(scheduleWindow, 25);
+      updateTransportUI();
+      if (!rafId) rafId = requestAnimationFrame(renderLoop);
+    }
+
+    function stopPlayback() {
+      isPlaying = false;
+      autoStopAtLoopEnd = false;
+      clearInterval(schedulerTimer);
+      clearEndTimer();
+      anchorSongTime = 0;
+      nextBarIndex = 0;
+      silenceAllVoices();
+      if (isRecording) stopDawRecording();
+      updateTransportUI();
+      updatePositionUI(0);
+    }
+
+    function seekToBar(barIdx) {
+      const clamped = Math.max(0, Math.min(TOTAL_BARS - 1, barIdx));
+      anchorSongTime = clamped * BAR_SEC;
+      nextBarIndex = clamped;
+      clearEndTimer();
+      const sec = getSectionForBar(clamped);
+      applyActMixAutomation(sec.id);
+      if (isPlaying && ac) {
+        silenceAllVoices();
+        anchorAudioTime = ac.currentTime + 0.02;
+        scheduleWindow();
+      } else {
+        updatePositionUI(anchorSongTime);
+        updateTransportUI();
+      }
+    }
+    window.seekToBar = seekToBar;
+
+    // =========================================================================
+    // 6. UI BUILDERS & LIVE RENDERING
+    // =========================================================================
+    function buildVoiceLedGrid() {
+      const grid = document.getElementById('voiceLedGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      Object.entries(PATCH_DATA).forEach(([id, data]) => {
+        const item = document.createElement('div');
+        item.className = 'bg-midnight-950 border border-midnight-850 px-2 py-1.5 rounded-sm flex items-center gap-2';
+        item.innerHTML = `<span data-voice-led="${id}" class="w-2 h-2 rounded-full shrink-0 transition-opacity" style="background: rgb(${data.rgb}); opacity: 0.25;"></span><span class="text-plum-200 truncate">${data.name}</span>`;
+        grid.appendChild(item);
+      });
+    }
+
+    function buildBarMatrix() {
+      const matrix = document.getElementById('barMatrix');
+      if (!matrix) return;
+      matrix.innerHTML = '';
+      for (let b = 0; b < TOTAL_BARS; b++) {
+        const sec = getSectionForBar(b), chord = getChordForBar(b);
+        const cell = document.createElement('button');
+        cell.id = `barCell_${b}`;
+        cell.dataset.bar = b;
+        cell.title = `Bar ${String(b + 1).padStart(2, '0')} (${sec.label} · ${chord.name})`;
+        cell.className = 'relative text-left bg-midnight-950 border border-midnight-850 hover:border-gold-400/70 px-1.5 py-1 rounded-sm transition-all overflow-hidden cursor-pointer group';
+        cell.innerHTML = `
+          <div id="barFill_${b}" class="absolute inset-y-0 left-0 bg-gold-500/20 pointer-events-none" style="width: 0%"></div>
+          <div class="relative z-10 flex items-center justify-between font-mono text-[9px] leading-tight">
+            <span class="text-gold-400 group-hover:text-plum-200 font-bold">${String(b + 1).padStart(2, '0')}</span>
+            <span class="text-[8px] text-plum-300 truncate ml-1">${b >= 92 ? 'CODA' : sec.short}</span>
+          </div>
+          <div class="relative z-10 font-mono text-[10px] font-bold text-plum-200 truncate leading-tight mt-0.5">${chord.name}</div>`;
+        cell.addEventListener('click', () => seekToBar(b));
+        matrix.appendChild(cell);
+      }
+    }
+
+    function buildPartitureShell() {
+      const container = document.getElementById('partitureBody');
+      if (!container) return;
+      container.innerHTML = '';
+      SCORE_PARTS.forEach(part => {
+        const row = document.createElement('div');
+        row.id = `partRow_${part.id}`;
+        row.className = 'grid grid-cols-1 lg:grid-cols-12 bg-midnight-900/60 hover:bg-midnight-900/90 transition-all';
+        row.innerHTML = `
+          <div class="lg:col-span-3 p-3 sm:px-4 sm:py-2.5 border-b lg:border-b-0 lg:border-r border-midnight-850 flex flex-col justify-between gap-1.5 bg-midnight-950/60">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2 font-mono text-[10px] tracking-widest">
+                  <span class="font-bold shrink-0" style="color: ${part.color}">${part.num}</span>
+                  <span class="text-plum-600 shrink-0">//</span>
+                  <span id="partStatus_${part.id}" class="text-plum-300 font-bold truncate">READY</span>
+                </div>
+                <h3 class="font-mono text-sm font-bold text-white tracking-wide mt-0.5 truncate">${part.title}</h3>
+                <p class="font-mono text-[10px] text-plum-300 truncate">${part.spec}</p>
+              </div>
+              <div class="flex items-center gap-1 font-mono text-[10px] shrink-0">
+                <button type="button" data-mute="${part.id}" aria-pressed="false" aria-label="Mute ${part.title}" class="w-6 h-6 rounded-sm border border-midnight-850 bg-midnight-900 text-plum-300 hover:text-white font-bold cursor-pointer transition-colors" title="Mute Part">M</button>
+                <button type="button" data-solo="${part.id}" aria-pressed="false" aria-label="Solo ${part.title}" class="w-6 h-6 rounded-sm border border-midnight-850 bg-midnight-900 text-plum-300 hover:text-white font-bold cursor-pointer transition-colors" title="Solo Part">S</button>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 pt-0.5">
+              <span class="font-mono text-[9px] text-gold-400 uppercase">LVL</span>
+              <input type="range" data-gain="${part.id}" aria-label="${part.title} level" min="0" max="1.5" step="0.01" value="1" class="vw-slider w-full">
+            </div>
+          </div>
+          <div class="lg:col-span-9 relative overflow-x-auto overflow-y-hidden bg-midnight-950/30">
+            <div id="lane_${part.id}" class="relative h-24 min-w-[600px] select-none"></div>
+          </div>`;
+        container.appendChild(row);
+      });
+
+      container.querySelectorAll('[data-mute]').forEach(b => b.addEventListener('click', () => {
+        const p = SCORE_PARTS.find(x => x.id === b.dataset.mute);
+        p.muted = !p.muted;
+        b.classList.toggle('bg-red-600', p.muted);
+        b.classList.toggle('text-white', p.muted);
+        b.classList.toggle('text-plum-300', !p.muted);
+        b.classList.toggle('bg-midnight-900', !p.muted);
+        b.setAttribute('aria-pressed', String(p.muted));
+        applyMixerGains();
+      }));
+
+      container.querySelectorAll('[data-solo]').forEach(b => b.addEventListener('click', () => {
+        const p = SCORE_PARTS.find(x => x.id === b.dataset.solo);
+        p.solo = !p.solo;
+        b.classList.toggle('bg-gold-400', p.solo);
+        b.classList.toggle('text-midnight-950', p.solo);
+        b.classList.toggle('text-plum-300', !p.solo);
+        b.classList.toggle('bg-midnight-900', !p.solo);
+        b.setAttribute('aria-pressed', String(p.solo));
+        applyMixerGains();
+      }));
+
+      container.querySelectorAll('[data-gain]').forEach(s => s.addEventListener('input', () => {
+        const p = SCORE_PARTS.find(x => x.id === s.dataset.gain);
+        p.gain = parseFloat(s.value);
+        applyMixerGains();
+      }));
+    }
+
+    function renderScoreLanes(systemIdx) {
+      displayedSystem = systemIdx;
+      const barsPerView = viewMode === '4BAR' ? 4 : (viewMode === '16BAR' ? 16 : TOTAL_BARS);
+      const startBar = viewMode === '96BAR' ? 0 : systemIdx * barsPerView;
+      const numBars = barsPerView;
+      const sec = getSectionForBar(startBar);
+      const sysBadge = document.getElementById('systemBadge');
+      if (sysBadge) {
+        if (viewMode === '4BAR') {
+          sysBadge.textContent = `SYSTEM ${String(systemIdx + 1).padStart(2, '0')} // BARS ${String(startBar + 1).padStart(2, '0')}–${String(startBar + 4).padStart(2, '0')} (${sec.label})`;
+        } else if (viewMode === '16BAR') {
+          sysBadge.textContent = `WINDOW ${systemIdx + 1} // BARS ${String(startBar + 1).padStart(2, '0')}–${String(startBar + 16).padStart(2, '0')} (${sec.label})`;
+        } else {
+          sysBadge.textContent = `FULL SCORE // BARS 01–96 (ALL 8 ACTS · 03:00)`;
+        }
+      }
+
+      SCORE_PARTS.forEach(part => {
+        const lane = document.getElementById(`lane_${part.id}`);
+        if (!lane) return;
+        lane.style.width = viewMode === '96BAR' ? '6400px' : (viewMode === '16BAR' ? '1400px' : '100%');
+        let html = '';
+
+        for (let i = 0; i < numBars; i++) {
+          const b = startBar + i, leftPct = (i / numBars) * 100, widthPct = (1 / numBars) * 100, chord = getChordForBar(b);
+          html += `<div onclick="seekToBar(${b})" class="absolute inset-y-0 border-r border-midnight-850 hover:bg-gold-500/5 cursor-pointer transition-colors" style="left:${leftPct}%; width:${widthPct}%;">
+            <div class="flex items-center justify-between px-1.5 pt-1 font-mono text-[10px]">
+              <span class="text-gold-400 font-bold">${viewMode === '4BAR' ? 'BAR ' : ''}${String(b + 1).padStart(2, '0')}</span>
+              <span class="text-rose-400/85 font-bold">${chord.name}</span>
+            </div>
+            <div class="absolute inset-x-0 top-6 bottom-2 flex flex-col justify-between opacity-15 pointer-events-none">
+              <div class="border-t border-gold-400"></div>
+              <div class="border-t border-gold-400"></div>
+              <div class="border-t border-gold-400"></div>
+              <div class="border-t border-gold-400"></div>
+              <div class="border-t border-gold-400"></div>
+            </div>
+            <div class="absolute inset-y-6 left-1/4 border-l border-dashed border-midnight-850/70 pointer-events-none"></div>
+            <div class="absolute inset-y-6 left-2/4 border-l border-dashed border-midnight-850/70 pointer-events-none"></div>
+            <div class="absolute inset-y-6 left-3/4 border-l border-dashed border-midnight-850/70 pointer-events-none"></div>
+          </div>`;
+        }
+
+        for (let i = 0; i < numBars; i++) {
+          const b = startBar + i, barLeftPct = (i / numBars) * 100, barWidthPct = (1 / numBars) * 100;
+          const evs = (BAR_EVENTS[b] || []).filter(e => e.partId === part.id && e.domKey);
+          if (evs.length === 0) {
+            html += `<div class="absolute top-1/2 -translate-y-1/2 flex flex-col items-center justify-center pointer-events-none px-2" style="left:${barLeftPct}%; width:${barWidthPct}%;"><span class="font-mono text-[9px] text-plum-600 tracking-widest uppercase">REST</span></div>`;
+            continue;
+          }
+          evs.forEach(ev => {
+            const evLeftPct = barLeftPct + (ev.rawBeatOff / 4) * barWidthPct;
+            const durBeats = ev.durBeats || (ev.durSec ? ev.durSec / BEAT_SEC : 0.25);
+            const evWidthPct = Math.max(0.18, (durBeats / 4) * barWidthPct * 0.94);
+
+            let topPct = 34, heightPct = 52;
+            if (part.id === 'part1') {
+              const norm = Math.max(0, Math.min(1, (ev.midi - 35) / 22));
+              topPct = Math.round(70 - norm * 42);
+              heightPct = 21;
+            } else if (part.id === 'part2') {
+              const norm = Math.max(0, Math.min(1, (ev.midi - 58) / 28));
+              topPct = Math.round(68 - norm * 40);
+              heightPct = 24;
+            } else if (part.id === 'part3') {
+              topPct = ev.voiceId === 'congaLo' ? 68 : (ev.voiceId === 'quintoSlp' ? 48 : 28);
+              heightPct = 20;
+            } else if (part.id === 'part4') {
+              const norm = Math.max(0, Math.min(1, (ev.midi - 68) / 22));
+              topPct = Math.round(70 - norm * 42);
+              heightPct = 21;
+            } else if (part.id === 'part5') {
+              if (ev.type === 'pradoGrunt') {
+                topPct = 28;
+                heightPct = 24;
+              } else {
+                topPct = 60;
+                heightPct = 24;
+              }
+            }
+
+            html += `<div id="note_${ev.domKey}" style="left:${evLeftPct}%; width:${evWidthPct}%; top:${topPct}%; height:${heightPct}%; background: rgba(${part.rgb}, 0.26); border-color: rgba(${part.rgb}, 0.88); --note-glow: rgba(${part.rgb}, 0.9);" class="score-note absolute border rounded-[2px] pointer-events-none"></div>`;
+          });
+        }
+
+        html += `<div id="playhead_${part.id}" class="absolute inset-y-0 w-0.5 bg-gold-300 shadow-[0_0_12px_#facc15] z-20 pointer-events-none" style="left: 0%;"><div class="w-2 h-2 -ml-[3px] bg-gold-300 rotate-45"></div></div>`;
+        lane.innerHTML = html;
+      });
+    }
+
+    let lastBarShown = -1, lastBeatTxt = '', lastClockTxt = '';
+    function updatePositionUI(songTime) {
+      const posInLoop = ((songTime % LOOP_SEC) + LOOP_SEC) % LOOP_SEC;
+      const barIdx = Math.min(TOTAL_BARS - 1, Math.floor(posInLoop / BAR_SEC));
+      const barProgress = (posInLoop - barIdx * BAR_SEC) / BAR_SEC;
+      const beatFloat = barProgress * 4;
+      const beatNum = Math.floor(beatFloat) + 1;
+      const subNum = Math.floor((beatFloat % 1) * 4) + 1;
+      const sec = getSectionForBar(barIdx);
+      const chord = getChordForBar(barIdx);
+
+      const barChanged = barIdx !== lastBarShown;
+      if (barChanged) {
+        document.getElementById('hudBar').innerHTML = `${String(barIdx + 1).padStart(2, '0')}<span class="text-plum-700 text-xs">/96</span>`;
+        document.getElementById('hudSection').textContent = barIdx >= 92 ? 'VIII. MAMBO CODA' : sec.label;
+        document.getElementById('hudChord').textContent = chord.name;
+        lastBarShown = barIdx;
+      }
+      const beatTxt = `${beatNum}.${subNum}`;
+      if (beatTxt !== lastBeatTxt) { document.getElementById('hudBeat').textContent = beatTxt; lastBeatTxt = beatTxt; }
+      const clockTxt = `${formatClock(posInLoop)} / ${formatClock(LOOP_SEC)}`;
+      if (clockTxt !== lastClockTxt) { document.getElementById('elapsedClock').textContent = clockTxt; lastClockTxt = clockTxt; }
+
+      const sqLed = document.getElementById('sqTrigLed');
+      if (sqLed && isPlaying) {
+        const defaultCycleSteps =
+          sec.id === 'D7B9_FUEGO' || sec.id === 'CONGA_UGH' ? 6 :
+          sec.id === 'BBMAJ7_LIFT' || sec.id === 'MAMBO_FINALE' ? 7 : 8;
+        const activeSteps = sq10UserLocked ? sq10ResetSteps : defaultCycleSteps;
+        const globalStep = (barIdx * 8) + Math.floor(barProgress * 8);
+        const isResetStep = (globalStep % activeSteps) === 0;
+        const trigPrimary = '#facc15';
+        const trigAlert = '#f43f5e';
+        sqLed.style.opacity = (subNum % 2 === 1) ? '1' : '0.35';
+        sqLed.style.backgroundColor = isResetStep ? trigAlert : trigPrimary;
+        sqLed.style.boxShadow = isResetStep ? `0 0 10px ${trigAlert}` : `0 0 8px ${trigPrimary}`;
+      }
+
+      if (barChanged) document.querySelectorAll('.sec-pill').forEach(pill => {
+        const start = parseInt(pill.dataset.jump, 10);
+        const pillSec = getSectionForBar(start);
+        const isCurrent = barIdx >= pillSec.startBar && barIdx <= pillSec.endBar;
+        pill.className = `sec-pill text-left px-2.5 py-1.5 rounded-sm border uppercase tracking-wider cursor-pointer transition-colors truncate ${
+          isCurrent
+            ? 'border-gold-400 bg-gold-500/20 text-gold-300 font-bold'
+            : 'border-plum-900 bg-midnight-950 text-plum-300 hover:border-gold-400/50 hover:text-white'
+        }`;
+      });
+
+      for (let b = barChanged ? 0 : barIdx; b < (barChanged ? TOTAL_BARS : barIdx + 1); b++) {
+        const cell = document.getElementById(`barCell_${b}`), fill = document.getElementById(`barFill_${b}`);
+        if (!cell || !fill) continue;
+        if (b < barIdx) {
+          cell.classList.remove('border-gold-400', 'ring-1', 'ring-gold-400/50');
+          cell.classList.add('border-midnight-850');
+          fill.style.width = '100%';
+        } else if (b === barIdx) {
+          cell.classList.add('border-gold-400', 'ring-1', 'ring-gold-400/50');
+          cell.classList.remove('border-midnight-850');
+          fill.style.width = `${(barProgress * 100).toFixed(1)}%`;
+        } else {
+          cell.classList.remove('border-gold-400', 'ring-1', 'ring-gold-400/50');
+          cell.classList.add('border-midnight-850');
+          fill.style.width = '0%';
+        }
+      }
+
+      if (viewMode === '4BAR') {
+        const targetSystem = Math.floor(barIdx / 4);
+        if (targetSystem !== displayedSystem) renderScoreLanes(targetSystem);
+        const playheadPct = (((barIdx % 4) + barProgress) / 4) * 100;
+        SCORE_PARTS.forEach(part => {
+          const ph = document.getElementById(`playhead_${part.id}`);
+          if (ph) ph.style.left = `${playheadPct.toFixed(2)}%`;
+        });
+      } else if (viewMode === '16BAR') {
+        const targetSystem = Math.floor(barIdx / 16);
+        if (targetSystem !== displayedSystem) renderScoreLanes(targetSystem);
+        const playheadPct = (((barIdx % 16) + barProgress) / 16) * 100;
+        SCORE_PARTS.forEach(part => {
+          const ph = document.getElementById(`playhead_${part.id}`);
+          if (ph) ph.style.left = `${playheadPct.toFixed(2)}%`;
+        });
+      } else {
+        const playheadPct = ((barIdx + barProgress) / TOTAL_BARS) * 100;
+        SCORE_PARTS.forEach(part => {
+          const ph = document.getElementById(`playhead_${part.id}`);
+          if (ph) ph.style.left = `${playheadPct.toFixed(2)}%`;
+        });
+      }
+    }
+
+    function drawScope() {
+      const scopeCanvas = document.getElementById('scopeCanvas');
+      if (!scopeCanvas) return;
+      const scopeCtx = scopeCanvas.getContext('2d');
+      if (!scopeCtx) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      const w = Math.round(scopeCanvas.clientWidth * dpr);
+      const h = Math.round(scopeCanvas.clientHeight * dpr);
+      if (w === 0 || h === 0) return;
+      if (scopeCanvas.width !== w || scopeCanvas.height !== h) {
+        scopeCanvas.width = w;
+        scopeCanvas.height = h;
+      }
+
+      scopeCtx.globalCompositeOperation = 'source-over';
+      scopeCtx.fillStyle = '#070604';
+      scopeCtx.fillRect(0, 0, w, h);
+
+      scopeCtx.strokeStyle = 'rgba(250, 204, 21, 0.12)';
+      scopeCtx.lineWidth = 1;
+      scopeCtx.beginPath();
+      for (let i = 1; i < 4; i++) {
+        scopeCtx.moveTo(0, (h * i) / 4);
+        scopeCtx.lineTo(w, (h * i) / 4);
+        scopeCtx.moveTo((w * i) / 4, 0);
+        scopeCtx.lineTo((w * i) / 4, h);
+      }
+      scopeCtx.stroke();
+
+      scopeCtx.strokeStyle = 'rgba(244, 63, 94, 0.24)';
+      scopeCtx.beginPath();
+      scopeCtx.moveTo(0, h / 2);
+      scopeCtx.lineTo(w, h / 2);
+      scopeCtx.stroke();
+
+      if (!isPlaying || !ac) return;
+
+      scopeCtx.globalCompositeOperation = 'screen';
+      scopeCtx.lineWidth = 2 * dpr;
+
+      Object.keys(tracks).forEach(id => {
+        const track = tracks[id];
+        if (!track || !track.an) return;
+        scopeCtx.strokeStyle = `rgba(${PATCH_DATA[id].rgb}, 0.92)`;
+        scopeCtx.fillStyle = `rgba(${PATCH_DATA[id].rgb}, 0.72)`;
+
+        if (scopeMode === 'FREQ') {
+          const bins = track.binBuf || (track.binBuf = new Uint8Array(track.an.frequencyBinCount));
+          track.an.getByteFrequencyData(bins);
+          let active = false;
+          for (let j = 0; j < 50; j += 5) if (bins[j] > 5) { active = true; break; }
+          if (!active) return;
+          const count = 96;
+          for (let i = 0; i < count; i++) {
+            const k = Math.floor(Math.pow(bins.length * 0.55, i / count));
+            const val = bins[k] / 255;
+            if (val > 0.01) scopeCtx.fillRect((i * w) / count + 1, h - val * h, w / count - 2, val * h);
+          }
+        } else {
+          const buf = track.timeBuf || (track.timeBuf = new Float32Array(track.an.fftSize));
+          track.an.getFloatTimeDomainData(buf);
+          let active = false;
+          for (let j = 0; j < 256; j += 8) if (Math.abs(buf[j]) > 0.01) { active = true; break; }
+          if (!active) return;
+          let offset = 0;
+          for (let i = 1; i < buf.length / 2; i++) if (buf[i - 1] < 0 && buf[i] >= 0) { offset = i; break; }
+          scopeCtx.beginPath();
+          for (let i = 0; i < 1024; i++) {
+            const x = (i * w) / 1024;
+            const y = h / 2 - buf[offset + i] * h * 0.85;
+            i === 0 ? scopeCtx.moveTo(x, y) : scopeCtx.lineTo(x, y);
+          }
+          scopeCtx.stroke();
+        }
+      });
+    }
+
+    // =========================================================================
+    // 7. 24-BIT PCM WAV MULTI-STEM EXPORTER & VIRTUAL ROUTER (6 CHANNELS)
+    // =========================================================================
+    function setupDawCaptureTap() {
+      if (!ac || recNode) return;
+      const merger = ac.createChannelMerger(8);
+      const splitter = ac.createChannelSplitter(2);
+      masterBus.connect(splitter);
+      splitter.connect(merger, 0, 0);
+      splitter.connect(merger, 1, 1);
+      SCORE_PARTS.forEach((part, idx) => {
+        if (partBuses[part.id]) partBuses[part.id].connect(merger, 0, idx + 2);
+      });
+
+      recNode = ac.createScriptProcessor(4096, 8, 8);
+      const silentSink = ac.createGain();
+      silentSink.gain.value = 0;
+
+      recNode.onaudioprocess = (e) => {
+        if (!isRecording) return;
+        const inBuf = e.inputBuffer, len = inBuf.length;
+        const mL = inBuf.getChannelData(0), mR = inBuf.getChannelData(1);
+        if (isTrackArmed('master')) {
+          recBuffers.masterL.push(new Float32Array(mL));
+          recBuffers.masterR.push(new Float32Array(mR));
+          for (let i = 0; i < len; i += 4) {
+            const abs = Math.max(Math.abs(mL[i]), Math.abs(mR[i]));
+            if (abs > recPeaks.master) recPeaks.master = abs;
+          }
+        }
+        SCORE_PARTS.forEach((part, idx) => {
+          if (!isTrackArmed(part.id)) return;
+          const chData = inBuf.getChannelData(idx + 2);
+          recBuffers[part.id].push(new Float32Array(chData));
+          for (let i = 0; i < len; i += 4) {
+            const abs = Math.abs(chData[i]);
+            if (abs > recPeaks[part.id]) recPeaks[part.id] = abs;
+          }
+        });
+      };
+
+      merger.connect(recNode);
+      recNode.connect(silentSink);
+      silentSink.connect(ac.destination);
+    }
+
+    function isTrackArmed(trackId) {
+      const def = DAW_TRACK_DEFS.find(t => t.id === trackId);
+      return def ? def.armed : false;
+    }
+
+    function setRecordingMode(mode) {
+      if (isRecording) return;
+      recMode = mode;
+      DAW_TRACK_DEFS.forEach(t => {
+        if (mode === 'ALL') t.armed = true;
+        else if (mode === 'STEMS') t.armed = (t.id !== 'master');
+      });
+      document.querySelectorAll('.rec-mode-btn').forEach(btn => {
+        const active = btn.dataset.recMode === mode;
+        btn.setAttribute('aria-pressed', String(active));
+        btn.classList.toggle('bg-gold-500/20', active);
+        btn.classList.toggle('text-gold-300', active);
+        btn.classList.toggle('font-bold', active);
+        btn.classList.toggle('text-plum-400', !active);
+      });
+      renderDawTrackGrid();
+    }
+
+    function startDawRecording(autoFullSong = false) {
+      initAudioEngine();
+      if (ac.state === 'suspended') ac.resume();
+      if (!DAW_TRACK_DEFS.some(t => t.armed)) setRecordingMode('ALL');
+
+      renderedTakes.forEach(t => URL.revokeObjectURL(t.url));
+      renderedTakes = [];
+      recBuffers = { masterL: [], masterR: [] };
+      recPeaks = { master: 0 };
+      SCORE_PARTS.forEach(p => { recBuffers[p.id] = []; recPeaks[p.id] = 0; });
+
+      isRecording = true;
+      recStartTime = ac.currentTime;
+      updateRecTransportUI(true);
+
+      const exportList = document.getElementById('wavExportList');
+      if (exportList) {
+        exportList.innerHTML = `<p class="col-span-full text-[11px] text-red-400 font-bold animate-pulse">● RECORDING ARMED TRACKS IN 24-BIT PCM WAV...</p>`;
+      }
+      document.getElementById('downloadAllWavBtn').disabled = true;
+
+      if (autoFullSong) {
+        autoStopAtLoopEnd = true;
+        if (isPlaying) seekToBar(0);
+        else { anchorSongTime = 0; nextBarIndex = 0; startPlayback(); }
+      } else if (!isPlaying) {
+        startPlayback();
+      }
+    }
+
+    function stopDawRecording() {
+      if (!isRecording) return;
+      isRecording = false;
+      autoStopAtLoopEnd = false;
+      updateRecTransportUI(false);
+
+      const sr = ac ? ac.sampleRate : 48000;
+      renderedTakes = [];
+      const take = (def, chans, samples) => {
+        const wavBlob = encodeWav24(chans, sr);
+        const pk = recPeaks[def.id];
+        renderedTakes.push({
+          id: def.id,
+          label: `${def.num}: ${def.name}`,
+          filename: `Mambo_Voltaje_${def.fileSlug}_128BPM_24bit.wav`,
+          url: URL.createObjectURL(wavBlob),
+          durationSec: samples / sr,
+          peakDb: pk > 0 ? (20 * Math.log10(pk)).toFixed(1) : '-inf',
+          channels: chans.length,
+          color: def.color
+        });
+      };
+
+      DAW_TRACK_DEFS.forEach(def => {
+        if (!def.armed) return;
+        if (def.id === 'master') {
+          if (recBuffers.masterL.length === 0) return;
+          const left = mergeFloatChunks(recBuffers.masterL), right = mergeFloatChunks(recBuffers.masterR);
+          take(def, [left, right], left.length);
+        } else {
+          const chunks = recBuffers[def.id];
+          if (!chunks || chunks.length === 0) return;
+          const mono = mergeFloatChunks(chunks);
+          take(def, [mono], mono.length);
+        }
+      });
+      renderExportedTakes();
+    }
+
+    function mergeFloatChunks(chunks) {
+      let totalLen = 0;
+      for (let i = 0; i < chunks.length; i++) totalLen += chunks[i].length;
+      const result = new Float32Array(totalLen);
+      let offset = 0;
+      for (let i = 0; i < chunks.length; i++) {
+        result.set(chunks[i], offset);
+        offset += chunks[i].length;
+      }
+      return result;
+    }
+
+    function encodeWav24(channelBuffers, sampleRate) {
+      const numChannels = channelBuffers.length;
+      const numSamples = channelBuffers[0].length;
+      const blockAlign = numChannels * 3;
+      const dataSize = numSamples * blockAlign;
+      const buffer = new ArrayBuffer(44 + dataSize);
+      const view = new DataView(buffer);
+      const writeStr = (off, str) => { for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i)); };
+
+      writeStr(0, 'RIFF');
+      view.setUint32(4, 36 + dataSize, true);
+      view.setUint8(8, 87); view.setUint8(9, 65); view.setUint8(10, 86); view.setUint8(11, 69);
+      writeStr(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, numChannels, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * blockAlign, true);
+      view.setUint16(32, blockAlign, true);
+      view.setUint16(34, 24, true);
+      writeStr(36, 'data');
+      view.setUint32(40, dataSize, true);
+
+      let offset = 44;
+      for (let i = 0; i < numSamples; i++) {
+        for (let ch = 0; ch < numChannels; ch++) {
+          let s = channelBuffers[ch][i];
+          if (s > 1) s = 1; else if (s < -1) s = -1;
+          let val = s < 0 ? Math.round(s * 0x800000) : Math.round(s * 0x7fffff);
+          if (val > 0x7fffff) val = 0x7fffff;
+          if (val < -0x800000) val = -0x800000;
+          if (val < 0) val += 0x1000000;
+          view.setUint8(offset, val & 0xff);
+          view.setUint8(offset + 1, (val >> 8) & 0xff);
+          view.setUint8(offset + 2, (val >> 16) & 0xff);
+          offset += 3;
+        }
+      }
+      return new Blob([buffer], { type: 'audio/wav' });
+    }
+
+    function renderDawTrackGrid() {
+      const grid = document.getElementById('dawTrackGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      DAW_TRACK_DEFS.forEach(def => {
+        const card = document.createElement('div');
+        card.className = `bg-midnight-950 border ${def.armed ? 'border-red-500/60' : 'border-midnight-850'} p-2.5 rounded-sm flex flex-col justify-between gap-2 transition-colors`;
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-[10px] font-bold" style="color:${def.color}">${def.num}</span>
+            <button type="button" data-arm-track="${def.id}" aria-pressed="${def.armed}" aria-label="Arm ${def.name} for recording" ${isRecording ? 'disabled' : ''} class="disabled:opacity-60 disabled:cursor-not-allowed px-1.5 py-0.5 rounded-sm text-[9px] font-bold uppercase cursor-pointer transition-colors ${def.armed ? 'bg-red-600 text-white' : 'bg-midnight-900 border border-plum-700 text-plum-400 hover:text-plum-200'}">${def.armed ? '● ARM' : 'OFF'}</button>
+          </div>
+          <div>
+            <div class="text-[11px] font-bold text-plum-200 truncate">${def.name}</div>
+            <div class="text-[9px] text-plum-400">${def.channels === 2 ? 'Stereo 24-bit' : 'Mono 24-bit'}</div>
+          </div>
+          <div>
+            <div class="w-full h-1.5 bg-midnight-900 rounded-sm overflow-hidden">
+              <div id="dawMeter_${def.id}" class="h-full transition-all duration-75" style="width:0%; background:${def.color}"></div>
+            </div>
+            <div class="flex justify-between text-[9px] text-plum-400 mt-1">
+              <span>PEAK</span>
+              <span id="dawDb_${def.id}">-∞ dB</span>
+            </div>
+          </div>`;
+        grid.appendChild(card);
+      });
+
+      grid.querySelectorAll('[data-arm-track]').forEach(btn => btn.addEventListener('click', () => {
+        const def = DAW_TRACK_DEFS.find(t => t.id === btn.dataset.armTrack);
+        if (def && !isRecording) { def.armed = !def.armed; renderDawTrackGrid(); }
+      }));
+    }
+
+    function renderExportedTakes() {
+      const list = document.getElementById('wavExportList'), dlAllBtn = document.getElementById('downloadAllWavBtn');
+      if (!list) return;
+      if (renderedTakes.length === 0) {
+        list.innerHTML = `<p class="col-span-full text-[11px] text-plum-400">No armed audio captured. Arm at least one track and press Rec Live.</p>`;
+        if (dlAllBtn) dlAllBtn.disabled = true;
+        return;
+      }
+      if (dlAllBtn) dlAllBtn.disabled = false;
+      list.innerHTML = renderedTakes.map(t => `
+        <a href="${t.url}" download="${t.filename}" class="flex items-center justify-between gap-2 bg-midnight-900 hover:bg-midnight-850 border border-plum-700 hover:border-gold-400/60 px-2.5 py-1.5 rounded-sm transition-colors group">
+          <div class="min-w-0">
+            <div class="text-[10px] font-bold truncate" style="color:${t.color}">${t.label}</div>
+            <div class="text-[9px] text-plum-300">${t.durationSec.toFixed(1)}s · ${t.peakDb} dBFS</div>
+          </div>
+          <span class="text-[10px] font-bold text-gold-400 group-hover:text-gold-300 shrink-0">↓ WAV</span>
+        </a>`).join('');
+    }
+
+    function updateRecTransportUI(active) {
+      renderDawTrackGrid();
+      document.querySelectorAll('.rec-mode-btn').forEach(b => { b.disabled = active; });
+      const liveBtn = document.getElementById('recLiveBtn'), liveLabel = document.getElementById('recLiveLabel'), led = document.getElementById('recHeaderLed');
+      if (active) {
+        if (liveBtn) { liveBtn.classList.replace('bg-red-600', 'bg-gold-400'); liveBtn.classList.replace('text-white', 'text-midnight-950'); }
+        if (liveLabel) liveLabel.textContent = 'Stop & Render';
+        if (led) led.className = 'w-2 h-2 rounded-full bg-red-500 animate-ping';
+      } else {
+        if (liveBtn) { liveBtn.classList.replace('bg-gold-400', 'bg-red-600'); liveBtn.classList.replace('text-midnight-950', 'text-white'); }
+        if (liveLabel) liveLabel.textContent = 'Rec Live';
+        if (led) led.className = 'w-2 h-2 rounded-full bg-plum-700';
+      }
+    }
+
+    function updateDawMeters() {
+      if (!ac) return;
+      if (isRecording) {
+        const elapsed = Math.max(0, ac.currentTime - recStartTime);
+        const timerEl = document.getElementById('recTimerLabel');
+        if (timerEl) timerEl.textContent = `REC ${formatClock(elapsed)}`;
+      }
+      const measurePeak = (analyser) => {
+        if (!analyser || !isPlaying) return 0;
+        const buf = analyser._buf || (analyser._buf = new Float32Array(analyser.fftSize));
+        analyser.getFloatTimeDomainData(buf);
+        let peak = 0;
+        for (let i = 0; i < buf.length; i += 8) {
+          const a = Math.abs(buf[i]);
+          if (a > peak) peak = a;
+        }
+        return peak;
+      };
+      DAW_TRACK_DEFS.forEach(def => {
+        const an = def.id === 'master' ? masterAnalyser : partAnalysers[def.id];
+        const peak = measurePeak(an);
+        const meterEl = document.getElementById(`dawMeter_${def.id}`);
+        const dbEl = document.getElementById(`dawDb_${def.id}`);
+        if (meterEl) meterEl.style.width = `${Math.min(100, Math.round(peak * 115))}%`;
+        if (dbEl) dbEl.textContent = peak > 0.0005 ? `${(20 * Math.log10(peak)).toFixed(1)} dB` : '-∞ dB';
+      });
+    }
+
+    async function refreshAudioOutputs() {
+      const sel = document.getElementById('audioOutputSelect');
+      if (!sel || !navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
+      try {
+        const devices = await navigator.mediaDevices.enumerateDevices();
+        const outs = devices.filter(d => d.kind === 'audiooutput');
+        const prev = sel.value;
+        sel.innerHTML = '<option value="">System Default Audio Output</option>';
+        outs.forEach((dev, idx) => {
+          const opt = document.createElement('option');
+          opt.value = dev.deviceId;
+          opt.textContent = dev.label || `Audio Output ${idx + 1}`;
+          sel.appendChild(opt);
+        });
+        if (prev) sel.value = prev;
+      } catch (err) {}
+    }
+
+    function updateSinkChannelInfo() {
+      const info = document.getElementById('sinkChannelInfo');
+      if (!info || !ac) return;
+      info.textContent = `${ac.destination.maxChannelCount || 2}-Ch Interface Available`;
+    }
+
+    function renderLoop() {
+      if (isPlaying && ac) {
+        const now = ac.currentTime;
+        const songTime = anchorSongTime + (now - anchorAudioTime);
+        updatePositionUI(songTime);
+
+        for (let i = visualQueue.length - 1; i >= 0; i--) {
+          const ev = visualQueue[i];
+          if (now >= ev.time && now <= ev.offTime) {
+            if (ev.domKey) {
+              const el = document.getElementById(`note_${ev.domKey}`);
+              if (el) el.classList.add('active');
+            }
+            const statusEl = document.getElementById(`partStatus_${ev.partId}`);
+            if (statusEl) statusEl.textContent = ev.label;
+            const led = document.querySelector(`[data-voice-led="${ev.voiceId}"]`);
+            if (led) {
+              led.style.opacity = '1';
+              led.style.boxShadow = `0 0 8px rgb(${PATCH_DATA[ev.voiceId].rgb})`;
+            }
+          } else if (now > ev.offTime) {
+            if (ev.domKey) {
+              const el = document.getElementById(`note_${ev.domKey}`);
+              if (el) el.classList.remove('active');
+            }
+            const led = document.querySelector(`[data-voice-led="${ev.voiceId}"]`);
+            if (led) {
+              led.style.opacity = '0.25';
+              led.style.boxShadow = 'none';
+            }
+            visualQueue.splice(i, 1);
+          }
+        }
+      }
+      drawScope();
+      updateDawMeters();
+      rafId = requestAnimationFrame(renderLoop);
+    }
+
+    function updateTransportUI() {
+      const playBtn = document.getElementById('playBtn'), playIcon = document.getElementById('playIcon'), playLabel = document.getElementById('playLabel'), stopBtn = document.getElementById('stopBtn');
+      if (isPlaying) {
+        playIcon.textContent = '⏸';
+        playLabel.textContent = 'Pause';
+        playBtn.classList.replace('bg-gold-400', 'bg-gold-300');
+      } else {
+        playIcon.textContent = '▶';
+        playLabel.textContent = anchorSongTime > 0 ? 'Resume' : 'Play';
+        playBtn.classList.replace('bg-gold-300', 'bg-gold-400');
+      }
+      if (stopBtn) stopBtn.disabled = !isPlaying && anchorSongTime === 0;
+    }
+
+    function jumpToProtocolCue(el) {
+      const cueNote = el.dataset.protoNote || '';
+      const cueText = document.getElementById('protocolCueText');
+      if (cueText && cueNote) cueText.textContent = cueNote;
+      if (el.dataset.protoBar !== undefined) {
+        seekToBar(parseInt(el.dataset.protoBar, 10) || 0);
+        if (!isPlaying) startPlayback();
+      }
+    }
+    window.jumpToProtocolCue = jumpToProtocolCue;
+
+    // =========================================================================
+    // 8. BOOTSTRAP & EVENT LISTENERS
+    // =========================================================================
+    function setScoreViewMode(mode) {
+      viewMode = mode;
+      const activeCls = 'px-2.5 py-1 rounded-sm bg-gold-500/20 text-gold-300 font-bold uppercase cursor-pointer transition-colors';
+      const inactiveCls = 'px-2.5 py-1 rounded-sm text-plum-300 hover:text-white uppercase cursor-pointer transition-colors';
+      document.getElementById('view4Btn').className = mode === '4BAR' ? activeCls : inactiveCls;
+      document.getElementById('view16Btn').className = mode === '16BAR' ? activeCls : inactiveCls;
+      document.getElementById('view96Btn').className = mode === '96BAR' ? activeCls : inactiveCls;
+      ['4BAR', '16BAR', '96BAR'].forEach(m => document.getElementById(`view${m.replace('BAR', '')}Btn`).setAttribute('aria-pressed', String(m === mode)));
+
+      const curSong = anchorSongTime + (isPlaying && ac ? ac.currentTime - anchorAudioTime : 0);
+      const curBar = Math.floor((((curSong % LOOP_SEC) + LOOP_SEC) % LOOP_SEC) / BAR_SEC);
+      if (mode === '4BAR') renderScoreLanes(Math.floor(curBar / 4));
+      else if (mode === '16BAR') renderScoreLanes(Math.floor(curBar / 16));
+      else renderScoreLanes(0);
+    }
+
+    function syncHeaderOffset() {
+      const hd = document.querySelector('header'), mn = document.querySelector('main');
+      if (hd && mn) mn.style.paddingTop = `${hd.offsetHeight}px`;
+    }
+
+    function initApp() {
+      document.getElementById('playBtn')?.addEventListener('click', startPlayback);
+      document.getElementById('stopBtn')?.addEventListener('click', stopPlayback);
+
+      const toggleRec = () => isRecording ? stopDawRecording() : startDawRecording(false);
+      document.getElementById('recLiveBtn')?.addEventListener('click', toggleRec);
+      document.getElementById('printFullBtn')?.addEventListener('click', () => startDawRecording(true));
+
+      document.getElementById('loopBtn')?.addEventListener('click', (e) => {
+        const btn = e.currentTarget;
+        loopEnabled = !loopEnabled;
+        btn.textContent = `Loop: ${loopEnabled ? 'On' : 'Off'}`;
+        btn.setAttribute('aria-pressed', String(loopEnabled));
+        btn.classList.toggle('border-gold-500/50', loopEnabled);
+        btn.classList.toggle('bg-gold-500/15', loopEnabled);
+        btn.classList.toggle('text-gold-300', loopEnabled);
+        btn.classList.toggle('border-plum-900', !loopEnabled);
+        btn.classList.toggle('bg-midnight-900', !loopEnabled);
+      });
+
+      document.querySelectorAll('.rec-mode-btn').forEach(btn => btn.addEventListener('click', () => setRecordingMode(btn.dataset.recMode)));
+      document.getElementById('downloadAllWavBtn')?.addEventListener('click', () => {
+        renderedTakes.forEach((take, idx) => setTimeout(() => {
+          const a = document.createElement('a');
+          a.href = take.url;
+          a.download = take.filename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+        }, idx * 180));
+      });
+
+      document.getElementById('refreshDevicesBtn')?.addEventListener('click', refreshAudioOutputs);
+      document.getElementById('audioOutputSelect')?.addEventListener('change', async (e) => {
+        initAudioEngine();
+        if (ac && typeof ac.setSinkId === 'function') {
+          try { await ac.setSinkId(e.target.value); updateSinkChannelInfo(); } catch (err) {}
+        }
+      });
+
+      document.querySelectorAll('.sec-pill').forEach(pill => pill.addEventListener('click', () => seekToBar(parseInt(pill.dataset.jump, 10))));
+
+      document.getElementById('view4Btn')?.addEventListener('click', () => setScoreViewMode('4BAR'));
+      document.getElementById('view16Btn')?.addEventListener('click', () => setScoreViewMode('16BAR'));
+      document.getElementById('view96Btn')?.addEventListener('click', () => setScoreViewMode('96BAR'));
+
+      document.getElementById('scopeWaveBtn')?.addEventListener('click', () => {
+        scopeMode = 'WAVE';
+        document.getElementById('scopeWaveBtn').setAttribute('aria-pressed', 'true');
+        document.getElementById('scopeFreqBtn').setAttribute('aria-pressed', 'false');
+        document.getElementById('scopeWaveBtn').className = 'px-2.5 py-0.5 rounded-sm bg-gold-500/20 text-gold-300 font-bold uppercase cursor-pointer transition-colors';
+        document.getElementById('scopeFreqBtn').className = 'px-2.5 py-0.5 rounded-sm text-plum-300 hover:text-white uppercase cursor-pointer transition-colors';
+      });
+
+      document.getElementById('scopeFreqBtn')?.addEventListener('click', () => {
+        scopeMode = 'FREQ';
+        document.getElementById('scopeFreqBtn').setAttribute('aria-pressed', 'true');
+        document.getElementById('scopeWaveBtn').setAttribute('aria-pressed', 'false');
+        document.getElementById('scopeFreqBtn').className = 'px-2.5 py-0.5 rounded-sm bg-gold-500/20 text-gold-300 font-bold uppercase cursor-pointer transition-colors';
+        document.getElementById('scopeWaveBtn').className = 'px-2.5 py-0.5 rounded-sm text-plum-300 hover:text-white uppercase cursor-pointer transition-colors';
+      });
+
+      const cutSlider = document.getElementById('korgCutoffSlider');
+      const peakSlider = document.getElementById('korgPeakSlider');
+
+      cutSlider?.addEventListener('input', (e) => {
+        korgCutoffOffset = parseFloat(e.target.value);
+        applyKorgVcfOverride();
+      });
+
+      peakSlider?.addEventListener('input', (e) => {
+        korgPeakSetting = parseFloat(e.target.value);
+        applyKorgVcfOverride();
+      });
+
+      document.getElementById('korgVcfResetBtn')?.addEventListener('click', () => {
+        korgCutoffOffset = 0.0;
+        korgPeakSetting = 6.6;
+        if (cutSlider) cutSlider.value = '0';
+        if (peakSlider) peakSlider.value = '6.6';
+        applyKorgVcfOverride();
+      });
+
+      document.querySelectorAll('.sq-step-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const isAuto = btn.dataset.sqSteps === 'auto';
+          sq10UserLocked = !isAuto;
+          if (!isAuto) sq10ResetSteps = parseInt(btn.dataset.sqSteps, 10) || 8;
+          document.querySelectorAll('.sq-step-btn').forEach(b => {
+            const bAuto = b.dataset.sqSteps === 'auto';
+            const active = isAuto ? bAuto : (!bAuto && parseInt(b.dataset.sqSteps, 10) === sq10ResetSteps);
+            b.setAttribute('aria-pressed', String(active));
+            b.className = active
+              ? 'sq-step-btn px-2 py-0.5 rounded-sm bg-gold-500/20 text-gold-300 font-bold cursor-pointer transition-colors'
+              : 'sq-step-btn px-2 py-0.5 rounded-sm text-plum-400 hover:text-white cursor-pointer transition-colors';
+          });
+          buildScoreEvents();
+          renderScoreLanes(displayedSystem);
+          const cueText = document.getElementById('protocolCueText');
+          if (cueText) {
+            cueText.textContent = isAuto
+              ? 'BOOK II // P-07 AUTO: SQ-10 MONTUNO RESET follows the 8-act score (8 steps in I-III, 6 steps in IV-V, 7 steps in VI-VIII).'
+              : `BOOK II // P-07 PATCHED: SQ-10 TRIG OUT ${sq10ResetSteps} -> RESET IN locked across all 96 bars (cycles every ${sq10ResetSteps} steps).`;
+          }
+        });
+      });
+
+      document.getElementById('masterGainSlider')?.addEventListener('input', (e) => {
+        masterGainValue = parseFloat(e.target.value);
+        document.getElementById('masterGainVal').textContent = `${Math.round(masterGainValue * 100)}%`;
+        if (masterOut && ac) masterOut.gain.setTargetAtTime(masterGainValue, ac.currentTime, 0.02);
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.code !== 'Space' || e.ctrlKey || e.metaKey || e.altKey) return;
+        const t = e.target;
+        if (t && (['BUTTON', 'INPUT', 'SELECT', 'TEXTAREA', 'A'].includes(t.tagName) || t.isContentEditable)) return;
+        e.preventDefault();
+        if (!e.repeat) startPlayback();
+      });
+
+      syncHeaderOffset();
+      if ('ResizeObserver' in window) new ResizeObserver(syncHeaderOffset).observe(document.querySelector('header'));
+      else window.addEventListener('resize', syncHeaderOffset);
+
+      buildScoreEvents();
+      buildBarMatrix();
+      buildVoiceLedGrid();
+      buildPartitureShell();
+      renderDawTrackGrid();
+      refreshAudioOutputs();
+      applyKorgVcfOverride();
+      renderScoreLanes(0);
+      updatePositionUI(0);
+      rafId = requestAnimationFrame(renderLoop);
+    }
+
+    if (document.readyState === 'loading') window.addEventListener('DOMContentLoaded', initApp);
+    else initApp();
+  </script>
+</body>
+</html>
