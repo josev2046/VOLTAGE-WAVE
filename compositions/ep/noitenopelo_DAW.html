@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Interactive browser DAW showcase of Noite no Pelô (122), Side B of Bahia de Verão — a 96-bar, 122 BPM Nocturnal Batucada-Funk composition for Korg MS-10, SQ-10 &amp; VC-10 by Voltage &amp; Wave.">
+  <meta name="description" content="Interactive browser DAW showcase of Noite no Pelô (122), Side B of Bahia de Verão — a 96-bar + Bar 97 tail, 122 BPM Nocturnal Batucada-Funk composition for Korg MS-10, SQ-10 &amp; VC-10 by Voltage &amp; Wave.">
   <meta name="theme-color" content="#070604">
   <title>NOITE NO PELÔ (122) // NOCTURNAL BATUCADA-FUNK // VOLTAGE &amp; WAVE</title>
   <script src="https://cdn.tailwindcss.com"></script>
@@ -74,7 +74,7 @@
               <span class="font-mono font-bold text-white tracking-widest text-sm sm:text-base whitespace-nowrap">VOLTAGE &amp; WAVE</span>
               <span class="hidden sm:inline-block font-mono text-[10px] text-plum-300 border border-plum-500/40 bg-plum-500/10 px-2 py-0.5 uppercase tracking-widest whitespace-nowrap">Side B // Noite no Pelô · 122 BPM</span>
             </div>
-            <p class="font-mono text-[10px] text-emerald-400 uppercase tracking-wider truncate">MS-10 · SQ-10 · VC-10 // Nocturnal Batucada-Funk // 96 Bars</p>
+            <p class="font-mono text-[10px] text-emerald-400 uppercase tracking-wider truncate">MS-10 · SQ-10 · VC-10 // Nocturnal Batucada-Funk // 96 Bars + Tail</p>
           </div>
         </a>
 
@@ -82,7 +82,7 @@
         <div class="order-3 xl:order-2 w-full xl:w-auto flex items-center justify-between sm:justify-start gap-3 sm:gap-4 bg-midnight-900/95 border border-midnight-850 px-3 py-1.5 rounded-sm font-mono">
           <div class="text-center pr-3 border-r border-midnight-850">
             <div class="text-[9px] text-plum-400 uppercase tracking-widest">Bar</div>
-            <div id="hudBar" class="text-sm sm:text-lg font-bold text-plum-300 glow-text leading-none mt-0.5">01<span class="text-plum-700 text-xs">/96</span></div>
+            <div id="hudBar" class="text-sm sm:text-lg font-bold text-plum-300 glow-text leading-none mt-0.5">01<span class="text-plum-700 text-xs">/97</span></div>
           </div>
           <div class="text-center pr-3 border-r border-midnight-850">
             <div class="text-[9px] text-plum-400 uppercase tracking-widest">Beat</div>
@@ -112,7 +112,7 @@
           <button id="stopBtn" class="inline-flex items-center gap-1.5 bg-midnight-900 hover:bg-midnight-850 border border-plum-900 text-plum-300 px-3 py-2 font-bold uppercase tracking-wider rounded-sm transition-colors cursor-pointer disabled:opacity-40 disabled:pointer-events-none" disabled>
             <span aria-hidden="true">■</span> Stop
           </button>
-          <button id="loopBtn" type="button" aria-pressed="true" title="Toggle 96-Bar Loop" class="px-2.5 py-2 border border-plum-500/50 bg-plum-500/15 text-plum-300 font-bold uppercase tracking-wider rounded-sm transition-colors cursor-pointer">
+          <button id="loopBtn" type="button" aria-pressed="true" title="Toggle 97-Bar Loop" class="px-2.5 py-2 border border-plum-500/50 bg-plum-500/15 text-plum-300 font-bold uppercase tracking-wider rounded-sm transition-colors cursor-pointer">
             Loop: On
           </button>
         </div>
@@ -134,18 +134,18 @@
               <h1 class="font-mono text-sm sm:text-base font-bold text-white uppercase tracking-widest">Noite no Pelô (122) // Hard-Sync Saw Lead &amp; Cheeky Cuíca-Clav</h1>
             </div>
             <p class="text-xs text-plum-200/85 mt-1 leading-relaxed max-w-4xl">
-              122 BPM Side-B dancefloor counterpart to <em>Bahia de Verão</em>: punchy API/Neve parallel-reamped Batucada drums &amp; Clavi-Bass octaves, 5-step Agogô &amp; Cavaco chops, an unapologetic raw Korg35 Hard-Sync Sawtooth lead on TRK 02, and cheeky Rubber-Cuíca &amp; Pop-Clav answers on TRK 05.
+              122 BPM Side-B dancefloor counterpart to <em>Bahia de Verão</em> (plus Bar 97 decay tail): punchy API/Neve parallel-reamped Batucada drums &amp; Clavi-Bass octaves, 5-step Agogô &amp; Cavaco chops, an unapologetic raw Korg35 Hard-Sync Sawtooth lead on TRK 02, and cheeky Rubber-Cuíca &amp; Pop-Clav answers on TRK 05.
             </p>
           </div>
           <div class="font-mono text-xs text-plum-300 font-bold bg-midnight-950 border border-plum-500/35 px-3 py-1.5 rounded-sm self-start lg:self-center shrink-0">
-            96 BARS · 03:08.9
+            97 BARS · 03:10.8
           </div>
         </div>
 
-        <!-- 8-Act Navigation Grid -->
+        <!-- 8-Act Navigation Grid + Tail -->
         <div class="mb-4">
           <div class="font-mono text-[10px] text-plum-400 uppercase tracking-widest mb-2">Arrangement Acts (Click to Jump)</div>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 font-mono text-[10px]" id="sectionNav">
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-9 gap-1.5 font-mono text-[10px]" id="sectionNav">
             <button data-jump="0"  class="sec-pill text-left px-2.5 py-1.5 rounded-sm border border-plum-400 bg-plum-500/20 text-plum-300 font-bold uppercase tracking-wider cursor-pointer transition-colors truncate">I. Pelô Midnight (1–8)</button>
             <button data-jump="8"  class="sec-pill text-left px-2.5 py-1.5 rounded-sm border border-plum-900 bg-midnight-950 text-plum-300 hover:border-plum-400/50 hover:text-white uppercase tracking-wider cursor-pointer transition-colors truncate">II. Agogô 5-Step (9–20)</button>
             <button data-jump="20" class="sec-pill text-left px-2.5 py-1.5 rounded-sm border border-plum-900 bg-midnight-950 text-plum-300 hover:border-plum-400/50 hover:text-white uppercase tracking-wider cursor-pointer transition-colors truncate">III. Sync-Saw Stabs (21–36)</button>
@@ -154,6 +154,7 @@
             <button data-jump="60" class="sec-pill text-left px-2.5 py-1.5 rounded-sm border border-plum-900 bg-midnight-950 text-plum-300 hover:border-plum-400/50 hover:text-white uppercase tracking-wider cursor-pointer transition-colors truncate">VI. Amaj9 Lift (61–72)</button>
             <button data-jump="72" class="sec-pill text-left px-2.5 py-1.5 rounded-sm border border-plum-900 bg-midnight-950 text-plum-300 hover:border-plum-400/50 hover:text-white uppercase tracking-wider cursor-pointer transition-colors truncate">VII. Sync-Saw Solo (73–80)</button>
             <button data-jump="80" class="sec-pill text-left px-2.5 py-1.5 rounded-sm border border-plum-900 bg-midnight-950 text-plum-300 hover:border-plum-400/50 hover:text-white uppercase tracking-wider cursor-pointer transition-colors truncate">VIII. Saravá Finale (81–96)</button>
+            <button data-jump="96" class="sec-pill text-left px-2.5 py-1.5 rounded-sm border border-plum-900 bg-midnight-950 text-plum-300 hover:border-plum-400/50 hover:text-white uppercase tracking-wider cursor-pointer transition-colors truncate">IX. Tail (97)</button>
           </div>
         </div>
 
@@ -171,7 +172,7 @@
             <span class="text-orange-400 font-bold block">TRK 02 // KORG35 SYNC-SAW LEAD</span>
             <span class="text-plum-200/90">Unapologetic Analog Synth Bite</span>
           </button>
-          <button type="button" onclick="jumpToProtocolCue(this)" data-proto-bar="48" data-proto-note="TRK 05 // Cheeky VC-10 Pop-Clav &amp; Rubber-Cuíca (Bars 49–96 — Acts V–VIII): Playful, bouncy 'BOING-YOW!' pitch-bent Rubber-Cuíca laughs &amp; quacking Mu-Tron Pop-Clav stabs (+56% Right)." class="text-left bg-midnight-950 border border-midnight-850 hover:border-emerald-400/70 px-3 py-2 rounded-sm transition-colors cursor-pointer">
+          <button type="button" onclick="jumpToProtocolCue(this)" data-proto-bar="48" data-proto-note="TRK 05 // Cheeky VC-10 Pop-Clav &amp; Rubber-Cuíca (Bars 49–97 — Acts V–VIII + Bar 97 Tail): Playful, bouncy 'BOING-YOW!' pitch-bent Rubber-Cuíca laughs &amp; quacking Mu-Tron Pop-Clav stabs (+56% Right)." class="text-left bg-midnight-950 border border-midnight-850 hover:border-emerald-400/70 px-3 py-2 rounded-sm transition-colors cursor-pointer">
             <span class="text-emerald-400 font-bold block">TRK 05 // CHEEKY CUÍCA &amp; POP-CLAV</span>
             <span class="text-plum-200/90">Bouncy 'BOING-YOW!' + Quack Stabs</span>
           </button>
@@ -180,10 +181,10 @@
         <!-- Live Cue Status Strip -->
         <div id="protocolCueBanner" class="mb-4 font-mono text-[11px] bg-midnight-950 border border-midnight-850 text-plum-200 px-3 py-2 rounded-sm flex items-start gap-2">
           <span class="text-plum-400 font-bold shrink-0">CUE:</span>
-          <span id="protocolCueText" aria-live="polite" class="leading-snug">Select any act pill, cue card, or bar cell below to audition the punchy parallel-reamped Batucada groove, bold Korg35 Hard-Sync Sawtooth lead on TRK 02, and cheeky Rubber-Cuíca &amp; Pop-Clav responses on TRK 05.</span>
+          <span id="protocolCueText" aria-live="polite" class="leading-snug">Select any act pill, cue card, or bar cell below to audition the punchy parallel-reamped Batucada groove, bold Korg35 Hard-Sync Sawtooth lead on TRK 02, and cheeky Rubber-Cuíca &amp; Pop-Clav responses on TRK 05 (including Bar 97 decay tail).</span>
         </div>
 
-        <!-- 96-Bar Arrangement Matrix -->
+        <!-- 97-Bar Arrangement Matrix -->
         <div id="barMatrix" class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-16 gap-1"></div>
       </section>
 
@@ -197,7 +198,7 @@
           <div class="inline-flex rounded-sm border border-plum-900 bg-midnight-900 p-0.5 font-mono text-[11px]">
             <button id="view4Btn" type="button" aria-pressed="true" class="px-2.5 py-1 rounded-sm bg-plum-500/25 text-plum-300 font-bold uppercase cursor-pointer transition-colors">4-Bar System</button>
             <button id="view16Btn" type="button" aria-pressed="false" class="px-2.5 py-1 rounded-sm text-plum-300 hover:text-white uppercase cursor-pointer transition-colors">16-Bar Window</button>
-            <button id="view96Btn" type="button" aria-pressed="false" class="px-2.5 py-1 rounded-sm text-plum-300 hover:text-white uppercase cursor-pointer transition-colors">96-Bar Score</button>
+            <button id="view96Btn" type="button" aria-pressed="false" class="px-2.5 py-1 rounded-sm text-plum-300 hover:text-white uppercase cursor-pointer transition-colors">97-Bar Score</button>
           </div>
         </div>
         <div id="partitureBody" class="divide-y divide-midnight-850/90"></div>
@@ -227,7 +228,7 @@
           <div>
             <div class="flex items-center justify-between mb-2.5">
               <h2 class="font-mono text-xs font-bold text-white uppercase tracking-widest">Active Channels (8 Voices)</h2>
-              <span id="elapsedClock" class="font-mono text-xs text-gold-400 font-bold">00:00.0 / 03:08.9</span>
+              <span id="elapsedClock" class="font-mono text-xs text-gold-400 font-bold">00:00.0 / 03:10.8</span>
             </div>
             <div id="voiceLedGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 font-mono text-[10px]"></div>
           </div>
@@ -289,7 +290,7 @@
               <h2 class="font-mono text-xs sm:text-sm font-bold text-white uppercase tracking-widest">Stem Exporter &amp; Virtual Router</h2>
               <span id="recSampleRateBadge" class="font-mono text-[10px] bg-midnight-950 border border-plum-700 text-gold-400 px-2 py-0.5 rounded-sm">24-BIT PCM WAV</span>
             </div>
-            <p class="text-xs text-plum-300 mt-1">Capture sample-aligned 24-bit WAV stems printed through the punchy API/Neve parallel-smash &amp; transformer console bus.</p>
+            <p class="text-xs text-plum-300 mt-1">Capture sample-aligned 24-bit WAV stems printed through the punchy API/Neve parallel-smash &amp; transformer console bus (including Bar 97 decay tail).</p>
           </div>
           <div class="flex flex-wrap items-center gap-2 font-mono text-xs shrink-0">
             <div class="inline-flex rounded-sm border border-plum-900 bg-midnight-950 p-0.5" role="group" aria-label="Recording mode">
@@ -299,7 +300,7 @@
             <button type="button" id="recLiveBtn" class="inline-flex items-center gap-1.5 bg-red-600 hover:bg-red-500 text-white px-3.5 py-1.5 font-bold uppercase tracking-wider rounded-sm transition-colors cursor-pointer shadow-[0_0_12px_rgba(220,38,38,0.35)]">
               <span id="recLiveIcon" aria-hidden="true">●</span> <span id="recLiveLabel">Rec Live</span>
             </button>
-            <button type="button" id="printFullBtn" class="inline-flex items-center gap-1.5 bg-midnight-950 hover:bg-midnight-900 border border-gold-500/50 text-gold-400 px-3 py-1.5 font-bold uppercase tracking-wider rounded-sm transition-colors cursor-pointer">⚡ Print 96-Bar Study</button>
+            <button type="button" id="printFullBtn" class="inline-flex items-center gap-1.5 bg-midnight-950 hover:bg-midnight-900 border border-gold-500/50 text-gold-400 px-3 py-1.5 font-bold uppercase tracking-wider rounded-sm transition-colors cursor-pointer">⚡ Print 97-Bar Study</button>
           </div>
         </div>
         <div id="dawTrackGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 mb-4 font-mono"></div>
@@ -325,7 +326,7 @@
               <button type="button" id="downloadAllWavBtn" disabled class="px-3 py-1 rounded-sm bg-plum-500/20 border border-plum-500/50 text-plum-200 disabled:opacity-30 disabled:pointer-events-none hover:bg-plum-500/30 text-[10px] font-bold uppercase tracking-wider cursor-pointer transition-colors">↓ Download All</button>
             </div>
             <div id="wavExportList" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 min-h-[54px] items-center">
-              <p class="col-span-full text-[11px] text-plum-400">Arm tracks above and press <span class="text-red-400 font-bold">Rec Live</span> or <span class="text-gold-400 font-bold">Print 96-Bar Study</span>.</p>
+              <p class="col-span-full text-[11px] text-plum-400">Arm tracks above and press <span class="text-red-400 font-bold">Rec Live</span> or <span class="text-gold-400 font-bold">Print 97-Bar Study</span>.</p>
             </div>
           </div>
         </div>
@@ -340,7 +341,7 @@
 
   <script>
     // =========================================================================
-    // 1. MUSICAL & KORG HARDWARE CONSTANTS (122 BPM, BATUCADA-FUNK SIDE B)
+    // 1. MUSICAL & KORG HARDWARE CONSTANTS (122 BPM, 96 BARS + BAR 97 TAIL)
     // =========================================================================
     function midiToFreq(m, cents = 0) {
       return 440 * Math.pow(2, ((m - 69) + cents / 100) / 12);
@@ -360,10 +361,11 @@
       return Math.max(20, Math.min(ac ? ac.sampleRate * 0.45 : 20000, hz));
     }
 
-    const BPM = 122; // Brisk, nocturnal Samba-Rock / Batucada dancefloor tempo (96 bars = 188.85s / 03:08.9)
+    const BPM = 122; // Brisk, nocturnal Samba-Rock / Batucada dancefloor tempo (96 musical bars + 1 silent tail bar = 190.82s / 03:10.8)
     const BEAT_SEC = 60 / BPM;
     const BAR_SEC = 4 * BEAT_SEC;
-    const TOTAL_BARS = 96;
+    const MUSICAL_BARS = 96;
+    const TOTAL_BARS = 97; // 96 musical bars + 1 silent tail bar (Bar 97) for natural room/echo decay on archive render
     const LOOP_SEC = TOTAL_BARS * BAR_SEC;
 
     function formatClock(sec) {
@@ -373,7 +375,7 @@
       return `${String(mins).padStart(2, '0')}:${rem}`;
     }
 
-    // 8-Act Evolving Arrangement (8 + 12 + 16 + 12 + 12 + 12 + 8 + 16 = 96 Bars)
+    // 8-Act Evolving Arrangement (8 + 12 + 16 + 12 + 12 + 12 + 8 + 16 = 96 Bars) + Bar 97 Tail
     const SECTIONS = [
       {
         id: 'PELO_MIDNIGHT', label: 'I. PELÔ MIDNIGHT', short: 'MIDNIGHT', startBar: 0, endBar: 7,
@@ -414,6 +416,11 @@
         id: 'SARAVA_FINALE', label: 'VIII. SARAVÁ FINALE', short: 'SARAVÁ', startBar: 80, endBar: 95,
         desc: '16 Bars // Full-throttle midnight Pelourinho celebration culminating in the 4-bar F#maj9(#11) coda (Bars 93–96)',
         actMix: { part1: 1.08, part2: 0.98, part3: 1.08, part4: 1.16, part5: 1.12 }
+      },
+      {
+        id: 'ARCHIVE_TAIL', label: 'IX. ARCHIVE TAIL', short: 'TAIL', startBar: 96, endBar: 96,
+        desc: '1 Bar // Silent archive tail allowing final reverb, BBD delay & release envelopes to ring out cleanly',
+        actMix: { part1: 1.00, part2: 1.00, part3: 1.00, part4: 1.00, part5: 1.00 }
       }
     ];
 
@@ -443,6 +450,8 @@
       { name: 'F#maj9#11', rootMidi: 42, chord: [66, 70, 72, 76] }
     ];
 
+    const CHORD_TAIL_END = { name: 'F#maj9#11 (TAIL)', rootMidi: 42, chord: [66, 70, 72, 76] };
+
     const VC10_BAND_FREQS = [
       125, 160, 200, 250, 315, 400, 500, 630, 800, 1000,
       1250, 1600, 2000, 2500, 3150, 4000, 5000, 6300, 7100, 8000
@@ -453,6 +462,7 @@
     }
 
     function getChordForBar(barIdx) {
+      if (barIdx >= MUSICAL_BARS) return CHORD_TAIL_END;
       if (barIdx >= 92) return CHORDS_CODA_4BAR[barIdx - 92];
       const sec = getSectionForBar(barIdx);
       const localBar = barIdx - sec.startBar;
@@ -1234,7 +1244,7 @@
     }
 
     // =========================================================================
-    // 4. 96-BAR NOITE NO PELÔ (122 BPM) SCORE — SYNC-SAW & CHEEKY TRK 05
+    // 4. 96-BAR NOITE NO PELÔ (122 BPM) SCORE + BAR 97 TAIL
     // =========================================================================
     const BAR_EVENTS = [];
 
@@ -1242,6 +1252,11 @@
       BAR_EVENTS.length = 0;
 
       for (let b = 0; b < TOTAL_BARS; b++) {
+        if (b >= MUSICAL_BARS) {
+          BAR_EVENTS.push([]);
+          continue;
+        }
+
         const sec = getSectionForBar(b);
         const chord = getChordForBar(b);
         const localBar = b - sec.startBar;
@@ -1293,7 +1308,7 @@
         }
 
         // ---------------------------------------------------------------------
-        // TRK 01 (part1): MS-10 CLAVI-BASS OCTAVES & HAMMER-ONS (Unchanged!)
+        // TRK 01 (part1): MS-10 CLAVI-BASS OCTAVES & HAMMER-ONS
         // ---------------------------------------------------------------------
         const r = chord.rootMidi;
         if (b === 95) {
@@ -1785,18 +1800,21 @@
       matrix.innerHTML = '';
       for (let b = 0; b < TOTAL_BARS; b++) {
         const sec = getSectionForBar(b), chord = getChordForBar(b);
+        const isTail = b >= MUSICAL_BARS;
         const cell = document.createElement('button');
         cell.id = `barCell_${b}`;
         cell.dataset.bar = b;
-        cell.title = `Bar ${String(b + 1).padStart(2, '0')} (${sec.label} · ${chord.name})`;
-        cell.className = 'relative text-left bg-midnight-950 border border-midnight-850 hover:border-plum-400/70 px-1.5 py-1 rounded-sm transition-all overflow-hidden cursor-pointer group';
+        cell.title = isTail
+          ? 'Bar 97 (IX. Archive Tail · Natural Reverb, BBD Delay & Release Ring-Out)'
+          : `Bar ${String(b + 1).padStart(2, '0')} (${sec.label} · ${chord.name})`;
+        cell.className = `relative text-left bg-midnight-950 border ${isTail ? 'border-emerald-500/45' : 'border-midnight-850'} hover:border-plum-400/70 px-1.5 py-1 rounded-sm transition-all overflow-hidden cursor-pointer group`;
         cell.innerHTML = `
           <div id="barFill_${b}" class="absolute inset-y-0 left-0 bg-plum-500/20 pointer-events-none" style="width: 0%"></div>
           <div class="relative z-10 flex items-center justify-between font-mono text-[9px] leading-tight">
-            <span class="text-plum-400 group-hover:text-plum-200 font-bold">${String(b + 1).padStart(2, '0')}</span>
-            <span class="text-[8px] text-plum-300 truncate ml-1">${b >= 92 ? 'CODA' : sec.short}</span>
+            <span class="${isTail ? 'text-emerald-400' : 'text-plum-400'} group-hover:text-plum-200 font-bold">${String(b + 1).padStart(2, '0')}</span>
+            <span class="text-[8px] text-plum-300 truncate ml-1">${isTail ? 'TAIL' : (b >= 92 ? 'CODA' : sec.short)}</span>
           </div>
-          <div class="relative z-10 font-mono text-[10px] font-bold text-plum-200 truncate leading-tight mt-0.5">${chord.name}</div>`;
+          <div class="relative z-10 font-mono text-[10px] font-bold ${isTail ? 'text-emerald-300' : 'text-plum-200'} truncate leading-tight mt-0.5">${isTail ? 'TAIL' : chord.name}</div>`;
         cell.addEventListener('click', () => seekToBar(b));
         matrix.appendChild(cell);
       }
@@ -1871,30 +1889,31 @@
       displayedSystem = systemIdx;
       const barsPerView = viewMode === '4BAR' ? 4 : (viewMode === '16BAR' ? 16 : TOTAL_BARS);
       const startBar = viewMode === '96BAR' ? 0 : systemIdx * barsPerView;
-      const numBars = barsPerView;
+      const numBars = viewMode === '96BAR' ? TOTAL_BARS : Math.min(barsPerView, TOTAL_BARS - startBar);
       const sec = getSectionForBar(startBar);
       const sysBadge = document.getElementById('systemBadge');
       if (sysBadge) {
         if (viewMode === '4BAR') {
-          sysBadge.textContent = `SYSTEM ${String(systemIdx + 1).padStart(2, '0')} // BARS ${String(startBar + 1).padStart(2, '0')}–${String(startBar + 4).padStart(2, '0')} (${sec.label})`;
+          sysBadge.textContent = `SYSTEM ${String(systemIdx + 1).padStart(2, '0')} // BARS ${String(startBar + 1).padStart(2, '0')}–${String(startBar + numBars).padStart(2, '0')} (${sec.label})`;
         } else if (viewMode === '16BAR') {
-          sysBadge.textContent = `WINDOW ${systemIdx + 1} // BARS ${String(startBar + 1).padStart(2, '0')}–${String(startBar + 16).padStart(2, '0')} (${sec.label})`;
+          sysBadge.textContent = `WINDOW ${systemIdx + 1} // BARS ${String(startBar + 1).padStart(2, '0')}–${String(startBar + numBars).padStart(2, '0')} (${sec.label})`;
         } else {
-          sysBadge.textContent = `FULL SCORE // BARS 01–96 (ALL 8 ACTS · 03:09)`;
+          sysBadge.textContent = `FULL SCORE // BARS 01–97 (96 BARS + ARCHIVE TAIL · 03:11)`;
         }
       }
 
       SCORE_PARTS.forEach(part => {
         const lane = document.getElementById(`lane_${part.id}`);
         if (!lane) return;
-        lane.style.width = viewMode === '96BAR' ? '6400px' : (viewMode === '16BAR' ? '1400px' : '100%');
+        lane.style.width = viewMode === '96BAR' ? '6466px' : (viewMode === '16BAR' ? '1400px' : '100%');
         let html = '';
 
         for (let i = 0; i < numBars; i++) {
           const b = startBar + i, leftPct = (i / numBars) * 100, widthPct = (1 / numBars) * 100, chord = getChordForBar(b);
-          html += `<div onclick="seekToBar(${b})" class="absolute inset-y-0 border-r border-midnight-850 hover:bg-plum-500/5 cursor-pointer transition-colors" style="left:${leftPct}%; width:${widthPct}%;">
+          const isTail = b >= MUSICAL_BARS;
+          html += `<div onclick="seekToBar(${b})" class="absolute inset-y-0 border-r border-midnight-850 ${isTail ? 'bg-emerald-500/5' : 'hover:bg-plum-500/5'} cursor-pointer transition-colors" style="left:${leftPct}%; width:${widthPct}%;">
             <div class="flex items-center justify-between px-1.5 pt-1 font-mono text-[10px]">
-              <span class="text-plum-400 font-bold">${viewMode === '4BAR' ? 'BAR ' : ''}${String(b + 1).padStart(2, '0')}</span>
+              <span class="${isTail ? 'text-emerald-400' : 'text-plum-400'} font-bold">${viewMode === '4BAR' ? 'BAR ' : ''}${String(b + 1).padStart(2, '0')}</span>
               <span class="text-emerald-400/85 font-bold">${chord.name}</span>
             </div>
             <div class="absolute inset-x-0 top-6 bottom-2 flex flex-col justify-between opacity-15 pointer-events-none">
@@ -1912,9 +1931,10 @@
 
         for (let i = 0; i < numBars; i++) {
           const b = startBar + i, barLeftPct = (i / numBars) * 100, barWidthPct = (1 / numBars) * 100;
-          const evs = BAR_EVENTS[b].filter(e => e.partId === part.id && e.domKey);
+          const isTail = b >= MUSICAL_BARS;
+          const evs = (BAR_EVENTS[b] || []).filter(e => e.partId === part.id && e.domKey);
           if (evs.length === 0) {
-            html += `<div class="absolute top-1/2 -translate-y-1/2 flex flex-col items-center justify-center pointer-events-none px-2" style="left:${barLeftPct}%; width:${barWidthPct}%;"><span class="font-mono text-[9px] text-plum-600 tracking-widest uppercase">REST</span></div>`;
+            html += `<div class="absolute top-1/2 -translate-y-1/2 flex flex-col items-center justify-center pointer-events-none px-2" style="left:${barLeftPct}%; width:${barWidthPct}%;"><span class="font-mono text-[9px] ${isTail ? 'text-emerald-400/80' : 'text-plum-600'} tracking-widest uppercase">${isTail ? 'ARCHIVE TAIL' : 'REST'}</span></div>`;
             continue;
           }
           evs.forEach(ev => {
@@ -1970,8 +1990,8 @@
 
       const barChanged = barIdx !== lastBarShown;
       if (barChanged) {
-        document.getElementById('hudBar').innerHTML = `${String(barIdx + 1).padStart(2, '0')}<span class="text-plum-700 text-xs">/96</span>`;
-        document.getElementById('hudSection').textContent = barIdx >= 92 ? 'VIII. PELÔ CODA' : sec.label;
+        document.getElementById('hudBar').innerHTML = `${String(barIdx + 1).padStart(2, '0')}<span class="text-plum-700 text-xs">/97</span>`;
+        document.getElementById('hudSection').textContent = (barIdx >= 92 && barIdx < MUSICAL_BARS) ? 'VIII. PELÔ CODA' : sec.label;
         document.getElementById('hudChord').textContent = chord.name;
         lastBarShown = barIdx;
       }
@@ -1982,17 +2002,23 @@
 
       const sqLed = document.getElementById('sqTrigLed');
       if (sqLed && isPlaying) {
-        const defaultCycleSteps =
-          sec.id === 'PHRYGIAN_TURN' || sec.id === 'CICADA_BATUCADA' ? 7 :
-          sec.id === 'AMAJ9_LIFT' || sec.id === 'SARAVA_FINALE' ? 6 : 5;
-        const activeSteps = sq10UserLocked ? sq10ResetSteps : defaultCycleSteps;
-        const globalStep = (barIdx * 8) + Math.floor(barProgress * 8);
-        const isResetStep = (globalStep % activeSteps) === 0;
-        const trigPrimary = '#fb923c';
-        const trigAlert = '#10b981';
-        sqLed.style.opacity = (subNum % 2 === 1) ? '1' : '0.35';
-        sqLed.style.backgroundColor = isResetStep ? trigAlert : trigPrimary;
-        sqLed.style.boxShadow = isResetStep ? `0 0 10px ${trigAlert}` : `0 0 8px ${trigPrimary}`;
+        if (barIdx >= MUSICAL_BARS) {
+          sqLed.style.opacity = '0.2';
+          sqLed.style.backgroundColor = '';
+          sqLed.style.boxShadow = 'none';
+        } else {
+          const defaultCycleSteps =
+            sec.id === 'PHRYGIAN_TURN' || sec.id === 'CICADA_BATUCADA' ? 7 :
+            sec.id === 'AMAJ9_LIFT' || sec.id === 'SARAVA_FINALE' ? 6 : 5;
+          const activeSteps = sq10UserLocked ? sq10ResetSteps : defaultCycleSteps;
+          const globalStep = (barIdx * 8) + Math.floor(barProgress * 8);
+          const isResetStep = (globalStep % activeSteps) === 0;
+          const trigPrimary = '#fb923c';
+          const trigAlert = '#10b981';
+          sqLed.style.opacity = (subNum % 2 === 1) ? '1' : '0.35';
+          sqLed.style.backgroundColor = isResetStep ? trigAlert : trigPrimary;
+          sqLed.style.boxShadow = isResetStep ? `0 0 10px ${trigAlert}` : `0 0 8px ${trigPrimary}`;
+        }
       }
 
       if (barChanged) document.querySelectorAll('.sec-pill').forEach(pill => {
@@ -2009,17 +2035,18 @@
       for (let b = barChanged ? 0 : barIdx; b < (barChanged ? TOTAL_BARS : barIdx + 1); b++) {
         const cell = document.getElementById(`barCell_${b}`), fill = document.getElementById(`barFill_${b}`);
         if (!cell || !fill) continue;
+        const isTail = b >= MUSICAL_BARS;
         if (b < barIdx) {
           cell.classList.remove('border-plum-400', 'ring-1', 'ring-plum-400/50');
-          cell.classList.add('border-midnight-850');
+          cell.classList.add(isTail ? 'border-emerald-500/45' : 'border-midnight-850');
           fill.style.width = '100%';
         } else if (b === barIdx) {
           cell.classList.add('border-plum-400', 'ring-1', 'ring-plum-400/50');
-          cell.classList.remove('border-midnight-850');
+          cell.classList.remove('border-midnight-850', 'border-emerald-500/45');
           fill.style.width = `${(barProgress * 100).toFixed(1)}%`;
         } else {
           cell.classList.remove('border-plum-400', 'ring-1', 'ring-plum-400/50');
-          cell.classList.add('border-midnight-850');
+          cell.classList.add(isTail ? 'border-emerald-500/45' : 'border-midnight-850');
           fill.style.width = '0%';
         }
       }
@@ -2027,7 +2054,8 @@
       if (viewMode === '4BAR') {
         const targetSystem = Math.floor(barIdx / 4);
         if (targetSystem !== displayedSystem) renderScoreLanes(targetSystem);
-        const playheadPct = (((barIdx % 4) + barProgress) / 4) * 100;
+        const barsInSys = Math.min(4, TOTAL_BARS - targetSystem * 4);
+        const playheadPct = (((barIdx % 4) + barProgress) / barsInSys) * 100;
         SCORE_PARTS.forEach(part => {
           const ph = document.getElementById(`playhead_${part.id}`);
           if (ph) ph.style.left = `${playheadPct.toFixed(2)}%`;
@@ -2035,7 +2063,8 @@
       } else if (viewMode === '16BAR') {
         const targetSystem = Math.floor(barIdx / 16);
         if (targetSystem !== displayedSystem) renderScoreLanes(targetSystem);
-        const playheadPct = (((barIdx % 16) + barProgress) / 16) * 100;
+        const barsInWin = Math.min(16, TOTAL_BARS - targetSystem * 16);
+        const playheadPct = (((barIdx % 16) + barProgress) / barsInWin) * 100;
         SCORE_PARTS.forEach(part => {
           const ph = document.getElementById(`playhead_${part.id}`);
           if (ph) ph.style.left = `${playheadPct.toFixed(2)}%`;
@@ -2213,7 +2242,7 @@
 
       const exportList = document.getElementById('wavExportList');
       if (exportList) {
-        exportList.innerHTML = `<p class="col-span-full text-[11px] text-red-400 font-bold animate-pulse">● RECORDING ARMED TRACKS IN 24-BIT PCM WAV...</p>`;
+        exportList.innerHTML = `<p class="col-span-full text-[11px] text-red-400 font-bold animate-pulse">● RECORDING ARMED TRACKS IN 24-BIT PCM WAV (INCLUDING BAR 97 TAIL)...</p>`;
       }
       document.getElementById('downloadAllWavBtn').disabled = true;
 
@@ -2628,7 +2657,7 @@
           if (cueText) {
             cueText.textContent = isAuto
               ? 'BOOK II // P-07 AUTO: SQ-10 AGOGÔ RESET follows the 8-act score (5 steps in I-III, 7 steps in IV-V, 6 steps in VI-VIII).'
-              : `BOOK II // P-07 PATCHED: SQ-10 TRIG OUT ${sq10ResetSteps} -> RESET IN locked across all 96 bars (cycles every ${sq10ResetSteps} steps).`;
+              : `BOOK II // P-07 PATCHED: SQ-10 TRIG OUT ${sq10ResetSteps} -> RESET IN locked across all 97 bars (cycles every ${sq10ResetSteps} steps).`;
           }
         });
       });
