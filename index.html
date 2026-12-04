@@ -1,1129 +1,367 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en-GB">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VOLTAGE & WAVE // Analogue Studio & Publications</title>
-    <meta name="description" content="Voltage & Wave: authentic analogue hardware processing, and the Hardware Capabilities Series by José Velázquez, MA. The complete Omnibus Edition now available on Amazon UK and Reverb.">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Voltage & Wave // Hardware Capabilities Series">
-    <meta property="og:description" content="An engineer's manual for analogue re-amping, unquantised step-sequencing, and MIDI-to-CV translation. Now on Amazon UK and Reverb.">
-    <meta property="og:image" content="https://voltageandwave.co.uk/book1-cover.jpg">
-    <meta property="og:url" content="https://voltageandwave.co.uk/">
-    <meta name="twitter:card" content="summary_large_image">
-    
-    <!-- Schema for Omnibus Expanded -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Book",
-      "name": "Omnibus Expanded: Voltage, Sequence & Speech (Vols 01–03)",
-      "author": { "@type": "Person", "name": "José Velázquez, MA" },
-      "publisher": { "@type": "Organization", "name": "Voltage & Wave" },
-      "isbn": "9798165763465",
-      "bookFormat": "https://schema.org/Hardcover",
-      "inLanguage": "en-GB",
-      "bookEdition": "Expanded Omnibus Edition",
-      "datePublished": "2026-10-28",
-      "image": "https://voltageandwave.co.uk/book5-cover.png",
-      "url": "https://www.amazon.co.uk/dp/B0HPK17CKW"
-    }
-    </script>
-
-    <!-- Schema for Book Three -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Book",
-      "name": "03 Korg VC-10 — Voces Ex Machina",
-      "author": { "@type": "Person", "name": "José Velázquez, MA" },
-      "publisher": { "@type": "Organization", "name": "Voltage & Wave" },
-      "bookFormat": "https://schema.org/EBook",
-      "inLanguage": "en-GB",
-      "image": "https://voltageandwave.co.uk/book4-cover.jpg",
-      "url": "https://www.amazon.co.uk/dp/B0HPBMTJNZ"
-    }
-    </script>
-
-    <!-- Schema for Omnibus -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Book",
-      "name": "Omnibus: Analogue Re-Amping & CV Sequencing (Vols 01–02)",
-      "author": { "@type": "Person", "name": "José Velázquez, MA" },
-      "publisher": { "@type": "Organization", "name": "Voltage & Wave" },
-      "isbn": "9798160617909",
-      "bookFormat": "https://schema.org/Hardcover",
-      "inLanguage": "en-GB",
-      "bookEdition": "Omnibus Edition",
-      "datePublished": "2026-10-09",
-      "image": "https://voltageandwave.co.uk/book3-cover.jpg",
-      "url": "https://www.amazon.co.uk/dp/B0HMG35T7V/"
-    }
-    </script>
-
-    <!-- Schema for Book One -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Book",
-      "name": "01 Korg MS-10 — External Processing",
-      "author": { "@type": "Person", "name": "José Velázquez, MA" },
-      "publisher": { "@type": "Organization", "name": "Voltage & Wave" },
-      "isbn": "9798177567976",
-      "bookFormat": "https://schema.org/EBook",
-      "numberOfPages": 32,
-      "inLanguage": "en-GB",
-      "datePublished": "2026-09-27",
-      "image": "https://voltageandwave.co.uk/book1-cover.jpg",
-      "url": "https://www.amazon.co.uk/dp/B0HLQ2524M"
-    }
-    </script>
-
-    <!-- Schema for Book Two -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Book",
-      "name": "02 Korg SQ-10 — Off The Grid",
-      "author": { "@type": "Person", "name": "José Velázquez, MA" },
-      "publisher": { "@type": "Organization", "name": "Voltage & Wave" },
-      "isbn": "9798160223087",
-      "bookFormat": "https://schema.org/EBook",
-      "inLanguage": "en-GB",
-      "datePublished": "2026-10-01",
-      "image": "https://voltageandwave.co.uk/book2-cover.jpg",
-      "url": "https://www.amazon.co.uk/dp/B0HM1BCGCZ"
-    }
-    </script>
-
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest" onerror="this.onerror=null;var f=document.createElement('script');f.src='https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js';f.onload=function(){window.refreshIcons&&window.refreshIcons()};document.head.appendChild(f);"></script>
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                    colors: {
-                        amber: {
-                            400: '#fbbf24',
-                            500: '#f59e0b',
-                            600: '#d97706',
-                        },
-                        zinc: {
-                            850: '#202022',
-                            900: '#18181b',
-                            950: '#09090b',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-
-    <style>
-        body {
-            background-color: #09090b;
-            color: #d4d4d8;
-        }
-        
-        .scanlines::before {
-            content: " ";
-            display: block;
-            position: absolute;
-            top: 0; left: 0; bottom: 0; right: 0;
-            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(245, 158, 11, 0.04), rgba(245, 158, 11, 0.02), rgba(217, 119, 6, 0.04));
-            z-index: 50;
-            background-size: 100% 2px, 3px 100%;
-            pointer-events: none;
-            opacity: 0.3;
-        }
-
-        .glow-text {
-            text-shadow: 0 0 10px rgba(245, 158, 11, 0.5);
-        }
-
-        .hardware-card {
-            transition: all 0.3s ease;
-        }
-        .hardware-card:hover {
-            transform: translateY(-5px);
-            border-color: #f59e0b;
-            box-shadow: 0 10px 30px -10px rgba(245, 158, 11, 0.2);
-        }
-
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #09090b; }
-        ::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #f59e0b; }
-
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        
-        .bg-synth-grid {
-            background-image: linear-gradient(to right, rgba(245, 158, 11, 0.07) 1px, transparent 1px),
-                              linear-gradient(to bottom, rgba(245, 158, 11, 0.07) 1px, transparent 1px);
-            background-size: 40px 40px;
-        }
-        @keyframes pan-grid {
-            0% { background-position: 0px 0px; }
-            100% { background-position: 40px 40px; }
-        }
-        .animate-pan-grid {
-            animation: pan-grid 3s linear infinite;
-        }
-
-        @keyframes analog-glitch {
-            0% { transform: translate(0) }
-            20% { transform: translate(-2px, 1px); color: #fbbf24; text-shadow: 2px 0 #f59e0b; }
-            40% { transform: translate(-1px, -1px) }
-            60% { transform: translate(2px, 1px); text-shadow: -2px 0 #f59e0b; }
-            80% { transform: translate(1px, -1px) }
-            100% { transform: translate(0) }
-        }
-        .glitch-hover:hover {
-            animation: analog-glitch 0.3s cubic-bezier(.25, .46, .45, .94) both infinite;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voltage &amp; Wave | Analogue Studio &amp; Publications</title>
+<meta name="description" content="Voltage &amp; Wave: analogue hardware processing, the Hardware Capabilities Series by José Velázquez, MA, and studio productions such as Dolores (dB).">
+<link rel="canonical" href="https://voltageandwave.co.uk/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f59e0b' stroke-width='2.5'%3E%3Cpath d='M2 12h4v-7h6v14h6v-7h4'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Voltage &amp; Wave | Analogue Studio &amp; Publications">
+<meta property="og:description" content="Analogue re-amping, unquantised sequencing and vocoding, plus the Hardware Capabilities Series.">
+<meta property="og:image" content="https://voltageandwave.co.uk/book5-cover.png">
+<meta property="og:url" content="https://voltageandwave.co.uk/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://voltageandwave.co.uk/#org","name":"Voltage & Wave","url":"https://voltageandwave.co.uk/","email":"patch@voltageandwave.co.uk"},
+{"@type":"WebSite","url":"https://voltageandwave.co.uk/","name":"Voltage & Wave","publisher":{"@id":"https://voltageandwave.co.uk/#org"},"inLanguage":"en-GB"},
+{"@type":"MusicAlbum","name":"Dolores (dB)","byArtist":{"@type":"MusicGroup","name":"Dolores Decibelios"},"producer":{"@id":"https://voltageandwave.co.uk/#org"},"url":"https://doloresdecibel.bandcamp.com/album/dolores-db"},
+{"@type":"Book","name":"Omnibus Expanded: Voltage, Sequence & Speech (Vols 01–03)","author":{"@type":"Person","name":"José Velázquez, MA"},"publisher":{"@id":"https://voltageandwave.co.uk/#org"},"isbn":"9798165763465","bookFormat":"https://schema.org/Hardcover","inLanguage":"en-GB","datePublished":"2026-10-28","image":"https://voltageandwave.co.uk/book5-cover.png","offers":{"@type":"Offer","url":"https://www.amazon.co.uk/dp/B0HPK17CKW"}},
+{"@type":"Book","name":"03 Korg VC-10: Voces Ex Machina","author":{"@type":"Person","name":"José Velázquez, MA"},"publisher":{"@id":"https://voltageandwave.co.uk/#org"},"isbn":"9798165429125","bookFormat":"https://schema.org/EBook","inLanguage":"en-GB","datePublished":"2026-10","image":"https://voltageandwave.co.uk/book4-cover.jpg","offers":{"@type":"Offer","url":"https://www.amazon.co.uk/dp/B0HPBMTJNZ"}},
+{"@type":"Book","name":"Omnibus: Analogue Re-Amping & CV Sequencing (Vols 01–02)","author":{"@type":"Person","name":"José Velázquez, MA"},"publisher":{"@id":"https://voltageandwave.co.uk/#org"},"isbn":"9798160617909","bookFormat":"https://schema.org/Hardcover","inLanguage":"en-GB","datePublished":"2026-10-09","image":"https://voltageandwave.co.uk/book3-cover.jpg","offers":{"@type":"Offer","url":"https://www.amazon.co.uk/dp/B0HMG35T7V/"}},
+{"@type":"Book","name":"02 Korg SQ-10: Off The Grid","author":{"@type":"Person","name":"José Velázquez, MA"},"publisher":{"@id":"https://voltageandwave.co.uk/#org"},"isbn":"9798160223087","bookFormat":"https://schema.org/EBook","inLanguage":"en-GB","datePublished":"2026-10-01","image":"https://voltageandwave.co.uk/book2-cover.jpg","offers":{"@type":"Offer","url":"https://www.amazon.co.uk/dp/B0HM1BCGCZ"}},
+{"@type":"Book","name":"01 Korg MS-10: External Processing","author":{"@type":"Person","name":"José Velázquez, MA"},"publisher":{"@id":"https://voltageandwave.co.uk/#org"},"isbn":"9798177567976","bookFormat":"https://schema.org/EBook","numberOfPages":32,"inLanguage":"en-GB","datePublished":"2026-09-27","image":"https://voltageandwave.co.uk/book1-cover.jpg","offers":{"@type":"Offer","url":"https://www.amazon.co.uk/dp/B0HLQ2524M"}}
+]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09090b;--panel:#18181b;--line:#27272a;--line2:#3f3f46;--text:#d4d4d8;--muted:#a1a1aa;--amber:#f59e0b;--amber2:#fbbf24;--sans:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{background:var(--bg);color:var(--text);font:400 1rem/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+::selection{background:var(--amber);color:var(--bg)}
+.skip{position:absolute;left:-999px;top:0;background:var(--amber);color:var(--bg);padding:.5rem 1rem;z-index:100;font-family:var(--mono)}
+.skip:focus{left:0}
+.wrap{max-width:72rem;margin:0 auto;padding:0 1.25rem}
+section{padding:5rem 0;border-bottom:1px solid var(--line)}
+.alt{background:var(--panel)}
+.mono{font-family:var(--mono)}
+h1,h2,h3{color:#fff;line-height:1.1;letter-spacing:-.02em}
+h2{font-size:clamp(1.75rem,4vw,2.5rem);font-weight:800;margin-bottom:.5rem}
+h3{font-size:1.25rem;font-weight:700;margin-bottom:.5rem}
+.kicker{font:700 .8rem var(--mono);color:var(--amber);letter-spacing:.04em;margin-bottom:1rem}
+.lede{color:var(--muted);max-width:42rem;margin-bottom:2.5rem}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;font:.7rem var(--mono);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1rem}
+.tags span{border:1px solid var(--line2);color:var(--muted);padding:.2rem .5rem}
+.tags .hot{border-color:rgba(245,158,11,.4);background:rgba(245,158,11,.1);color:var(--amber)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:1rem;font:.75rem var(--mono);border-block:1px solid var(--line);padding:1rem 0;margin:1.5rem 0;max-width:40rem}
+.meta dt{color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.25rem}
+.meta dd{color:var(--text);margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:.75rem;font:700 .85rem var(--mono)}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:.8rem 1.4rem;background:var(--amber);color:var(--bg);transition:background .2s,box-shadow .2s}
+.btn:hover{background:var(--amber2);box-shadow:0 0 16px rgba(245,158,11,.4)}
+.btn.ghost{background:transparent;color:#fff;border:1px solid var(--line2);font-weight:400}
+.btn.ghost:hover{border-color:var(--amber);box-shadow:none}
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:40;background:rgba(9,9,11,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;height:4rem}
+.brand{display:flex;align-items:center;gap:.75rem;font:700 .95rem var(--mono);letter-spacing:.15em;color:#fff}
+.brand svg{width:1.5rem;height:1.5rem;stroke:var(--amber);fill:none;stroke-width:2.5}
+.links{display:none;gap:2rem;font:.85rem var(--mono);color:var(--muted)}
+.links a:hover{color:var(--amber)}
+.menu{position:relative;font:.85rem var(--mono)}
+.menu summary{list-style:none;cursor:pointer;padding:.5rem .75rem;border:1px solid var(--line2);color:#fff}
+.menu summary::-webkit-details-marker{display:none}
+.menu div{position:absolute;right:0;top:calc(100% + .5rem);width:14rem;background:var(--bg);border:1px solid var(--line);padding:1rem;display:flex;flex-direction:column;gap:.9rem}
+@media(min-width:768px){.links{display:flex}.menu{display:none}}
+/* hero */
+.hero{padding:9rem 0 5rem;position:relative;overflow:hidden;background:
+linear-gradient(to right,rgba(245,158,11,.06) 1px,transparent 1px),linear-gradient(to bottom,rgba(245,158,11,.06) 1px,transparent 1px);background-size:40px 40px;animation:pan 4s linear infinite}
+@keyframes pan{to{background-position:40px 40px}}
+.hero h1{font-size:clamp(2.5rem,7vw,4.5rem);font-weight:800;text-transform:uppercase;margin-bottom:1.5rem}
+.hero h1 span{display:block;color:var(--amber);text-shadow:0 0 12px rgba(245,158,11,.45)}
+.hero p{font-size:1.2rem;font-weight:300;color:var(--muted);max-width:38rem;margin-bottom:2.5rem}
+/* feature rows */
+.feature{display:grid;gap:2.5rem;align-items:center}
+@media(min-width:1024px){.feature{grid-template-columns:5fr 7fr}.feature.cover{grid-template-columns:3fr 9fr}}
+.player{position:relative;padding:1rem;background:var(--panel);border:1px solid rgba(245,158,11,.3);max-width:100%;width:fit-content}
+.player iframe{display:block;border:0;width:350px;max-width:100%;height:470px}
+.player::before,.player::after{content:"";position:absolute;width:1rem;height:1rem;border:2px solid var(--amber)}
+.player::before{top:-.5rem;left:-.5rem;border-right:0;border-bottom:0}
+.player::after{bottom:-.5rem;right:-.5rem;border-left:0;border-top:0}
+.cover img{width:100%;max-width:14rem;aspect-ratio:2/3;object-fit:cover;border:1px solid rgba(245,158,11,.3);box-shadow:0 20px 40px #000;margin:0 auto}
+/* book grid */
+.grid{display:grid;gap:1rem;margin-top:3rem}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){.grid.four{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--bg);border:1px solid var(--line);padding:1.25rem;display:flex;flex-direction:column;gap:.75rem;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--amber);transform:translateY(-4px)}
+.card img{aspect-ratio:2/3;object-fit:cover;width:100%;max-width:9rem;border:1px solid var(--line2)}
+.card h3{font-size:1rem;margin:0}
+.card p{font-size:.85rem;color:var(--muted)}
+.card .btns{margin-top:auto;font-size:.75rem}
+.card .btn{padding:.55rem .9rem}
+details.more{font-size:.85rem;color:var(--muted)}
+details.more summary{cursor:pointer;font:.75rem var(--mono);color:var(--amber);padding:.25rem 0}
+details.more ul{margin:.5rem 0 0;padding-left:1.1rem}
+details.more li{margin-bottom:.4rem}
+/* studio */
+.cols{display:grid;gap:1rem}
+@media(min-width:768px){.cols{grid-template-columns:1fr 1fr}}
+.panel{background:rgba(24,24,27,.6);border:1px solid var(--line);padding:1.75rem}
+.panel p{font-size:.9rem;color:var(--muted)}
+.panel .kicker{font-size:.7rem;margin-bottom:.75rem}
+.steps{display:grid;gap:1rem;margin-top:1rem;counter-reset:s;list-style:none;padding:0}
+@media(min-width:768px){.steps{grid-template-columns:repeat(4,1fr)}}
+.steps li{border:1px solid var(--line);padding:1.25rem;counter-increment:s;font-size:.9rem;color:var(--muted)}
+.steps li::before{content:counter(s);display:inline-flex;width:2rem;height:2rem;align-items:center;justify-content:center;background:var(--amber);color:var(--bg);font:700 .9rem var(--mono);margin-bottom:.75rem}
+.steps b{display:block;color:#fff;margin-bottom:.25rem}
+.specs{margin-top:2rem;border:1px solid var(--line);background:var(--bg);padding:1rem 1.5rem}
+.specs summary{cursor:pointer;font:700 .9rem var(--mono);color:#fff}
+.specs dl{display:grid;gap:1rem;margin-top:1.25rem;font-size:.85rem}
+@media(min-width:768px){.specs dl{grid-template-columns:1fr 1fr}}
+.specs dt{font:700 .8rem var(--mono);color:var(--amber);margin-bottom:.25rem}
+.specs dd{margin:0;color:var(--muted)}
+/* footer */
+.waitlist{text-align:center}
+.waitlist p{color:var(--muted);margin:.5rem auto 1.5rem;max-width:32rem}
+footer{padding:2.5rem 0;font:.75rem var(--mono);color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
+footer a:hover{color:var(--amber)}
+/* reveal: only hides content when JS is running */
+.js .reveal{opacity:0;translate:0 24px;transition:opacity .7s,translate .7s cubic-bezier(.16,1,.3,1)}
+.js .reveal.on{opacity:1;translate:0 0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .reveal{opacity:1;translate:0 0}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
-<body class="antialiased relative selection:bg-amber-500 selection:text-zinc-950">
-    <div class="scanlines fixed inset-0"></div>
+<body>
+<a class="skip" href="#main">Skip to content</a>
 
-    <nav class="fixed w-full z-40 top-0 bg-zinc-950/90 backdrop-blur-md border-b border-zinc-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16">
-                <div class="flex-shrink-0 flex items-center gap-3 cursor-pointer glitch-hover">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter" class="text-amber-500 w-6 h-6">
-                        <path d="M2 12h4v-7h6v14h6v-7h4"/>
-                    </svg>
-                    <span class="font-mono font-bold text-white tracking-widest">VOLTAGE & WAVE</span>
-                </div>
-                <div class="hidden md:flex space-x-8 font-mono text-sm items-center">
-                    <a href="#publications" class="text-zinc-400 hover:text-amber-500 transition-colors">PUBLICATIONS</a>
-                    <a href="#services" class="text-zinc-400 hover:text-amber-500 transition-colors">SERVICES</a>
-                    <a href="#arsenal" class="text-zinc-400 hover:text-amber-500 transition-colors">ARSENAL</a>
-                    <a href="#operators" class="text-zinc-400 hover:text-amber-500 transition-colors">OPERATORS</a>
-                    <a href="#lab" class="text-zinc-400 hover:text-amber-500 transition-colors">THE LAB</a>
-                    <a href="#releases" class="text-zinc-400 hover:text-amber-500 transition-colors">RELEASES</a>
-                    <a href="#protocol" class="text-zinc-400 hover:text-amber-500 transition-colors">PROTOCOL</a>
-                    <a href="#submit" class="text-zinc-950 bg-amber-500 hover:bg-amber-400 px-4 py-1.5 font-bold transition-colors hover:shadow-[0_0_15px_rgba(245,158,11,0.4)]">CLIENT PORTAL</a>
-                </div>
-            </div>
-        </div>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Voltage &amp; Wave home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h4v-7h6v14h6v-7h4"/></svg>VOLTAGE &amp; WAVE
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#releases">RELEASES</a><a href="#books">BOOKS</a><a href="#studio">STUDIO</a><a href="#about">ABOUT</a>
+      <a href="#contact" style="color:var(--amber)">CONTACT</a>
     </nav>
+    <details class="menu">
+      <summary>MENU</summary>
+      <div><a href="#releases">RELEASES</a><a href="#books">BOOKS</a><a href="#studio">STUDIO</a><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></div>
+    </details>
+  </div>
+</header>
 
-    <!-- UNIFIED SERIES HERO SECTION -->
-    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
-        <div class="absolute inset-0 bg-synth-grid animate-pan-grid [mask-image:linear-gradient(to_bottom,white,transparent)] -z-10"></div>
-        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-zinc-800/20 via-zinc-950/80 to-zinc-950 -z-10"></div>
-        
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 reveal">
-            <div class="max-w-3xl">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-500 font-mono text-xs mb-6">
-                    <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
-                    HARDWARE CAPABILITIES SERIES // OMNIBUS EDITION NOW AVAILABLE
-                </div>
-                
-                <h1 class="text-4xl sm:text-5xl lg:text-7xl font-extrabold text-white tracking-tight mb-6 uppercase">
-                    Authentic Analogue <br>
-                    <span class="text-amber-500 glow-text">Hardware Processing</span>
-                </h1>
-                <p class="text-lg sm:text-xl text-zinc-400 mb-10 max-w-2xl font-light">
-                    Bring true 1978 analogue warmth, grit, and unquantised sequencing to your sterile digital tracks. No plugins. No presets. Just pure voltage.
-                </p>
-                <div class="flex flex-col sm:flex-row gap-4 font-mono">
-                    <a href="#publications" class="inline-flex justify-center items-center gap-2 bg-amber-500 hover:bg-amber-400 text-zinc-950 px-8 py-4 font-bold transition-all hover:shadow-[0_0_20px_rgba(245,158,11,0.4)]">
-                        EXPLORE PUBLICATIONS <i data-lucide="book-open" class="w-4 h-4"></i>
-                    </a>
-                    <a href="#submit" class="inline-flex justify-center items-center gap-2 border border-zinc-700 hover:border-zinc-500 text-white px-8 py-4 transition-colors bg-zinc-900/50">
-                        BOOK STUDIO SESSION
-                    </a>
-                </div>
-            </div>
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap">
+    <h1>Authentic analogue <span>hardware processing</span></h1>
+    <p>Bring 1978 analogue warmth, grit and unquantised sequencing to your digital tracks. No plugins. No presets. Just voltage.</p>
+    <div class="btns">
+      <a class="btn" href="#releases">Hear the latest release</a>
+      <a class="btn ghost" href="#books">Read the manuals</a>
+    </div>
+  </div>
+</section>
+
+<!-- RELEASES -->
+<section id="releases">
+  <div class="wrap">
+    <div class="feature reveal">
+      <div class="player">
+        <iframe title="Dolores (dB) by Dolores Decibelios" loading="lazy" src="https://bandcamp.com/EmbeddedPlayer/album=1011005189/size=large/bgcol=333333/linkcol=e99708/tracklist=false/transparent=true/"></iframe>
+      </div>
+      <div>
+        <div class="tags"><span class="hot">Studio production</span><span>Out now</span></div>
+        <h2>Dolores (dB)</h2>
+        <p class="kicker">1970s voltage-controlled synthesis meets Web Audio</p>
+        <p class="lede" style="margin-bottom:0">Local artist Dolores Decibelios pairs vintage voltage-controlled synthesis with custom Web Audio API instrumentation. Produced at Voltage &amp; Wave.</p>
+        <!-- TODO: add one or two lines on which tracks went through the MS-10, SQ-10 or VC-10; it ties the record to the books and services. -->
+        <dl class="meta">
+          <div><dt>Artist</dt><dd>Dolores Decibelios</dd></div>
+          <div><dt>Producer</dt><dd>Voltage &amp; Wave</dd></div>
+          <div><dt>Format</dt><dd>Album</dd></div>
+        </dl>
+        <div class="btns"><a class="btn" href="https://doloresdecibel.bandcamp.com/album/dolores-db" target="_blank" rel="noopener">Listen on Bandcamp</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKS -->
+<section id="books" class="alt">
+  <div class="wrap">
+    <h2>Hardware Capabilities Series</h2>
+    <p class="lede">Engineer's manuals by José Velázquez, MA: repeatable, step-by-step procedures for analogue re-amping, unquantised sequencing and hardware vocoding.</p>
+
+    <div class="feature cover reveal">
+      <a href="https://www.amazon.co.uk/dp/B0HPK17CKW" target="_blank" rel="noopener" aria-label="View Omnibus Expanded on Amazon UK">
+        <img src="book5-cover.png" width="400" height="600" loading="lazy" alt="Front cover of Omnibus Expanded: Voltage, Sequence &amp; Speech" style="max-width:14rem;aspect-ratio:2/3;object-fit:cover;border:1px solid rgba(245,158,11,.3);box-shadow:0 20px 40px #000;margin:0 auto">
+      </a>
+      <div>
+        <div class="tags"><span class="hot">Omnibus Expanded</span><span>New release</span></div>
+        <h3 style="font-size:clamp(1.75rem,4vw,2.5rem);font-weight:800">Voltage, Sequence &amp; Speech</h3>
+        <p class="kicker">The complete capstone edition, Vols 01–03</p>
+        <p style="max-width:40rem;color:var(--muted)">Book 01 (MS-10), Book 02 (SQ-10) and Book 03 (VC-10) in one master volume covering the whole Voltage &amp; Wave hardware workflow.</p>
+        <dl class="meta">
+          <div><dt>Author</dt><dd>José Velázquez</dd></div>
+          <div><dt>Published</dt><dd>October 2026</dd></div>
+          <div><dt>ISBN</dt><dd>9798165763465</dd></div>
+        </dl>
+        <div class="btns">
+          <a class="btn" href="https://www.amazon.co.uk/dp/B0HPK17CKW" target="_blank" rel="noopener">Buy on Amazon</a>
+          <a class="btn ghost" href="https://reverb.com/uk/shop/voltageandwave" target="_blank" rel="noopener">Shop on Reverb</a>
         </div>
-    </section>
+      </div>
+    </div>
 
-    <!-- PUBLICATIONS SECTION (bg-zinc-900) -->
-    <section id="publications" class="py-24 bg-zinc-900 border-y border-zinc-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            
-            <!-- PUBLICATIONS TECHNICAL HEADER -->
-            <div class="relative mb-20 reveal">
-                <div class="absolute -top-12 -left-4 text-[8rem] font-extrabold text-zinc-800/20 uppercase tracking-tighter select-none -z-10 blur-[2px] hidden md:block">
-                    MANUALS
-                </div>
-                
-                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 border-b-2 border-zinc-800 pb-8">
-                    <div class="max-w-3xl">
-                        <div class="flex items-center gap-3 mb-4">
-                            <span class="relative flex h-2.5 w-2.5">
-                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
-                                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500"></span>
-                            </span>
-                            <span class="font-mono text-[10px] text-amber-500 uppercase tracking-widest border border-amber-500/30 bg-amber-500/10 px-2 py-1 shadow-[0_0_10px_rgba(245,158,11,0.2)]">
-                                Primary Documentation
-                            </span>
-                        </div>
-                        <h2 class="text-4xl sm:text-5xl font-black text-white uppercase tracking-tight mb-4">
-                            Hardware Capabilities <span class="text-zinc-600">Series</span>
-                        </h2>
-                        <p class="text-zinc-400 text-lg font-light leading-relaxed">
-                            The complete engineering library. Repeatable, step-by-step procedures for analogue re-amping, unquantised sequencing, and hardware vocoding.
-                        </p>
-                    </div>
-                    
-                    <div class="font-mono text-xs uppercase tracking-widest border-l-2 border-amber-500 bg-zinc-950/60 p-5 rounded-sm shadow-xl shrink-0 lg:min-w-[320px]">
-                        <div class="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3">
-                            <div class="text-zinc-500 border-b border-zinc-800/50 pb-2">Domain</div>
-                            <div class="text-zinc-300 font-bold text-right border-b border-zinc-800/50 pb-2">Analogue Signal Flow</div>
-                            
-                            <div class="text-zinc-500 border-b border-zinc-800/50 pb-2">Volumes</div>
-                            <div class="text-zinc-300 font-bold text-right border-b border-zinc-800/50 pb-2">03 Primary Manuals</div>
-                            
-                            <div class="text-zinc-500 pt-1">Collections</div>
-                            <div class="text-amber-500 font-bold text-right pt-1">02 Omnibus Editions</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <div class="grid four">
+      <article class="card">
+        <img src="book3-cover.jpg" width="400" height="600" loading="lazy" alt="Front cover of Omnibus: Analogue Re-Amping &amp; CV Sequencing">
+        <div class="tags" style="margin:0"><span class="hot">Omnibus, Vols 01–02</span></div>
+        <h3>Analogue Re-Amping &amp; CV Sequencing</h3>
+        <p>MS-10 and SQ-10 in one studio manual. Published October 2026. ISBN 9798160617909.</p>
+        <details class="more"><summary>What's inside</summary><ul>
+          <li>Sixteen protocols: four re-amping treatments, twelve sequencing procedures</li>
+          <li>Saturation, Korg-35 filter dynamics, VCA chopping, microtonal scales, warped time, polymeter</li>
+          <li>Stem preparation, a CV primer and bench procedures to measure your own unit</li>
+          <li>Three worked sessions, panel maps, patch matrix, tuning tables, session logs</li>
+        </ul></details>
+        <div class="btns"><a class="btn" href="https://www.amazon.co.uk/dp/B0HMG35T7V/" target="_blank" rel="noopener">Amazon</a><a class="btn ghost" href="https://reverb.com/uk/shop/voltageandwave" target="_blank" rel="noopener">Reverb</a></div>
+      </article>
 
-            <!-- TIER 1: THE CORE VOLUMES -->
-            <div class="mb-6 reveal">
-                <h4 class="font-mono text-xs text-zinc-500 uppercase tracking-widest mb-6 text-center">The Core Volumes</h4>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-5xl mx-auto">
-                    <!-- Book 1 -->
-                    <div class="bg-zinc-950 border border-zinc-800/80 p-5 rounded-sm flex flex-col hover:border-amber-500/30 transition-colors shadow-lg">
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="font-mono text-[10px] text-zinc-400 uppercase tracking-widest">Book 01</span>
-                            <span class="text-[9px] font-mono text-amber-500 border border-amber-500/30 bg-amber-500/10 px-1.5 py-0.5 uppercase tracking-widest">Available</span>
-                        </div>
-                        <h5 class="text-zinc-200 font-bold text-sm mb-2">01 Korg MS-10</h5>
-                        <p class="text-zinc-500 text-xs mb-6">Analogue re-amping.</p>
-                        <a href="#book1-details" class="mt-auto text-[10px] font-mono text-zinc-400 hover:text-amber-500 transition-colors uppercase tracking-widest flex items-center gap-1">
-                            View Details <i data-lucide="arrow-down" class="w-3 h-3"></i>
-                        </a>
-                    </div>
-                    
-                    <!-- Book 2 -->
-                    <div class="bg-zinc-950 border border-zinc-800/80 p-5 rounded-sm flex flex-col hover:border-amber-500/30 transition-colors shadow-lg">
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="font-mono text-[10px] text-zinc-400 uppercase tracking-widest">Book 02</span>
-                            <span class="text-[9px] font-mono text-amber-500 border border-amber-500/30 bg-amber-500/10 px-1.5 py-0.5 uppercase tracking-widest">Available</span>
-                        </div>
-                        <h5 class="text-zinc-200 font-bold text-sm mb-2">02 Korg SQ-10</h5>
-                        <p class="text-zinc-500 text-xs mb-6">Unquantised sequencing.</p>
-                        <a href="#book2-details" class="mt-auto text-[10px] font-mono text-zinc-400 hover:text-amber-500 transition-colors uppercase tracking-widest flex items-center gap-1">
-                            View Details <i data-lucide="arrow-down" class="w-3 h-3"></i>
-                        </a>
-                    </div>
+      <article class="card">
+        <img src="book4-cover.jpg" width="400" height="600" loading="lazy" alt="Front cover of 03 Korg VC-10: Voces Ex Machina">
+        <div class="tags" style="margin:0"><span class="hot">Book 03</span></div>
+        <h3>Korg VC-10: Voces Ex Machina</h3>
+        <p>An engineer's manual for hardware vocoding. Published October 2026. ISBN 9798165429125.</p>
+        <details class="more"><summary>What's inside</summary><ul>
+          <li>Nine protocols in four groups: voice, carrier, pitch and print</li>
+          <li>Whisper, talking drums, MS-10 and DAW-stem carriers, ensemble and SQ-10 pitch CV</li>
+          <li>Gain staging, level arithmetic and bench procedures</li>
+          <li>Two worked sessions, a patch matrix and session logs</li>
+        </ul></details>
+        <div class="btns"><a class="btn" href="https://www.amazon.co.uk/dp/B0HPBMTJNZ" target="_blank" rel="noopener">Amazon</a><a class="btn ghost" href="https://voltageandwave.co.uk/voces_ex_machina.html">Companion site</a></div>
+      </article>
 
-                    <!-- Book 3 -->
-                    <div class="bg-zinc-950 border border-zinc-800/80 p-5 rounded-sm flex flex-col hover:border-amber-500/30 transition-colors shadow-lg">
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="font-mono text-[10px] text-zinc-400 uppercase tracking-widest">Book 03</span>
-                            <span class="text-[9px] font-mono text-amber-500 border border-amber-500/20 bg-amber-500/10 px-1.5 py-0.5 uppercase tracking-widest rounded-sm">Available</span>
-                        </div>
-                        <h5 class="text-zinc-200 font-bold text-sm mb-2">03 Korg VC-10</h5>
-                        <p class="text-zinc-500 text-xs mb-6">Hardware vocoding.</p>
-                        <a href="#book3-details" class="mt-auto text-[10px] font-mono text-zinc-400 hover:text-amber-500 transition-colors uppercase tracking-widest flex items-center gap-1">
-                            View Details <i data-lucide="arrow-down" class="w-3 h-3"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
+      <article class="card">
+        <img src="book2-cover.jpg" width="400" height="600" loading="lazy" alt="Front cover of 02 Korg SQ-10: Off The Grid">
+        <div class="tags" style="margin:0"><span class="hot">Book 02</span></div>
+        <h3>Korg SQ-10: Off The Grid</h3>
+        <p>Unquantised step-sequencing and MIDI-to-CV translation. Published October 2026. ISBN 9798160223087.</p>
+        <details class="more"><summary>What's inside</summary><ul>
+          <li>Twelve protocols in four groups: pitch, time, timbre and hybrid stem work</li>
+          <li>Microtonal scales, glides, warped time, polymeter and 24-step phrases</li>
+          <li>Bench procedures for your unit's voltages, clock and latency</li>
+          <li>Three worked sessions, patch matrix, tuning tables, session logs</li>
+        </ul></details>
+        <div class="btns"><a class="btn" href="https://www.amazon.co.uk/dp/B0HM1BCGCZ" target="_blank" rel="noopener">Amazon</a><a class="btn ghost" href="https://voltageandwave.co.uk/off_the_grid.html">Companion site</a></div>
+      </article>
 
-            <!-- TIER 2: THE COLLECTIONS -->
-            <div class="mb-24 reveal">
-                <h4 class="font-mono text-xs text-zinc-500 uppercase tracking-widest mb-6 text-center mt-12">The Collections</h4>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-3xl mx-auto">
-                    <!-- Omnibus (1-2) -->
-                    <div class="bg-zinc-950 border border-amber-500/30 p-5 rounded-sm flex flex-col hover:border-amber-500/60 transition-colors shadow-[0_0_15px_rgba(245,158,11,0.1)]">
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="font-mono text-[10px] text-zinc-400 uppercase tracking-widest">Omnibus</span>
-                            <span class="text-[9px] font-mono text-amber-500 border border-amber-500/30 bg-amber-500/10 px-1.5 py-0.5 uppercase tracking-widest">Available</span>
-                        </div>
-                        <h5 class="text-zinc-200 font-bold text-sm mb-2">Analogue Re-Amping & CV Sequencing</h5>
-                        <p class="text-zinc-500 text-xs mb-6">Vols 01–02.</p>
-                        <a href="#omnibus-details" class="mt-auto text-[10px] font-mono text-zinc-400 hover:text-amber-500 transition-colors uppercase tracking-widest flex items-center gap-1">
-                            View Details <i data-lucide="arrow-down" class="w-3 h-3"></i>
-                        </a>
-                    </div>
+      <article class="card">
+        <img src="book1-cover.jpg" width="1093" height="1650" loading="lazy" alt="Front cover of 01 Korg MS-10: External Processing">
+        <div class="tags" style="margin:0"><span class="hot">Book 01</span></div>
+        <h3>Korg MS-10: External Processing</h3>
+        <p>An engineer's manual for analogue re-amping. Published September 2026. ISBN 9798177567976.</p>
+        <details class="more"><summary>What's inside</summary><ul>
+          <li>Four treatment protocols: saturation, filter dynamics, VCA gating, transient reshaping</li>
+          <li>Routing schematics with waveform and spectrogram references</li>
+          <li>Stem preparation specifications, gain staging and the hybrid studio signal path</li>
+        </ul></details>
+        <div class="btns"><a class="btn" href="https://www.amazon.co.uk/dp/B0HLQ2524M" target="_blank" rel="noopener">Amazon</a><a class="btn ghost" href="https://voltageandwave.co.uk/analogue_grinder.html">Audio</a></div>
+      </article>
+    </div>
+  </div>
+</section>
 
-                    <!-- Omnibus Expanded (1-3) -->
-                    <div class="bg-zinc-950 border border-amber-500/30 p-5 rounded-sm flex flex-col hover:border-amber-500/60 transition-colors shadow-[0_0_15px_rgba(245,158,11,0.1)]">
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="font-mono text-[10px] text-zinc-400 uppercase tracking-widest">Expanded Edition</span>
-                            <span class="text-[9px] font-mono text-amber-500 border border-amber-500/30 bg-amber-500/10 px-1.5 py-0.5 uppercase tracking-widest">Available</span>
-                        </div>
-                        <h5 class="text-zinc-200 font-bold text-sm mb-2">Voltage, Sequence & Speech</h5>
-                        <p class="text-zinc-500 text-xs mb-6">Vols 01–03.</p>
-                        <a href="#omnibus-expanded-details" class="mt-auto text-[10px] font-mono text-zinc-400 hover:text-amber-500 transition-colors uppercase tracking-widest flex items-center gap-1">
-                            View Details <i data-lucide="arrow-down" class="w-3 h-3"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
+<!-- STUDIO -->
+<section id="studio">
+  <div class="wrap">
+    <h2>The Studio</h2>
+    <p class="lede">Modern software synths are precise but lack the drift and colouration of physical electricity. This is the work that goes through our hardware: what we have done with it and what it does well. We occasionally take on outside material, by conversation.</p>
 
-            <!-- DEEP DIVES (REVERSE CHRONOLOGICAL) -->
-            
-            <!-- 1. OMNIBUS EXPANDED (AVAILABLE) -->
-            <div id="omnibus-expanded-details" class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-24 reveal scroll-mt-24">
-                <div class="lg:col-span-3">
-                    <a href="https://www.amazon.co.uk/dp/B0HPK17CKW" target="_blank" rel="noopener" class="group block relative max-w-[14rem] mx-auto" aria-label="View Omnibus Expanded Edition on Amazon UK">
-                        <div class="absolute -inset-6 bg-amber-500/5 blur-3xl rounded-full -z-10 group-hover:bg-amber-500/15 transition-all"></div>
-                        <img src="book5-cover.png" alt="Front cover of Omnibus Expanded: Voltage, Sequence & Speech" loading="lazy" class="w-full h-auto border border-amber-500/30 shadow-2xl shadow-black transition-transform duration-500 group-hover:-translate-y-2 group-hover:border-amber-500">
-                    </a>
-                </div>
-                
-                <div class="lg:col-span-9">
-                    <div class="flex flex-wrap gap-2 font-mono text-[10px] uppercase tracking-widest mb-4">
-                        <span class="border border-amber-500/30 bg-amber-500/10 text-amber-500 px-2 py-1">Omnibus Expanded</span>
-                        <span class="border border-zinc-700 text-zinc-500 px-2 py-1">New Release</span>
-                    </div>
-                    <h3 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-2">Omnibus Expanded: Voltage, Sequence & Speech</h3>
-                    <p class="text-amber-500 font-mono text-sm mb-5">THE COMPLETE CAPSTONE EDITION (VOLS 01–03)</p>
-                    
-                    <p class="text-zinc-400 leading-relaxed mb-6 max-w-2xl">
-                        The ultimate physical reference manual. This capstone edition combines Book 01 (MS-10), Book 02 (SQ-10), and Book 03 (VC-10) into a single, comprehensive master volume covering the entire Voltage & Wave hardware ecosystem.
-                    </p>
-                    
-                    <dl class="grid grid-cols-2 sm:grid-cols-4 gap-4 font-mono text-xs mb-6 max-w-2xl border-y border-zinc-800 py-4">
-                        <div><dt class="text-zinc-600 uppercase tracking-widest mb-1">Author</dt><dd class="text-zinc-300">José Velázquez</dd></div>
-                        <div><dt class="text-zinc-600 uppercase tracking-widest mb-1">Published</dt><dd class="text-zinc-300">October 2026</dd></div>
-                        <div class="col-span-2"><dt class="text-zinc-600 uppercase tracking-widest mb-1">ISBN</dt><dd class="text-zinc-300">9798165763465</dd></div>
-                    </dl>
-                    <div class="flex flex-col sm:flex-row gap-4 font-mono">
-                        <a href="https://www.amazon.co.uk/dp/B0HPK17CKW" target="_blank" rel="noopener" class="inline-flex justify-center items-center gap-2 bg-amber-500 hover:bg-amber-400 text-zinc-950 px-6 py-3 font-bold transition-all hover:shadow-[0_0_15px_rgba(245,158,11,0.4)]">
-                            BUY ON AMAZON <i data-lucide="external-link" class="w-4 h-4"></i>
-                        </a>
-                        <a href="https://reverb.com/uk/shop/voltageandwave" target="_blank" rel="noopener" class="inline-flex justify-center items-center gap-2 border border-zinc-700 hover:border-amber-500/60 text-white px-6 py-3 transition-colors bg-zinc-950/50">
-                            SHOP ON REVERB <i data-lucide="shopping-bag" class="w-4 h-4"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
+    <div class="cols">
+      <div class="panel"><p class="kicker">Re-amping</p><h3>Digital stems, driven through physical circuits</h3>
+        <p>Flat basslines, drums and soft-synth stems go through the resonant low-pass filter of the MS-10, from subtle harmonic warmth to overdriven EBM distortion, with the VCA and filter ridden in real time.</p></div>
+      <div class="panel"><p class="kicker">Sequencing</p><h3>Unquantised swing, off the digital grid</h3>
+        <p>MIDI melodies are translated by ear onto the 1978 SQ-10. Continuous voltage instead of quantised steps gives basslines a drifting, human groove.</p></div>
+      <div class="panel"><p class="kicker">Vocoding</p><h3>Two signals, one voice</h3>
+        <p>Vocal and carrier stems blended through the restored VC-10 for warm, robotic textures.</p></div>
+      <div class="panel"><p class="kicker">Sound design</p><h3>Stems built from the ground up</h3>
+        <p>Chorused PWM basslines and tumbling arpeggios, captured as raw, mix-ready analogue stems.</p></div>
+    </div>
 
-            <hr class="border-zinc-800/80 my-16 max-w-5xl mx-auto">
-            
-            <!-- 2. BOOK 03 (VC-10) -->
-            <div id="book3-details" class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-24 reveal scroll-mt-24">
-                <div class="lg:col-span-9 lg:order-1 order-2">
-                    <div class="flex flex-wrap gap-2 font-mono text-[10px] uppercase tracking-widest mb-4">
-                        <span class="border border-amber-500/30 bg-amber-500/10 text-amber-500 px-2 py-1">Book 03</span>
-                        <span class="border border-zinc-700 text-zinc-500 px-2 py-1">Available Now</span>
-                    </div>
-                    <h3 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-2">03 Korg VC-10 — Voces Ex Machina</h3>
-                    <p class="text-amber-500 font-mono text-sm mb-5">AN ENGINEER’S MANUAL FOR HARDWARE VOCODING</p>
-                    
-                    <p class="text-zinc-400 leading-relaxed mb-6 max-w-2xl">
-                        Two signals. One voice. A vocoder needs two things: something to say, and something to say it with. The VC-10 splits the job: the voice decides what is said; the carrier decides what it sounds like. This is the working engineer’s manual for putting both through the hardware and getting them back.
-                    </p>
-                    
-                    <p class="text-zinc-500 font-mono text-[11px] font-bold tracking-widest mb-3">I N S I D E</p>
-                    <ul class="space-y-2 text-sm text-zinc-400 mb-6 max-w-2xl">
-                        <li class="flex gap-3"><span class="text-amber-500 mt-0.5">■</span> Nine protocols in four groups: voice, carrier, pitch and print</li>
-                        <li class="flex gap-3"><span class="text-amber-500 mt-0.5">■</span> Whisper, talking drums, MS-10 and DAW-stem carriers, ensemble and SQ-10 pitch CV</li>
-                        <li class="flex gap-3"><span class="text-amber-500 mt-0.5">■</span> Gain staging, level arithmetic and bench procedures to measure your own unit</li>
-                        <li class="flex gap-3"><span class="text-amber-500 mt-0.5">■</span> Two worked sessions, a patch matrix and session logs</li>
-                    </ul>
-                    
-                    <dl class="grid grid-cols-2 sm:grid-cols-4 gap-4 font-mono text-xs mb-6 max-w-2xl border-y border-zinc-800 py-4">
-                        <div><dt class="text-zinc-600 uppercase tracking-widest mb-1">Author</dt><dd class="text-zinc-300">José Velázquez</dd></div>
-                        <div><dt class="text-zinc-600 uppercase tracking-widest mb-1">Published</dt><dd class="text-zinc-300">October 2026</dd></div>
-                        <div class="col-span-2"><dt class="text-zinc-600 uppercase tracking-widest mb-1">ISBN</dt><dd class="text-zinc-300">9798165429125</dd></div>
-                    </dl>
-                    <div class="flex flex-col sm:flex-row gap-4 font-mono">
-                        <a href="https://www.amazon.co.uk/dp/B0HPBMTJNZ" target="_blank" rel="noopener" class="inline-flex justify-center items-center gap-2 bg-amber-500 hover:bg-amber-400 text-zinc-950 px-8 py-3.5 font-bold transition-all hover:shadow-[0_0_20px_rgba(245,158,11,0.3)] rounded-sm">
-                            BUY ON AMAZON <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                        </a>
-                        <a href="https://voltageandwave.co.uk/voces_ex_machina.html" class="inline-flex justify-center items-center gap-2 border border-zinc-700 hover:border-zinc-500 hover:text-white text-zinc-300 px-8 py-3.5 transition-colors bg-zinc-950/50 rounded-sm">
-                            <i data-lucide="layout-template" class="w-3.5 h-3.5"></i> SITE
-                        </a>
-                    </div>
-                </div>
-                <div class="lg:col-span-3 lg:order-2 order-1">
-                    <a href="https://voltageandwave.co.uk/voces_ex_machina.html" target="_blank" rel="noopener" class="group block relative max-w-[14rem] mx-auto" aria-label="View Book Three Companion Site">
-                        <div class="absolute -inset-6 bg-amber-500/5 blur-3xl rounded-full -z-10 group-hover:bg-amber-500/15 transition-all"></div>
-                        <img src="book4-cover.jpg" alt="Front cover of Korg VC-10 Voces Ex Machina" loading="lazy" class="w-full h-auto border border-zinc-800 shadow-2xl shadow-black transition-transform duration-500 group-hover:-translate-y-2 group-hover:border-amber-500/50">
-                    </a>
-                </div>
-            </div>
+    <!-- TODO: link each practice above to a record or session where it was used, e.g. tracks on Dolores (dB). -->
+    <h3 style="margin-top:3.5rem">Hardware</h3>
+    <div class="cols" style="margin-top:1rem">
+      <div class="panel"><h3 class="mono" style="font-size:.95rem">Korg MS-10 (1978)</h3><p>Analogue monosynth known for biting PWM and an aggressive filter.</p></div>
+      <div class="panel"><h3 class="mono" style="font-size:.95rem">Korg SQ-10 (1978)</h3><p>Analogue step sequencer (Hz/V) with pure, unquantised voltage control.</p></div>
+      <div class="panel"><h3 class="mono" style="font-size:.95rem">Korg VC-10 (1978)</h3><p>The 20-band analogue vocoder, fully restored.</p></div>
+      <div class="panel"><h3 class="mono" style="font-size:.95rem">Focusrite 4i4 (4th Gen)</h3><p>Precision AD/DA conversion between the DAW and analogue voltage.</p></div>
+    </div>
 
-            <hr class="border-zinc-800/80 my-16 max-w-5xl mx-auto">
-            
-            <!-- 3. OMNIBUS (01-02) -->
-            <div id="omnibus-details" class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-24 reveal scroll-mt-24">
-                <div class="lg:col-span-3">
-                    <a href="https://www.amazon.co.uk/dp/B0HMG35T7V/" target="_blank" rel="noopener" class="group block relative max-w-[14rem] mx-auto" aria-label="View Omnibus Edition on Amazon UK">
-                        <div class="absolute -inset-6 bg-amber-500/5 blur-3xl rounded-full -z-10 group-hover:bg-amber-500/15 transition-all"></div>
-                        <img src="book3-cover.jpg" alt="Front cover of Omnibus: Analogue Re-Amping & CV Sequencing" loading="lazy" class="w-full h-auto border border-amber-500/30 shadow-2xl shadow-black transition-transform duration-500 group-hover:-translate-y-2 group-hover:border-amber-500">
-                    </a>
-                </div>
-                
-                <div class="lg:col-span-9">
-                    <div class="flex flex-wrap gap-2 font-mono text-[10px] uppercase tracking-widest mb-4">
-                        <span class="border border-amber-500/30 bg-amber-500/10 text-amber-500 px-2 py-1">Omnibus Edition</span>
-                        <span class="border border-zinc-700 text-zinc-500 px-2 py-1">New Release</span>
-                    </div>
-                    <h3 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-2">Omnibus: Analogue Re-Amping & CV Sequencing</h3>
-                    <p class="text-amber-500 font-mono text-sm mb-5">THE COMPLETE VOLTAGE & WAVE STUDIO MANUAL FOR THE KORG MS-10 AND SQ-10</p>
-                    
-                    <p class="text-zinc-400 leading-relaxed mb-6 max-w-2xl">
-                        Two instruments, one working method. Combines Book 01 and Book 02 into a single studio manual. 
-                    </p>
-                    
-                    <p class="text-zinc-500 font-mono text-[11px] font-bold tracking-widest mb-3">I N S I D E</p>
-                    <ul class="space-y-2 text-sm text-zinc-400 mb-6 max-w-2xl">
-                        <li class="flex gap-3"><span class="text-amber-500 mt-0.5">■</span> Sixteen protocols across two books: four re-amping treatments and twelve sequencing procedures</li>
-                        <li class="flex gap-3"><span class="text-amber-500 mt-0.5">■</span> Saturation, Korg-35 filter dynamics, VCA chopping, microtonal scales, warped time and polymeter</li>
-                        <li class="flex gap-3"><span class="text-amber-500 mt-0.5">■</span> Stem preparation, a CV primer and bench procedures to measure your own unit</li>
-                        <li class="flex gap-3"><span class="text-amber-500 mt-0.5">■</span> Three worked sessions, panel maps, a patch matrix, tuning tables and session logs</li>
-                    </ul>
-                    
-                    <dl class="grid grid-cols-2 sm:grid-cols-4 gap-4 font-mono text-xs mb-6 max-w-2xl border-y border-zinc-800 py-4">
-                        <div><dt class="text-zinc-600 uppercase tracking-widest mb-1">Author</dt><dd class="text-zinc-300">José Velázquez</dd></div>
-                        <div><dt class="text-zinc-600 uppercase tracking-widest mb-1">Published</dt><dd class="text-zinc-300">October 2026</dd></div>
-                        <div class="col-span-2"><dt class="text-zinc-600 uppercase tracking-widest mb-1">ISBN</dt><dd class="text-zinc-300">9798160617909</dd></div>
-                    </dl>
-                    <div class="flex flex-col sm:flex-row gap-4 font-mono">
-                        <a href="https://www.amazon.co.uk/dp/B0HMG35T7V/" target="_blank" rel="noopener" class="inline-flex justify-center items-center gap-2 bg-amber-500 hover:bg-amber-400 text-zinc-950 px-6 py-3 font-bold transition-all hover:shadow-[0_0_15px_rgba(245,158,11,0.4)]">
-                            BUY ON AMAZON <i data-lucide="external-link" class="w-4 h-4"></i>
-                        </a>
-                        <a href="https://reverb.com/uk/shop/voltageandwave" target="_blank" rel="noopener" class="inline-flex justify-center items-center gap-2 border border-zinc-700 hover:border-amber-500/60 text-white px-6 py-3 transition-colors bg-zinc-950/50">
-                            SHOP ON REVERB <i data-lucide="shopping-bag" class="w-4 h-4"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
+    <h3 style="margin-top:3.5rem">How a session runs</h3>
+    <ol class="steps">
+      <li><b>Source material</b>Dry audio, MIDI or a brief, plus a reference track.</li>
+      <li><b>Patch</b>Filters, custom voices or MIDI-to-CV, depending on the piece.</li>
+      <li><b>Perform</b>No automation: filters, envelopes and sequences are ridden live.</li>
+      <li><b>Capture</b>Phase-aligned, mix-ready 24-bit/48kHz WAVs.</li>
+    </ol>
 
-            <hr class="border-zinc-800/80 my-16 max-w-5xl mx-auto">
+    <details class="specs">
+      <summary>Preparing stems for the hardware</summary>
+      <dl>
+        <div><dt>Channels</dt><dd>Mono WAV or AIFF. For stereo, send separate left and right stems and keep interface buffer settings identical so the returns align.</dd></div>
+        <div><dt>Duration</dt><dd>Loops of 16 to 64 bars (1–2 minutes). Continuous takes such as solos or vocoding: 5 minutes maximum.</dd></div>
+        <div><dt>Levels</dt><dd>Peak between -6 and -3 dBFS. We feed the front-panel input rather than the patch-bay EXT SIGNAL IN (3Vp-p limit) for more headroom.</dd></div>
+        <div><dt>Processing</dt><dd>Completely dry and uncompressed: no reverb, delay, modulation, compression or limiting.</dd></div>
+        <div><dt>Frequency content</dt><dd>Full spectrum, no pre-EQ. The resonant filter needs dense high-frequency content.</dd></div>
+        <div><dt>Format</dt><dd>24-bit lossless WAV or AIFF at the session sample rate (for example 48kHz).</dd></div>
+      </dl>
+    </details>
+  </div>
+</section>
 
-            <!-- 4. BOOK 02 (SQ-10) -->
-            <div id="book2-details" class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-24 reveal scroll-mt-24">
-                <div class="lg:col-span-9 lg:order-1 order-2">
-                    <div class="flex flex-wrap gap-2 font-mono text-[10px] uppercase tracking-widest mb-4">
-                        <span class="border border-amber-500/30 bg-amber-500/10 text-amber-500 px-2 py-1">Book 02</span>
-                        <span class="border border-zinc-700 text-zinc-500 px-2 py-1">Available Now</span>
-                    </div>
-                    <h3 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-2">02 Korg SQ-10 — Off The Grid</h3>
-                    <p class="text-amber-500 font-mono text-sm mb-5">UNQUANTISED STEP-SEQUENCING & MIDI-TO-CV TRANSLATION</p>
-                    
-                    <p class="text-zinc-400 leading-relaxed mb-6 max-w-2xl">
-                        The Korg SQ-10 makes no sound. At every step it sends three control voltages, and what a synthesiser does with them is up to you. Set pitch by ear and it lands between the notes a MIDI grid allows. Patch a channel into the clock and the beat pushes and pulls. Drive the filter step by step, or run a DAW stem through the MS-10 while the sequencer moves it. This is the working engineer’s manual for all of it: twelve repeatable procedures, each laid out as an open spread, with the patch on the left, the listening check on the right and a QR code to hear it.
-                    </p>
-                    
-                    <p class="text-zinc-500 font-mono text-[11px] font-bold tracking-widest mb-3">I N S I D E</p>
-                    <ul class="space-y-2 text-sm text-zinc-400 mb-6 max-w-2xl">
-                        <li class="flex gap-3"><span class="text-amber-500 mt-0.5">■</span> Twelve protocols in four groups: pitch, time, timbre and hybrid stem work</li>
-                        <li class="flex gap-3"><span class="text-amber-500 mt-0.5">■</span> Microtonal scales, glides, warped time, polymeter and 24-step phrases</li>
-                        <li class="flex gap-3"><span class="text-amber-500 mt-0.5">■</span> Bench procedures to measure your own unit’s voltages, clock and latency</li>
-                        <li class="flex gap-3"><span class="text-amber-500 mt-0.5">■</span> Three worked sessions, a patch matrix, tuning tables and session logs</li>
-                    </ul>
-                    
-                    <dl class="grid grid-cols-2 sm:grid-cols-4 gap-4 font-mono text-xs mb-6 max-w-2xl border-y border-zinc-800 py-4">
-                        <div><dt class="text-zinc-600 uppercase tracking-widest mb-1">Author</dt><dd class="text-zinc-300">José Velázquez</dd></div>
-                        <div><dt class="text-zinc-600 uppercase tracking-widest mb-1">Published</dt><dd class="text-zinc-300">October 2026</dd></div>
-                        <div class="col-span-2"><dt class="text-zinc-600 uppercase tracking-widest mb-1">ISBN</dt><dd class="text-zinc-300">9798160223087</dd></div>
-                    </dl>
-                    <div class="flex flex-col sm:flex-row gap-4 font-mono">
-                        <a href="https://www.amazon.co.uk/dp/B0HM1BCGCZ" target="_blank" rel="noopener" class="inline-flex justify-center items-center gap-2 bg-amber-500 hover:bg-amber-400 text-zinc-950 px-6 py-3 font-bold transition-all hover:shadow-[0_0_15px_rgba(245,158,11,0.4)]">
-                            BUY ON AMAZON <i data-lucide="external-link" class="w-4 h-4"></i>
-                        </a>
-                        <a href="https://voltageandwave.co.uk/off_the_grid.html" class="inline-flex justify-center items-center gap-2 border border-zinc-800 hover:border-zinc-600 text-zinc-400 px-6 py-3 transition-colors bg-transparent">
-                            <i data-lucide="layout-template" class="w-4 h-4"></i> SITE
-                        </a>
-                    </div>
-                </div>
-                <div class="lg:col-span-3 lg:order-2 order-1">
-                    <a href="https://www.amazon.co.uk/dp/B0HM1BCGCZ" target="_blank" rel="noopener" class="group block relative max-w-[14rem] mx-auto" aria-label="View Book Two Kindle Edition on Amazon UK">
-                        <div class="absolute -inset-6 bg-amber-500/5 blur-3xl rounded-full -z-10 group-hover:bg-amber-500/15 transition-all"></div>
-                        <img src="book2-cover.jpg" alt="Front cover of Korg SQ-10 External Processing" loading="lazy" class="w-full h-auto border border-zinc-800 shadow-2xl shadow-black transition-transform duration-500 group-hover:-translate-y-2 group-hover:border-amber-500/50">
-                    </a>
-                </div>
-            </div>
+<!-- ABOUT -->
+<section id="about" class="alt">
+  <div class="wrap">
+    <h2>About</h2>
+    <p class="lede">Two people behind the machinery, plus an open-source Web Audio lab.</p>
+    <div class="cols">
+      <div class="panel" style="background:var(--bg)"><p class="kicker">Architect &amp; signal engineer</p><h3>José Velázquez</h3>
+        <p>Since first touching audio circuitry in the late '70s, José has explored where electricity meets sound. A London-based software architect and multimedia producer, he runs engineering and signal flow at Voltage &amp; Wave and builds open-source Web Audio sequencers, radial polyrhythm engines and browser synths inspired by vintage Korg hardware.</p>
+        <p style="margin-top:1rem"><a class="btn ghost" href="https://github.com/josev2046/v-w-web-audio-tools" target="_blank" rel="noopener">Open-source audio tools on GitHub</a></p></div>
+      <div class="panel" style="background:var(--bg)"><p class="kicker">Resident artist &amp; composer</p><h3>Simon Velazquez</h3>
+        <p>An electronic artist and instrumentalist from Spain, Simon blends vintage analogue synths with organic pianos, cinematic strings and progressive arrangements. At Voltage &amp; Wave he is the musical ear guiding the machinery, so every translated sequence and filter sweep reads as a performance.</p>
+        <p style="margin-top:1rem"><a class="btn ghost" href="https://soundcloud.com/simonvelazquez" target="_blank" rel="noopener">Simon's work on SoundCloud</a></p></div>
+    </div>
+  </div>
+</section>
 
-            <hr class="border-zinc-800/80 my-16 max-w-5xl mx-auto">
+<!-- CONTACT -->
+<section id="contact" class="waitlist">
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p>We don't run a fixed menu of services. If you have a project the hardware might suit, tell us about it and we'll say whether it's a fit. An online client portal is planned for 2027.</p>
+    <div class="btns" style="justify-content:center"><a class="btn" href="mailto:patch@voltageandwave.co.uk?subject=Project%20enquiry">patch@voltageandwave.co.uk</a></div>
+  </div>
+</section>
+</main>
 
-            <!-- 5. BOOK 01 (MS-10) -->
-            <div id="book1-details" class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-12 reveal scroll-mt-24">
-                <div class="lg:col-span-3">
-                    <a href="https://www.amazon.co.uk/dp/B0HLQ2524M" target="_blank" rel="noopener" class="group block relative max-w-[14rem] mx-auto" aria-label="View Book One Kindle Edition on Amazon UK">
-                        <div class="absolute -inset-6 bg-amber-500/5 blur-3xl rounded-full -z-10 group-hover:bg-amber-500/15 transition-all"></div>
-                        <img src="book1-cover.jpg" alt="Front cover of Korg MS-10 External Processing" loading="lazy" width="1093" height="1650" class="w-full h-auto border border-zinc-800 shadow-2xl shadow-black transition-transform duration-500 group-hover:-translate-y-2 group-hover:border-amber-500/50">
-                    </a>
-                </div>
+<footer>
+  <div class="wrap">
+    <span>Voltage &amp; Wave Studio | <a href="mailto:patch@voltageandwave.co.uk">patch@voltageandwave.co.uk</a> | <a href="https://reverb.com/uk/shop/voltageandwave" target="_blank" rel="noopener">Reverb shop</a></span>
+    <span>© <span id="year">2026</span> Voltage &amp; Wave. All rights reserved.</span>
+  </div>
+</footer>
 
-                <div class="lg:col-span-9">
-                    <div class="flex flex-wrap gap-2 font-mono text-[10px] uppercase tracking-widest mb-4">
-                        <span class="border border-amber-500/30 bg-amber-500/10 text-amber-500 px-2 py-1">Book 01</span>
-                        <span class="border border-zinc-700 text-zinc-500 px-2 py-1">Available Now</span>
-                    </div>
-                    <h3 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-2">01 Korg MS-10 — External Processing</h3>
-                    <p class="text-amber-500 font-mono text-sm mb-5">AN ENGINEER'S MANUAL FOR ANALOGUE RE-AMPING</p>
-                    <p class="text-zinc-400 leading-relaxed mb-6 max-w-2xl">
-                        Digital in. Analogue character out. Route clean digital stems through the Korg MS-10's analogue signal path (VCA, Korg-35 filter, envelope generator, modulation generator and patchbay) and get them back saturated, moving, gated or snapped. A working engineer's manual: repeatable procedures, not one-off recipes.
-                    </p>
-                    <p class="text-zinc-500 font-mono text-[11px] font-bold tracking-widest mb-3">I N S I D E</p>
-                    <ul class="space-y-2 text-sm text-zinc-400 mb-6 max-w-2xl">
-                        <li class="flex gap-3"><span class="text-amber-500 mt-0.5">■</span> Four step-by-step treatment protocols: saturation, filter dynamics, VCA gating, transient reshaping</li>
-                        <li class="flex gap-3"><span class="text-amber-500 mt-0.5">■</span> Routing schematics with waveform and spectrogram references for every treatment</li>
-                        <li class="flex gap-3"><span class="text-amber-500 mt-0.5">■</span> Stem preparation specifications, gain staging and the full hybrid studio signal path</li>
-                    </ul>
-                    <dl class="grid grid-cols-2 sm:grid-cols-4 gap-4 font-mono text-xs mb-6 max-w-2xl border-y border-zinc-800 py-4">
-                        <div><dt class="text-zinc-600 uppercase tracking-widest mb-1">Author</dt><dd class="text-zinc-300">José Velázquez</dd></div>
-                        <div><dt class="text-zinc-600 uppercase tracking-widest mb-1">Published</dt><dd class="text-zinc-300">September 2026</dd></div>
-                        <div class="col-span-2"><dt class="text-zinc-600 uppercase tracking-widest mb-1">ISBN</dt><dd class="text-zinc-300">9798177567976</dd></div>
-                    </dl>
-                    <div class="flex flex-col sm:flex-row gap-4 font-mono">
-                        <a href="https://www.amazon.co.uk/dp/B0HLQ2524M" target="_blank" rel="noopener" class="inline-flex justify-center items-center gap-2 bg-amber-500 hover:bg-amber-400 text-zinc-950 px-6 py-3 font-bold transition-all hover:shadow-[0_0_15px_rgba(245,158,11,0.4)]">
-                            BUY ON AMAZON <i data-lucide="external-link" class="w-4 h-4"></i>
-                        </a>
-                        <a href="analogue_grinder.html" class="inline-flex justify-center items-center gap-2 border border-zinc-800 hover:border-zinc-600 text-zinc-400 px-6 py-3 transition-colors bg-transparent">
-                            <i data-lucide="audio-lines" class="w-4 h-4"></i> AUDIO
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- SERVICES SECTION (bg-zinc-950) -->
-    <section id="services" class="py-24 bg-zinc-950 border-y border-zinc-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            
-            <!-- THE DIGITAL CURE (Merged Into Services as Intro) -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-32 reveal">
-                <div>
-                    <h2 class="text-3xl font-bold text-white mb-6 uppercase tracking-wide">The Digital Cure</h2>
-                    <div class="space-y-6 text-zinc-400 leading-relaxed text-lg font-light">
-                        <p>Modern software synthesisers are incredibly precise, but they lack the unpredictable behaviour and colouration of physical electricity.</p>
-                        <p>We offer an exclusive analogue bridge for producers who want the aggressive, squelching filters and natural swing of vintage 1970s Korg hardware, without the maintenance or the massive price tag.</p>
-                        <p class="border-l-2 border-amber-500 pl-4 italic text-zinc-300">Your MIDI and audio stems are physically routed through our studio, sculpted by hand, and captured back into pristine 24-bit digital audio.</p>
-                    </div>
-                </div>
-                
-                <div class="relative">
-                    <div class="aspect-square md:aspect-[4/3] bg-zinc-900 border border-zinc-800 flex items-center justify-center relative overflow-hidden group shadow-2xl">
-                        <svg viewBox="0 0 800 600" class="w-full h-full object-cover opacity-90 transition-transform duration-700 group-hover:scale-105" xmlns="http://www.w3.org/2000/svg">
-                            <rect width="800" height="600" fill="#18181b"/>
-                            <path d="M 0,150 L 800,150 M 0,300 L 800,300 M 0,450 L 800,450" stroke="#27272a" stroke-width="2"/>
-                            <path d="M 200,0 L 200,600 M 400,0 L 400,600 M 600,0 L 600,600" stroke="#27272a" stroke-width="2"/>
-                            <rect x="50" y="40" width="300" height="220" fill="#09090b" rx="12" stroke="#3f3f46" stroke-width="6"/>
-                            <path d="M 50,150 L 350,150 M 200,40 L 200,260" stroke="#27272a" stroke-width="2" stroke-dasharray="8 8"/>
-                            <path d="M 50,150 L 100,150 L 100,80 L 200,80 L 200,220 L 300,220 L 300,150 L 350,150" stroke="#f59e0b" stroke-width="5" stroke-linejoin="miter" fill="none" class="animate-pulse" style="filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.6));"/>
-                            <g stroke="#52525b" stroke-width="2">
-                                <circle cx="480" cy="100" r="35" fill="#09090b"/><line x1="480" y1="100" x2="480" y2="70" stroke="#d4d4d8" stroke-width="4" stroke-linecap="round"/>
-                                <circle cx="580" cy="100" r="35" fill="#09090b"/><line x1="580" y1="100" x2="605" y2="75" stroke="#d4d4d8" stroke-width="4" stroke-linecap="round"/>
-                                <circle cx="680" cy="100" r="35" fill="#09090b"/><line x1="680" y1="100" x2="655" y2="125" stroke="#d4d4d8" stroke-width="4" stroke-linecap="round"/>
-                                <circle cx="480" cy="200" r="35" fill="#09090b"/><line x1="480" y1="200" x2="505" y2="225" stroke="#d4d4d8" stroke-width="4" stroke-linecap="round"/>
-                                <circle cx="580" cy="200" r="35" fill="#09090b"/><line x1="580" y1="200" x2="580" y2="170" stroke="#d4d4d8" stroke-width="4" stroke-linecap="round"/>
-                                <circle cx="680" cy="200" r="35" fill="#09090b"/><line x1="680" y1="200" x2="710" y2="200" stroke="#d4d4d8" stroke-width="4" stroke-linecap="round"/>
-                            </g>
-                            <g fill="#18181b" stroke="#71717a" stroke-width="6">
-                                <circle cx="120" cy="380" r="18"/><circle cx="220" cy="380" r="18"/><circle cx="320" cy="380" r="18"/>
-                                <circle cx="120" cy="480" r="18"/><circle cx="220" cy="480" r="18"/><circle cx="320" cy="480" r="18"/>
-                                <circle cx="480" cy="380" r="18"/><circle cx="580" cy="380" r="18"/><circle cx="680" cy="380" r="18"/>
-                                <circle cx="480" cy="480" r="18"/><circle cx="580" cy="480" r="18"/><circle cx="680" cy="480" r="18"/>
-                            </g>
-                            <circle cx="430" cy="70" r="8" fill="#f59e0b" class="animate-pulse" style="filter: drop-shadow(0 0 6px #f59e0b);"/>
-                            <circle cx="530" cy="170" r="8" fill="#f59e0b" style="filter: drop-shadow(0 0 6px #f59e0b);"/>
-                            <circle cx="630" cy="170" r="8" fill="#3f3f46"/>
-                            <path d="M 220,380 C 220,600 580,600 580,480" fill="none" stroke="#f59e0b" stroke-width="12" stroke-linecap="round" style="filter: drop-shadow(0 15px 15px rgba(0,0,0,0.6));"/>
-                            <path d="M 320,480 C 320,650 680,650 680,380" fill="none" stroke="#71717a" stroke-width="12" stroke-linecap="round" style="filter: drop-shadow(0 15px 15px rgba(0,0,0,0.6));"/>
-                            <g fill="#3f3f46">
-                                <circle cx="220" cy="380" r="10"/><circle cx="580" cy="480" r="10"/><circle cx="320" cy="480" r="10"/><circle cx="680" cy="380" r="10"/>
-                            </g>
-                        </svg>
-                    </div>
-                    <div class="absolute -top-2 -left-2 w-4 h-4 border-t-2 border-l-2 border-amber-500"></div>
-                    <div class="absolute -bottom-2 -right-2 w-4 h-4 border-b-2 border-r-2 border-amber-500"></div>
-                </div>
-            </div>
-
-            <!-- ACTUAL SERVICES BLOCK -->
-            <div class="text-center mb-16 reveal">
-                <h3 class="text-3xl font-bold text-white mb-4 uppercase tracking-wide">Studio Services</h3>
-                <p class="text-zinc-400 font-mono text-sm uppercase tracking-widest">Select your processing pathway</p>
-            </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="bg-zinc-900/50 border border-zinc-800 p-8 hover:border-amber-500/50 transition-colors group reveal [transition-delay:100ms] hardware-card">
-                    <div class="w-12 h-12 bg-zinc-800 flex items-center justify-center rounded mb-6 group-hover:bg-amber-500/10 group-hover:text-amber-500 transition-colors group-hover:scale-110 duration-300">
-                        <i data-lucide="waves" class="w-6 h-6"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-2">Analogue Filter Processing & Re-amping</h3>
-                    <p class="text-amber-500 font-mono text-xs mb-4">YOUR DIGITAL AUDIO, DRIVEN THROUGH PHYSICAL CIRCUITS.</p>
-                    <p class="text-zinc-400 text-sm leading-relaxed">
-                        Send us your flat basslines, drums, or soft-synth stems. We will route them through the legendary, aggressive resonant low-pass filters of our vintage Korg MS-10 or Behringer K-2. Whether you want subtle harmonic warmth or brutal, overdriven EBM distortion, we tweak the VCAs and filters in real-time to breathe life into your tracks.
-                    </p>
-                </div>
-                <div class="bg-zinc-900/50 border border-zinc-800 p-8 hover:border-amber-500/50 transition-colors group reveal [transition-delay:200ms] hardware-card">
-                    <div class="w-12 h-12 bg-zinc-800 flex items-center justify-center rounded mb-6 group-hover:bg-amber-500/10 group-hover:text-amber-500 transition-colors group-hover:scale-110 duration-300">
-                        <i data-lucide="list-ordered" class="w-6 h-6"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-2">Authentic Vintage Sequencing</h3>
-                    <p class="text-amber-500 font-mono text-xs mb-4">BREAKING THE DIGITAL GRID WITH UNQUANTISED SWING.</p>
-                    <p class="text-zinc-400 text-sm leading-relaxed">
-                        Digital metronomes can feel lifeless. Send us your MIDI melodies, and we will manually translate them onto our 1978 Korg SQ-10 analogue sequencer by ear. Because the SQ-10 uses continuous voltage rather than quantised steps, your basslines will gain a natural, drifting, human groove that software simply cannot synthesise.
-                    </p>
-                </div>
-                <div class="bg-zinc-900/50 border border-zinc-800 p-8 hover:border-amber-500/50 transition-colors group reveal [transition-delay:300ms] hardware-card">
-                    <div class="w-12 h-12 bg-zinc-800 flex items-center justify-center rounded mb-6 group-hover:bg-amber-500/10 group-hover:text-amber-500 transition-colors group-hover:scale-110 duration-300">
-                        <i data-lucide="mic" class="w-6 h-6"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-2">VC-10 Vocoder Processing</h3>
-                    <p class="text-amber-500 font-mono text-xs mb-4">TWO SIGNALS, ONE VOICE. ANALOGUE ROBOTIC TEXTURES.</p>
-                    <p class="text-zinc-400 text-sm leading-relaxed">
-                        Our fully restored Korg VC-10 is ready to blend your vocal and carrier stems. Route your voice and synth signals through the classic 20-band analogue vocoder to achieve authentic, warm, and robotic vocal textures.
-                    </p>
-                </div>
-                <div class="bg-zinc-900/50 border border-zinc-800 p-8 hover:border-amber-500/50 transition-colors group reveal [transition-delay:400ms] hardware-card">
-                    <div class="w-12 h-12 bg-zinc-800 flex items-center justify-center rounded mb-6 group-hover:bg-amber-500/10 group-hover:text-amber-500 transition-colors group-hover:scale-110 duration-300">
-                        <i data-lucide="settings-2" class="w-6 h-6"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-2">Custom Hardware Sound Design</h3>
-                    <p class="text-amber-500 font-mono text-xs mb-4">BESPOKE STEMS, BUILT FROM THE GROUND UP.</p>
-                    <p class="text-zinc-400 text-sm leading-relaxed">
-                        Need a massive, chorused Pulse Width Modulation (PWM) bassline or a generative, tumbling arpeggio? We provide custom sound design using our hardware arsenal. Tell us the tempo and the key, and we will deliver raw, mix-ready analogue stems straight to your inbox.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ARSENAL SECTION (bg-zinc-900) -->
-    <section id="arsenal" class="py-24 bg-zinc-900 border-b border-zinc-800 relative">
-        <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjEiIGZpbGw9IiMzZjNmNDYiIGZpbGwtb3BhY2l0eT0iMC40Ii8+PC9zdmc+')] [mask-image:linear-gradient(to_bottom,white,transparent)] opacity-50"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="text-center mb-16 reveal">
-                <h2 class="text-3xl font-bold text-white mb-4 uppercase tracking-wide">The Hardware Arsenal</h2>
-                <p class="text-zinc-400 max-w-2xl mx-auto font-light">Transparency is our guarantee. Here is exactly what is touching your audio.</p>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
-                <div class="hardware-card bg-zinc-950 border border-zinc-800 p-4 rounded-sm reveal [transition-delay:100ms]">
-                    <img src="https://placehold.co/600x400/18181b/f59e0b?text=Korg+MS-10" alt="Korg MS-10 Monosynth" class="w-full h-48 object-cover mb-4 filter grayscale contrast-125">
-                    <h4 class="text-white font-bold font-mono">Korg MS-10 (1978)</h4>
-                    <p class="text-zinc-500 text-xs mt-2">Original vintage analogue monosynth, famous for its biting PWM and aggressive filter.</p>
-                </div>
-                <div class="hardware-card bg-zinc-950 border border-zinc-800 p-4 rounded-sm reveal [transition-delay:200ms]">
-                    <img src="https://placehold.co/600x400/18181b/f59e0b?text=Korg+SQ-10" alt="Korg SQ-10 Sequencer" class="w-full h-48 object-cover mb-4 filter grayscale contrast-125">
-                    <h4 class="text-white font-bold font-mono">Korg SQ-10 (1978)</h4>
-                    <p class="text-zinc-500 text-xs mt-2">Vintage analogue step sequencer (Hz/V). Pure unquantised voltage control.</p>
-                </div>
-                <div class="hardware-card bg-zinc-950 border border-zinc-800 p-4 rounded-sm reveal [transition-delay:250ms]">
-                    <img src="https://placehold.co/600x400/18181b/f59e0b?text=Focusrite+4i4" alt="Focusrite 4i4 4th Gen" class="w-full h-48 object-cover mb-4 filter grayscale contrast-125">
-                    <h4 class="text-white font-bold font-mono">Focusrite 4i4 (4th Gen)</h4>
-                    <p class="text-zinc-500 text-xs mt-2">Precision AD/DA conversion. The transparent bridge between the digital DAW and analogue voltage.</p>
-                </div>
-                <div class="hardware-card bg-zinc-950 border border-zinc-800 p-4 rounded-sm reveal [transition-delay:300ms]">
-                    <img src="https://placehold.co/600x400/18181b/f59e0b?text=Korg+VC-10" alt="Korg VC-10 Vocoder" class="w-full h-48 object-cover mb-4 filter grayscale contrast-125">
-                    <h4 class="text-white font-bold font-mono">Korg VC-10 (1978)</h4>
-                    <p class="text-zinc-500 text-xs mt-2">The legendary 20-band analogue vocoder. Fully restored for authentic robotic textures.</p>
-                </div>
-            </div>
-            <div class="border-t border-zinc-800 pt-8 reveal text-center">
-                <div class="inline-flex items-center gap-3 text-zinc-500 font-mono text-sm border border-zinc-800 bg-zinc-950/50 px-4 py-2 rounded-sm">
-                    <span class="w-1.5 h-1.5 bg-amber-500 animate-pulse rounded-full"></span>
-                    FULL ARSENAL SPEC COMING SOON...
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- OPERATORS SECTION (bg-zinc-950) -->
-    <section id="operators" class="py-24 bg-zinc-950 border-b border-zinc-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16 reveal">
-                <h2 class="text-3xl font-bold text-white mb-4 uppercase tracking-wide">The Operators</h2>
-                <p class="text-zinc-400 font-mono text-sm uppercase tracking-widest">Behind the Voltage & Wave Project</p>
-            </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <!-- Jose -->
-                <div class="bg-zinc-900 border border-zinc-800 p-8 hover:border-amber-500/50 transition-colors group reveal [transition-delay:100ms] hardware-card flex flex-col">
-                    <h3 class="text-xl font-bold text-white mb-2 uppercase tracking-wide">Jose Velazquez</h3>
-                    <p class="text-amber-500 font-mono text-xs mb-4">ARCHITECT & SIGNAL ENGINEER</p>
-                    <div class="text-zinc-400 text-sm leading-relaxed mb-6 space-y-3">
-                        <p>Since first getting his hands on audio circuitry in the late '70s, José has spent a lifetime exploring the intersection of electricity and sound. A London-based software architect and multimedia producer, his journey spans from the tactile world of early analogue synthesisers to the limitless potential of modern code.</p>
-                        <p>Alongside managing the engineering and signal flow at Voltage & Wave, José builds open-source Web Audio tools inspired by the warmth and quirks of vintage studio hardware. By translating classic synthesis architecture into browser-based DSP, he makes old-school sound design accessible to a new generation of creators.</p>
-                    </div>
-                    <a href="https://github.com/josev2046/v-w-web-audio-tools" target="_blank" rel="noopener" class="mt-auto inline-flex items-center gap-2 text-xs font-mono text-zinc-500 hover:text-amber-500 transition-colors border border-zinc-800 bg-zinc-950 px-3 py-1.5 rounded-sm self-start">
-                        <i data-lucide="code" class="w-3.5 h-3.5"></i> VIEW JOSE'S OPEN-SOURCE AUDIO TOOLS
-                    </a>
-                </div>
-                
-                <!-- Simon -->
-                <div class="bg-zinc-900 border border-zinc-800 p-8 hover:border-amber-500/50 transition-colors group reveal [transition-delay:200ms] hardware-card flex flex-col">
-                    <h3 class="text-xl font-bold text-white mb-2 uppercase tracking-wide">Simon Velazquez</h3>
-                    <p class="text-amber-500 font-mono text-xs mb-4">RESIDENT ARTIST & COMPOSER</p>
-                    <p class="text-zinc-400 text-sm leading-relaxed mb-6">
-                        An accomplished electronic artist and instrumentalist from Spain, Simon brings deep musicality and emotion to the studio's raw voltage. Known for his captivating live performances, his original compositions blend vintage analogue synthesisers with organic pianos, cinematic strings, and progressive arrangements. Within Voltage & Wave, Simon is the musical ear guiding the machinery. He ensures that every translated sequence, filter sweep, and unquantised bassline isn't just a technical process, but a deeply expressive, human performance.
-                    </p>
-                    <a href="https://soundcloud.com/simonvelazquez" target="_blank" rel="noopener" class="mt-auto inline-flex items-center gap-2 text-xs font-mono text-zinc-500 hover:text-amber-500 transition-colors border border-zinc-800 bg-zinc-950 px-3 py-1.5 rounded-sm self-start">
-                        <i data-lucide="music" class="w-3.5 h-3.5"></i> VIEW SIMON'S WORK ON SOUNDCLOUD
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- LAB SECTION (bg-zinc-900) -->
-    <section id="lab" class="py-24 bg-zinc-900 border-b border-zinc-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16 reveal">
-                <h2 class="text-3xl font-bold text-white mb-4 uppercase tracking-wide">The Lab // Digital Prototyping</h2>
-                <p class="text-zinc-400 font-mono text-sm uppercase tracking-widest">Experimental Web Audio & Sequencing</p>
-            </div>
-            <div class="max-w-3xl mx-auto bg-zinc-950 border border-zinc-800 p-8 reveal hardware-card relative overflow-hidden">
-                <div class="absolute top-0 right-0 p-4 opacity-50">
-                    <i data-lucide="code" class="w-8 h-8 text-zinc-600"></i>
-                </div>
-                <h3 class="text-xl font-bold text-white mb-2">Generative Sound & Digital Synthesis</h3>
-                <p class="text-amber-500 font-mono text-xs mb-4">ENGINEERED BY JOSE VELAZQUEZ</p>
-                <p class="text-zinc-400 text-sm leading-relaxed mb-8">
-                    While our final processing path is strictly analogue, our research into electronic composition extends into custom code. Velazquez develops experimental Web Audio sequencers, radial polyrhythm engines, and browser-based synthesisers. These open-source tools act as our digital R&D playground—exploring generative sound design, Euclidean algorithms, and classic Korg-style sequencing environments natively in the browser.
-                </p>
-                <a href="https://github.com/josev2046/v-w-web-audio-tools" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-zinc-900 border border-zinc-700 hover:border-amber-500 text-white px-6 py-3 font-mono text-sm transition-colors hover:text-amber-500">
-                    <i data-lucide="code" class="w-4 h-4"></i> ACCESS REPOSITORY ON GITHUB
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- STUDIO PRODUCTION / ALBUM SHOWCASE (bg-zinc-950) -->
-    <section id="releases" class="py-24 bg-zinc-950 border-b border-zinc-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center reveal">
-                
-                <!-- Left Column: Production Details -->
-                <div class="lg:col-span-7">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-500 font-mono text-xs mb-6">
-                        <span class="w-2 h-2 rounded-full bg-amber-500"></span>
-                        STUDIO PRODUCTION // OUT NOW
-                    </div>
-                    <h2 class="text-3xl sm:text-4xl font-bold text-white mb-2 tracking-wide">Dolores (dB)</h2>
-                    <p class="text-amber-500 font-mono text-sm uppercase tracking-widest mb-6">BY DOLORES DECIBELIOS — PRODUCED BY VOLTAGE & WAVE</p>
-                    
-                    <div class="space-y-4 text-zinc-400 text-base leading-relaxed mb-8 max-w-2xl">
-                        <p class="border-l-2 border-amber-500 pl-4 italic text-zinc-300 text-sm">
-                            Local artist Dolores Decibelios explores pairing 1970s voltage-controlled synthesis with custom Web Audio API instrumentation.
-                        </p>
-                    </div>
-
-                    <div class="flex flex-wrap gap-4 font-mono">
-                        <a href="https://doloresdecibel.bandcamp.com/album/dolores-db" target="_blank" rel="noopener" class="inline-flex justify-center items-center gap-2 bg-amber-500 hover:bg-amber-400 text-zinc-950 px-6 py-3 font-bold transition-all hover:shadow-[0_0_15px_rgba(245,158,11,0.4)]">
-                            LISTEN ON BANDCAMP <i data-lucide="external-link" class="w-4 h-4"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Right Column: Bandcamp Embed -->
-                <div class="lg:col-span-5 flex justify-center lg:justify-end">
-                    <div class="relative p-4 bg-zinc-900 border border-zinc-800 shadow-2xl hardware-card">
-                        <div class="absolute -top-2 -left-2 w-4 h-4 border-t-2 border-l-2 border-amber-500"></div>
-                        <div class="absolute -bottom-2 -right-2 w-4 h-4 border-b-2 border-r-2 border-amber-500"></div>
-                        <iframe title="Dolores (dB) by Dolores Decibelios" style="border: 0; width: 350px; height: 470px;" src="https://bandcamp.com/EmbeddedPlayer/album=1011005189/size=large/bgcol=333333/linkcol=e99708/tracklist=false/transparent=true/" seamless><a href="https://doloresdecibel.bandcamp.com/album/dolores-db">Dolores (dB) by Dolores Decibelios</a></iframe>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- UNIFIED PROTOCOL SECTION (Workflow + Specs) (bg-zinc-900) -->
-    <section id="protocol" class="py-24 bg-zinc-900 border-b border-zinc-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            
-            <!-- Part 1: How It Works -->
-            <div class="text-center mb-16 reveal">
-                <h2 class="text-3xl font-bold text-white mb-4 uppercase tracking-wide">Workflow & Protocol</h2>
-                <p class="text-zinc-400 font-mono text-sm uppercase tracking-widest">How to work with the studio</p>
-            </div>
-            
-            <div class="relative mb-24">
-                <div class="hidden md:block absolute top-1/2 left-0 w-full h-0.5 bg-zinc-800 -translate-y-1/2 reveal"></div>
-                <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
-                    <div class="relative bg-zinc-900 p-6 border border-zinc-800 z-10 text-center reveal [transition-delay:100ms] hardware-card">
-                        <div class="w-10 h-10 bg-amber-500 text-zinc-950 font-mono font-bold flex items-center justify-center mx-auto mb-4 rounded-sm shadow-[0_0_15px_rgba(245,158,11,0.3)]">1</div>
-                        <h4 class="text-white font-bold mb-2">Data Submission</h4>
-                        <p class="text-zinc-400 text-sm">Send us your dry audio stems, MIDI sequences, or sound design briefs, along with a reference track for vibe.</p>
-                    </div>
-                    <div class="relative bg-zinc-900 p-6 border border-zinc-800 z-10 text-center reveal [transition-delay:200ms] hardware-card">
-                        <div class="w-10 h-10 bg-zinc-950 text-amber-500 font-mono font-bold flex items-center justify-center mx-auto mb-4 rounded-sm border border-zinc-800">2</div>
-                        <h4 class="text-white font-bold mb-2">Signal Routing</h4>
-                        <p class="text-zinc-400 text-sm">We physically patch the studio for your chosen path: driving audio into vintage filters, designing custom voices, or translating MIDI to CV.</p>
-                    </div>
-                    <div class="relative bg-zinc-900 p-6 border border-zinc-800 z-10 text-center reveal [transition-delay:300ms] hardware-card">
-                        <div class="w-10 h-10 bg-zinc-950 text-amber-500 font-mono font-bold flex items-center justify-center mx-auto mb-4 rounded-sm border border-zinc-800">3</div>
-                        <h4 class="text-white font-bold mb-2">Tactile Processing</h4>
-                        <p class="text-zinc-400 text-sm">No automation. Your tracks are processed in real-time as we manually ride the circuitry—tweaking filters, envelopes, and sequences.</p>
-                    </div>
-                    <div class="relative bg-zinc-900 p-6 border border-zinc-800 z-10 text-center reveal [transition-delay:400ms] hardware-card">
-                        <div class="w-10 h-10 bg-zinc-950 text-amber-500 font-mono font-bold flex items-center justify-center mx-auto mb-4 rounded-sm border border-zinc-800">4</div>
-                        <h4 class="text-white font-bold mb-2">Digital Capture</h4>
-                        <p class="text-zinc-400 text-sm">Receive phase-aligned, mix-ready 24-bit/48kHz digital WAV files, perfectly preserving the unpredictable analogue character.</p>
-                    </div>
-                </div>
-            </div>
-
-            <hr class="border-zinc-800/80 my-24 max-w-5xl mx-auto reveal">
-
-            <!-- Part 2: Stem Specs -->
-            <div class="text-center mb-16 reveal">
-                <h3 class="text-2xl font-bold text-white mb-4 uppercase tracking-wide">Stem Specifications</h3>
-                <p class="text-zinc-400 font-mono text-sm uppercase tracking-widest">Pre-flight requirements for your audio</p>
-            </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- 1. Channel Format -->
-                <div class="hardware-card bg-zinc-950 border border-zinc-800 p-6 rounded-sm reveal [transition-delay:100ms]">
-                    <i data-lucide="audio-lines" class="w-6 h-6 text-amber-500 mb-4"></i>
-                    <h4 class="text-white font-bold font-mono text-sm mb-2">CHANNEL FORMAT</h4>
-                    <ul class="text-zinc-400 text-xs space-y-2 leading-relaxed">
-                        <li><span class="text-amber-500 mr-1">■</span> Strictly mono (single-channel WAV or AIFF).</li>
-                        <li><span class="text-amber-500 mr-1">■</span> For stereo sources: Export separate left and right mono stems for independent processing. Maintain identical interface buffer/latency settings during capture to ensure sample-accurate alignment when hard-panning the returns.</li>
-                    </ul>
-                </div>
-
-                <!-- 2. Stem Duration -->
-                <div class="hardware-card bg-zinc-950 border border-zinc-800 p-6 rounded-sm reveal [transition-delay:150ms]">
-                    <i data-lucide="timer" class="w-6 h-6 text-amber-500 mb-4"></i>
-                    <h4 class="text-white font-bold font-mono text-sm mb-2">STEM DURATION</h4>
-                    <ul class="text-zinc-400 text-xs space-y-2 leading-relaxed">
-                        <li><span class="text-amber-500 mr-1">■</span> <strong>Loops:</strong> Because we physically ride the hardware circuitry in real-time, please send 1-to-2 minute evolving loops (16 to 64 bars) rather than full 8-minute track renders.</li>
-                        <li><span class="text-amber-500 mr-1">■</span> <strong>Full Takes:</strong> For continuous, non-looping performances (like solos or vocoding), please limit stems to 5 minutes maximum to ensure optimal tactical performance.</li>
-                    </ul>
-                </div>
-                
-                <!-- 3. Gain Staging -->
-                <div class="hardware-card bg-zinc-950 border border-zinc-800 p-6 rounded-sm reveal [transition-delay:200ms]">
-                    <i data-lucide="activity" class="w-6 h-6 text-amber-500 mb-4"></i>
-                    <h4 class="text-white font-bold font-mono text-sm mb-2">GAIN STAGING</h4>
-                    <ul class="text-zinc-400 text-xs space-y-2 leading-relaxed">
-                        <li><span class="text-amber-500 mr-1">■</span> Peak levels between -6dBFS and -3dBFS. This ensures a robust output without digital clipping prior to conversion.</li>
-                        <li><span class="text-amber-500 mr-1">■</span> <em class="text-zinc-300">Routing Note:</em> The patch bay `EXT SIGNAL IN` has a 3Vp-p limit and may clip prematurely. We route via the front-panel input for greater headroom, utilising the `EXTERNAL SIGNAL LEVEL` knob to set the precise analogue drive.</li>
-                    </ul>
-                </div>
-
-                <!-- 4. Processing & Effects -->
-                <div class="hardware-card bg-zinc-950 border border-zinc-800 p-6 rounded-sm reveal [transition-delay:300ms]">
-                    <i data-lucide="droplet-off" class="w-6 h-6 text-amber-500 mb-4"></i>
-                    <h4 class="text-white font-bold font-mono text-sm mb-2">PROCESSING & EFFECTS</h4>
-                    <ul class="text-zinc-400 text-xs space-y-2 leading-relaxed">
-                        <li><span class="text-amber-500 mr-1">■</span> <strong>Completely dry:</strong> Disable all reverbs, delays, and digital modulation before export.</li>
-                        <li><span class="text-amber-500 mr-1">■</span> <strong>Uncompressed:</strong> Bypass all digital compression or limiting. The hardware voltage-controlled amplifier and filter rely on natural volume fluctuations to overdrive interactively.</li>
-                    </ul>
-                </div>
-
-                <!-- 5. Frequency Content -->
-                <div class="hardware-card bg-zinc-950 border border-zinc-800 p-6 rounded-sm reveal [transition-delay:400ms]">
-                    <i data-lucide="bar-chart-2" class="w-6 h-6 text-amber-500 mb-4"></i>
-                    <h4 class="text-white font-bold font-mono text-sm mb-2">FREQUENCY CONTENT</h4>
-                    <ul class="text-zinc-400 text-xs space-y-2 leading-relaxed">
-                        <li><span class="text-amber-500 mr-1">■</span> Full spectrum and raw.</li>
-                        <li><span class="text-amber-500 mr-1">■</span> Do not apply pre-equalisation. The resonant low-pass filter requires dense, high-frequency harmonic content to process effectively.</li>
-                    </ul>
-                </div>
-
-                <!-- 6. File Format -->
-                <div class="hardware-card bg-zinc-950 border border-zinc-800 p-6 rounded-sm reveal [transition-delay:500ms]">
-                    <i data-lucide="file-audio-2" class="w-6 h-6 text-amber-500 mb-4"></i>
-                    <h4 class="text-white font-bold font-mono text-sm mb-2">FILE FORMAT</h4>
-                    <ul class="text-zinc-400 text-xs space-y-2 leading-relaxed">
-                        <li><span class="text-amber-500 mr-1">■</span> 24-bit WAV or AIFF.</li>
-                        <li><span class="text-amber-500 mr-1">■</span> Sample rate matched to the project session (e.g., 48kHz).</li>
-                        <li><span class="text-amber-500 mr-1">■</span> Strictly lossless to prevent digital compression artefacts from being exaggerated by the hardware's colouration.</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CLIENT PORTAL SUBMISSION (bg-zinc-950) -->
-    <section id="submit" class="py-24 bg-zinc-950 border-b border-zinc-800">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-zinc-900 border border-zinc-800 p-8 sm:p-12 shadow-2xl relative overflow-hidden">
-                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-amber-600 to-amber-400"></div>
-                <div class="mb-10 text-center">
-                    <h2 class="text-2xl font-mono font-bold text-white uppercase tracking-widest mb-2">Client Portal</h2>
-                    <p class="text-zinc-400 text-sm">Submit your stems for analogue processing</p>
-                </div>
-                <div class="relative">
-                    <div class="absolute inset-0 z-10 flex flex-col items-center justify-center bg-zinc-900/80 backdrop-blur-sm border border-zinc-800 rounded-sm">
-                        <i data-lucide="lock" class="w-8 h-8 text-amber-500 mb-3"></i>
-                        <p class="text-white font-mono font-bold tracking-widest">PORTAL OFFLINE</p>
-                        <p class="text-zinc-400 text-sm mt-2">Calibration in progress. Launching in 2027.</p>
-                    </div>
-                    <form id="submissionForm" class="space-y-6 opacity-20 pointer-events-none select-none">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                            <div class="space-y-2">
-                                <label class="block font-mono text-xs text-zinc-500 uppercase">Full Name</label>
-                                <input type="text" disabled class="w-full bg-zinc-950 border border-zinc-800 p-3 text-white focus:outline-none focus:border-amber-500 transition-colors placeholder-zinc-700" placeholder="e.g. Alex Turner">
-                            </div>
-                            <div class="space-y-2">
-                                <label class="block font-mono text-xs text-zinc-500 uppercase">Email Address</label>
-                                <input type="email" disabled class="w-full bg-zinc-950 border border-zinc-800 p-3 text-white focus:outline-none focus:border-amber-500 transition-colors placeholder-zinc-700" placeholder="producer@studio.com">
-                            </div>
-                        </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                            <div class="space-y-2">
-                                <label class="block font-mono text-xs text-zinc-500 uppercase">Select Service</label>
-                                <div class="relative">
-                                    <select disabled class="w-full appearance-none bg-zinc-950 border border-zinc-800 p-3 text-white focus:outline-none focus:border-amber-500 transition-colors cursor-pointer">
-                                        <option value="" disabled selected>Select a processing path...</option>
-                                        <option value="pass">Analogue Pass-Through</option>
-                                        <option value="sequence">Sequence Translation</option>
-                                        <option value="vocoder">VC-10 Vocoder Pass</option>
-                                        <option value="custom">Full Hardware Package (Custom)</option>
-                                    </select>
-                                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-zinc-500">
-                                        <i data-lucide="chevron-down" class="w-4 h-4"></i>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="space-y-2">
-                                <label class="block font-mono text-xs text-zinc-500 uppercase">Track Tempo / Key</label>
-                                <input type="text" disabled class="w-full bg-zinc-950 border border-zinc-800 p-3 text-white focus:outline-none focus:border-amber-500 transition-colors placeholder-zinc-700" placeholder="e.g. 155 BPM / B-minor">
-                            </div>
-                        </div>
-                        <div class="space-y-2 pt-4">
-                            <label class="block font-mono text-xs text-zinc-500 uppercase">Upload Files (WAV or MIDI)</label>
-                            <div id="dropzone" class="border-2 border-dashed border-zinc-800 bg-zinc-950/50 p-8 text-center hover:border-amber-500/50 hover:bg-zinc-950 transition-all cursor-pointer group rounded-sm">
-                                <i data-lucide="upload-cloud" class="w-8 h-8 text-zinc-600 mx-auto mb-3 group-hover:text-amber-500 transition-colors"></i>
-                                <p class="text-sm text-zinc-400 font-medium group-hover:text-zinc-300">Drag & drop your .wav or .mid files here</p>
-                                <p class="text-xs text-zinc-600 mt-1">Maximum file size: 250MB</p>
-                                <input type="file" class="hidden" disabled id="fileInput" multiple accept=".wav,.mid,.midi">
-                            </div>
-                            <div id="fileList" class="text-sm text-amber-500 font-mono mt-2 hidden"></div>
-                        </div>
-                        <div class="space-y-2 pt-4">
-                            <label class="block font-mono text-xs text-zinc-500 uppercase">Notes / Routing Instructions</label>
-                            <textarea rows="4" disabled class="w-full bg-zinc-950 border border-zinc-800 p-3 text-white focus:outline-none focus:border-amber-500 transition-colors placeholder-zinc-700 resize-none" placeholder="e.g. Please sweep the filter resonance hard on the final 4 bars..."></textarea>
-                        </div>
-                        <button type="submit" disabled id="submitBtn" class="w-full font-mono bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold p-4 flex justify-center items-center gap-2 transition-all hover:shadow-[0_0_15px_rgba(245,158,11,0.3)]">
-                            <span>INITIATE TRANSFER</span> <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                        </button>
-                        <div id="successMsg" class="hidden bg-amber-900/20 border border-amber-500/50 p-4 text-center">
-                            <p class="text-amber-400 font-mono text-sm uppercase"><i data-lucide="check-circle" class="inline w-4 h-4 mr-1"></i> Data transfer complete. We will be in touch shortly.</p>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- FOOTER (bg-zinc-950) -->
-    <footer class="bg-zinc-950 py-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
-            <div class="flex items-center gap-3 flex-wrap justify-center md:justify-start">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter" class="text-zinc-600 w-5 h-5">
-                    <path d="M2 12h4v-7h6v14h6v-7h4"/>
-                </svg>
-                <span class="font-mono text-zinc-600 text-xs tracking-widest text-center md:text-left">
-                    VOLTAGE & WAVE STUDIO | patch@voltageandwave.co.uk |
-                    <a href="#publications" class="hover:text-amber-500 transition-colors">PUBLICATIONS</a> |
-                    <a href="https://reverb.com/uk/shop/voltageandwave" target="_blank" rel="noopener" class="hover:text-amber-500 transition-colors">REVERB SHOP</a>
-                </span>
-            </div>
-            <p class="text-zinc-600 text-xs font-mono text-center">
-                © <span id="year"></span> Analogue Operations. All rights reserved.
-            </p>
-        </div>
-    </footer>
-
-    <script>
-        // Icons are decorative: never let a blocked CDN break the rest of the page.
-        function refreshIcons() { if (window.lucide && typeof lucide.createIcons === 'function') lucide.createIcons(); }
-        window.refreshIcons = refreshIcons;
-        refreshIcons();
-        window.addEventListener('load', refreshIcons);
-        document.getElementById('year').textContent = new Date().getFullYear();
-
-        // Scroll reveals
-        const revealElements = document.querySelectorAll('.reveal');
-        const revealObserver = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                    observer.unobserve(entry.target); 
-                }
-            });
-        }, { root: null, threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
-        revealElements.forEach(el => revealObserver.observe(el));
-
-        // Form Logic
-        const dropzone = document.getElementById('dropzone');
-        const fileInput = document.getElementById('fileInput');
-        const fileList = document.getElementById('fileList');
-
-        dropzone.addEventListener('click', () => { if(!fileInput.disabled) fileInput.click(); });
-        dropzone.addEventListener('dragover', (e) => { e.preventDefault(); if(!fileInput.disabled) dropzone.classList.add('border-amber-500', 'bg-zinc-800'); });
-        dropzone.addEventListener('dragleave', () => { if(!fileInput.disabled) dropzone.classList.remove('border-amber-500', 'bg-zinc-800'); });
-        dropzone.addEventListener('drop', (e) => {
-            e.preventDefault();
-            if(fileInput.disabled) return;
-            dropzone.classList.remove('border-amber-500', 'bg-zinc-800');
-            if (e.dataTransfer.files.length > 0) {
-                fileInput.files = e.dataTransfer.files;
-                updateFileList();
-            }
-        });
-        fileInput.addEventListener('change', updateFileList);
-
-        function updateFileList() {
-            if (fileInput.files.length > 0) {
-                const files = Array.from(fileInput.files).map(f => `> ${f.name}`).join('<br>');
-                fileList.innerHTML = files;
-                fileList.classList.remove('hidden');
-            } else {
-                fileList.classList.add('hidden');
-            }
-        }
-
-        const form = document.getElementById('submissionForm');
-        const submitBtn = document.getElementById('submitBtn');
-        const successMsg = document.getElementById('successMsg');
-
-        form.addEventListener('submit', (e) => {
-            e.preventDefault();
-            if(submitBtn.disabled) return;
-            const originalBtnHtml = submitBtn.innerHTML;
-            submitBtn.innerHTML = '<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> TRANSMITTING...';
-            submitBtn.disabled = true;
-            submitBtn.classList.add('opacity-75');
-            refreshIcons();
-
-            setTimeout(() => {
-                submitBtn.innerHTML = originalBtnHtml;
-                submitBtn.disabled = false;
-                submitBtn.classList.remove('opacity-75');
-                submitBtn.style.display = 'none';
-                successMsg.classList.remove('hidden');
-                refreshIcons();
-                form.reset();
-                fileList.classList.add('hidden');
-                setTimeout(() => {
-                    successMsg.classList.add('hidden');
-                    submitBtn.style.display = 'flex';
-                }, 5000);
-            }, 1500);
-        });
-    </script>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.1});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
 </body>
 </html>
