@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23db2777' stroke-width='2.5'%3E%3Cpath d='M2 12h4v-7h6v14h6v-7h4'/%3E%3C/svg%3E">
 <meta property="og:type" content="music.album">
 <meta property="og:title" content="Dolores (dB) by Dolores Decibelios">
-<meta property="og:description" content="Stream and download Dolores (dB). North London artist Dolores Decibelios pairs vintage Korg synthesis and theremin with custom Web Audio instrumentation.">
+<meta property="og:description" content="Stream and download Dolores (dB) on Bandcamp. North London artist Dolores Decibelios pairs vintage Korg synthesis and theremin with custom Web Audio instrumentation.">
 <meta property="og:image" content="https://f4.bcbits.com/img/a3645242366_10.jpg">
 <meta property="og:url" content="https://voltageandwave.co.uk/dolores-db.html">
 <meta name="twitter:card" content="summary_large_image">
@@ -32,6 +32,11 @@
   "datePublished": "2026",
   "numTracks": 6,
   "url": "https://voltageandwave.co.uk/dolores-db.html",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://doloresdecibel.bandcamp.com/album/dolores-db",
+    "availability": "https://schema.org/InStock"
+  },
   "track": [
     {"@type": "MusicRecording", "name": "Bahia Magnética", "duration": "PT4M02S"},
     {"@type": "MusicRecording", "name": "Jade", "duration": "PT3M17S"},
@@ -148,32 +153,27 @@ h1,h2,h3{color:var(--heading);line-height:1.1;letter-spacing:-.02em}
 
 /* Left Column */
 .sidebar-label{font:700 .75rem var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--accent);margin-bottom:1rem}
-.dsp-list{display:flex;flex-direction:column;gap:.6rem;margin-bottom:1.5rem}
-.dsp-btn{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:.7rem 1rem;
-  background:var(--panel);
-  border:1px solid var(--line2);
-  color:var(--heading);
-  font:400 .85rem var(--mono);
-  transition:border-color .2s,background .2s,transform .15s;
-}
-.dsp-btn:hover{border-color:var(--accent);background:var(--panel-hover);transform:translateX(3px)}
-.dsp-btn span.left{display:flex;align-items:center;gap:.75rem}
-.dsp-btn svg{width:1.1rem;height:1.1rem;fill:currentColor;color:var(--muted);flex-shrink:0}
-.dsp-btn:hover svg{color:var(--accent)}
-.dsp-btn .arrow{color:var(--muted);font-size:.8rem}
-.dsp-btn:hover .arrow{color:var(--accent)}
 
 .buy-btn{
-  display:flex;align-items:center;justify-content:center;gap:.6rem;
+  display:flex;align-items:center;justify-content:space-between;
   width:100%;padding:.85rem 1rem;
   background:var(--accent);color:var(--accent-ink);
   font:700 .85rem var(--mono);
-  margin-bottom:2rem;
+  margin-bottom:.75rem;
   transition:background .2s,box-shadow .2s;
 }
 .buy-btn:hover{background:var(--accent2);box-shadow:0 4px 16px var(--accent-glow)}
+.buy-btn span.left{display:flex;align-items:center;gap:.65rem}
+.buy-btn svg{width:1.1rem;height:1.1rem;fill:currentColor;flex-shrink:0}
+
+.dist-note{
+  font:.75rem var(--mono);
+  color:var(--muted);
+  background:var(--panel);
+  border:1px solid var(--line);
+  padding:.65rem .85rem;
+  margin-bottom:1.75rem;
+}
 
 .release-notes{border-top:1px solid var(--line);padding-top:1.5rem;font-size:.85rem;color:var(--muted)}
 .release-notes p{margin-bottom:1rem}
@@ -271,7 +271,7 @@ footer a:hover{color:var(--accent)}
 
         <div>
           <div class="tags">
-            <span class="hot">EP · Out Now</span>
+            <span class="hot">EP · Out on Bandcamp</span>
             <span>2026</span>
             <span>V&amp;W Production</span>
           </div>
@@ -279,7 +279,7 @@ footer a:hover{color:var(--accent)}
           <p class="artist">by <strong>Dolores Decibelios</strong></p>
           <div class="hero-actions">
             <a class="btn" href="https://doloresdecibel.bandcamp.com/album/dolores-db" target="_blank" rel="noopener">
-              Follow on Bandcamp
+              Listen &amp; buy on Bandcamp
             </a>
             <button class="btn ghost" type="button" id="shareBtn">
               Share release link
@@ -295,62 +295,19 @@ footer a:hover{color:var(--accent)}
     <div class="wrap">
       <div class="promo-grid">
 
-        <!-- LEFT COLUMN: STREAMING LINKS & BIO -->
+        <!-- LEFT COLUMN: BANDCAMP LINK & BIO -->
         <aside>
           <p class="sidebar-label">Get the music</p>
-          <nav class="dsp-list" aria-label="Streaming platforms">
-            <a class="dsp-btn" href="#" target="_blank" rel="noopener">
-              <span class="left">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.59 14.42a.62.62 0 0 1-.85.2c-2.34-1.43-5.29-1.75-8.76-.96a.62.62 0 1 1-.28-1.21c3.8-.87 7.06-.5 9.69 1.11.29.18.38.56.2.86zm1.22-2.72a.78.78 0 0 1-1.07.26c-2.68-1.65-6.76-2.12-9.93-1.16a.78.78 0 1 1-.45-1.49c3.62-1.1 8.12-.57 11.19 1.32.37.22.48.7.26 1.07zm.1-2.83C14.7 8.96 9.4 8.79 6.33 9.72a.94.94 0 1 1-.54-1.79c3.52-1.07 9.38-.86 13.08 1.34a.94.94 0 0 1-.96 1.6z"/></svg>
-                Spotify
-              </span>
-              <span class="arrow">↗</span>
-            </a>
-
-            <a class="dsp-btn" href="#" target="_blank" rel="noopener">
-              <span class="left">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.53 4.08zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
-                Apple Music
-              </span>
-              <span class="arrow">↗</span>
-            </a>
-
-            <a class="dsp-btn" href="#" target="_blank" rel="noopener">
-              <span class="left">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
-                iTunes
-              </span>
-              <span class="arrow">↗</span>
-            </a>
-
-            <a class="dsp-btn" href="#" target="_blank" rel="noopener">
-              <span class="left">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.93 17.09c-.18.16-.43.17-.63.06-.89-.74-1.05-1.08-1.54-1.78-1.47 1.5-2.51 1.95-4.42 1.95-2.26 0-4.01-1.39-4.01-4.18 0-2.18 1.18-3.66 2.86-4.39 1.46-.64 3.5-.76 5.06-.93v-.35c0-.64.05-1.4-.33-1.95-.33-.5-.96-.71-1.51-.71-1.03 0-1.94.53-2.17 1.62-.05.24-.22.48-.47.49l-2.61-.28c-.22-.05-.46-.23-.4-.56C6.08 3.63 8.37 2.5 10.97 2.5c1.33 0 3.07.35 4.12 1.36 1.33 1.24 1.2 2.9 1.2 4.7v4.26c0 1.28.53 1.84 1.03 2.53.18.25.22.54-.01.73-.56.47-1.55 1.33-2.1 1.82l.72-.81zm-2.68-5.13v-.63c-1.15.09-2.46.23-3.44.74-.82.42-1.35 1.13-1.35 2.08 0 1.13.73 1.71 1.77 1.71.88 0 1.68-.47 2.26-1.26.64-.87.76-1.72.76-2.64z"/></svg>
-                Amazon Music
-              </span>
-              <span class="arrow">↗</span>
-            </a>
-
-            <a class="dsp-btn" href="#" target="_blank" rel="noopener">
-              <span class="left">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h7.5c4.14 0 7.5 3.13 7.5 7s-3.36 7-7.5 7H9v4H5V3zm4 4v6h3.5c1.93 0 3.5-1.34 3.5-3s-1.57-3-3.5-3H9z"/></svg>
-                Pandora
-              </span>
-              <span class="arrow">↗</span>
-            </a>
-
-            <a class="dsp-btn" href="#" target="_blank" rel="noopener">
-              <span class="left">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16h3v3H3v-3zm4.5 0h3v3h-3v-3zm4.5 0h3v3h-3v-3zm4.5 0h3v3h-3v-3zM12 12h3v3h-3v-3zm4.5 0h3v3h-3v-3zM16.5 8h3v3h-3V8zm-9 4h3v3h-3v-3z"/></svg>
-                Deezer
-              </span>
-              <span class="arrow">↗</span>
-            </a>
-          </nav>
 
           <a class="buy-btn" href="https://doloresdecibel.bandcamp.com/album/dolores-db" target="_blank" rel="noopener">
-            Buy from Artist (Bandcamp)
+            <span class="left">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18L7.5 6H22l-5.5 12H2z"/></svg>
+              Bandcamp
+            </span>
+            <span>↗</span>
           </a>
+
+          <p class="dist-note">Exclusively on Bandcamp. Wider streaming release to follow.</p>
 
           <div class="release-notes">
             <p>One to dance to. North London artist Dolores Decibelios pairs 1970s voltage-controlled synthesis and a theremin with custom Web Audio API instrumentation.</p>
