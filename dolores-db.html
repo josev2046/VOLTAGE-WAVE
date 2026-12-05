@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dolores (dB) — Dolores Decibelios | Voltage &amp; Wave</title>
+<meta name="description" content="Dolores (dB) by Dolores Decibelios. 1970s voltage-controlled synthesis meets Web Audio. Produced at Voltage &amp; Wave.">
+<link rel="canonical" href="https://voltageandwave.co.uk/dolores-db.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f59e0b' stroke-width='2.5'%3E%3Cpath d='M2 12h4v-7h6v14h6v-7h4'/%3E%3C/svg%3E">
+<meta property="og:type" content="music.album">
+<meta property="og:title" content="Dolores (dB) by Dolores Decibelios">
+<meta property="og:description" content="Stream and download Dolores (dB). North London artist Dolores Decibelios pairs vintage Korg synthesis and theremin with custom Web Audio instrumentation.">
+<meta property="og:image" content="https://f4.bcbits.com/img/a3645242366_10.jpg">
+<meta property="og:url" content="https://voltageandwave.co.uk/dolores-db.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://f4.bcbits.com/img/a3645242366_10.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MusicAlbum",
+  "name": "Dolores (dB)",
+  "image": "https://f4.bcbits.com/img/a3645242366_10.jpg",
+  "byArtist": {
+    "@type": "MusicGroup",
+    "name": "Dolores Decibelios"
+  },
+  "producer": {
+    "@type": "Organization",
+    "name": "Voltage & Wave",
+    "url": "https://voltageandwave.co.uk/"
+  },
+  "datePublished": "2026",
+  "numTracks": 6,
+  "url": "https://voltageandwave.co.uk/dolores-db.html",
+  "track": [
+    {"@type": "MusicRecording", "name": "Bahia Magnética", "duration": "PT4M02S"},
+    {"@type": "MusicRecording", "name": "Jade", "duration": "PT3M17S"},
+    {"@type": "MusicRecording", "name": "Noite no Pelô", "duration": "PT3M10S"},
+    {"@type": "MusicRecording", "name": "Lagos", "duration": "PT3M24S"},
+    {"@type": "MusicRecording", "name": "Ogun Acid", "duration": "PT3M07S"},
+    {"@type": "MusicRecording", "name": "Bikini Atoll", "duration": "PT3M20S"}
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#09090b;
+  --panel:#18181b;
+  --line:#27272a;
+  --line2:#3f3f46;
+  --text:#d4d4d8;
+  --muted:#a1a1aa;
+  --amber:#f59e0b;
+  --amber2:#fbbf24;
+  --pink:#e879a9;
+  --sans:'Inter',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{background:var(--bg);color:var(--text);font:400 1rem/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+::selection{background:var(--amber);color:var(--bg)}
+.skip{position:absolute;left:-999px;top:0;background:var(--amber);color:var(--bg);padding:.5rem 1rem;z-index:100;font-family:var(--mono)}
+.skip:focus{left:0}
+.wrap{max-width:72rem;margin:0 auto;padding:0 1.25rem}
+.mono{font-family:var(--mono)}
+h1,h2,h3{color:#fff;line-height:1.1;letter-spacing:-.02em}
+
+/* Nav */
+.nav{position:fixed;inset:0 0 auto;z-index:40;background:rgba(9,9,11,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;height:4rem}
+.brand{display:flex;align-items:center;gap:.75rem;font:700 .95rem var(--mono);letter-spacing:.15em;color:#fff}
+.brand svg{width:1.5rem;height:1.5rem;stroke:var(--amber);fill:none;stroke-width:2.5}
+.links{display:none;gap:2rem;font:.85rem var(--mono);color:var(--muted)}
+.links a:hover{color:var(--amber)}
+.menu{position:relative;font:.85rem var(--mono)}
+.menu summary{list-style:none;cursor:pointer;padding:.5rem .75rem;border:1px solid var(--line2);color:#fff}
+.menu summary::-webkit-details-marker{display:none}
+.menu div{position:absolute;right:0;top:calc(100% + .5rem);width:14rem;background:var(--bg);border:1px solid var(--line);padding:1rem;display:flex;flex-direction:column;gap:.9rem}
+@media(min-width:768px){.links{display:flex}.menu{display:none}}
+
+/* Release Banner */
+.release-hero{
+  padding:7.5rem 0 3.5rem;
+  border-bottom:1px solid var(--line);
+  background:
+    radial-gradient(circle at 28% 50%, rgba(232,121,169,.16), transparent 55%),
+    linear-gradient(to right,rgba(245,158,11,.05) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(245,158,11,.05) 1px,transparent 1px);
+  background-size:auto, 40px 40px, 40px 40px;
+}
+.crumb{font:.75rem var(--mono);color:var(--muted);margin-bottom:2rem;display:flex;align-items:center;gap:.5rem}
+.crumb a:hover{color:var(--amber)}
+
+.hero-grid{display:grid;gap:2.5rem;align-items:center}
+@media(min-width:768px){.hero-grid{grid-template-columns:280px 1fr}}
+
+/* Vinyl Sleeve Frame */
+.sleeve{
+  position:relative;
+  aspect-ratio:1/1;
+  max-width:280px;
+  width:100%;
+  margin:0 auto;
+  background:var(--panel);
+  padding:.5rem;
+  border:1px solid rgba(245,158,11,.45);
+  box-shadow:0 24px 48px rgba(0,0,0,.85);
+}
+.sleeve img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.sleeve::before,.sleeve::after{content:"";position:absolute;width:1rem;height:1rem;border:2px solid var(--amber)}
+.sleeve::before{top:-.45rem;left:-.45rem;border-right:0;border-bottom:0}
+.sleeve::after{bottom:-.45rem;right:-.45rem;border-left:0;border-top:0}
+
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;font:.7rem var(--mono);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1rem}
+.tags span{border:1px solid var(--line2);color:var(--muted);padding:.2rem .5rem}
+.tags .hot{border-color:rgba(245,158,11,.4);background:rgba(245,158,11,.1);color:var(--amber)}
+
+.release-hero h1{font-size:clamp(2.25rem,5vw,3.5rem);font-weight:800;margin-bottom:.35rem}
+.artist{font:400 1.25rem var(--sans);color:var(--muted);margin-bottom:1.5rem}
+.artist strong{color:#fff;font-weight:600}
+
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.75rem 1.25rem;background:var(--amber);color:var(--bg);font:700 .8rem var(--mono);transition:background .2s,box-shadow .2s;cursor:pointer;border:0}
+.btn:hover{background:var(--amber2);box-shadow:0 0 16px rgba(245,158,11,.4)}
+.btn.ghost{background:rgba(24,24,27,.8);color:#fff;border:1px solid var(--line2);font-weight:400}
+.btn.ghost:hover{border-color:var(--amber);box-shadow:none}
+
+/* Main Promo Layout */
+.promo-body{padding:4rem 0 5rem;border-bottom:1px solid var(--line)}
+.promo-grid{display:grid;gap:3rem;align-items:start}
+@media(min-width:900px){.promo-grid{grid-template-columns:16rem 1fr;gap:4rem}}
+
+/* Left Column: Streaming Links & Credits */
+.sidebar-label{font:700 .75rem var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--amber);margin-bottom:1rem}
+.dsp-list{display:flex;flex-direction:column;gap:.6rem;margin-bottom:1.5rem}
+.dsp-btn{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.7rem 1rem;
+  background:var(--panel);
+  border:1px solid var(--line2);
+  color:#fff;
+  font:400 .85rem var(--mono);
+  transition:border-color .2s,background .2s,transform .15s;
+}
+.dsp-btn:hover{border-color:var(--amber);background:#202024;transform:translateX(3px)}
+.dsp-btn span.left{display:flex;align-items:center;gap:.75rem}
+.dsp-btn svg{width:1.1rem;height:1.1rem;fill:currentColor;color:var(--muted);flex-shrink:0}
+.dsp-btn:hover svg{color:var(--amber)}
+.dsp-btn .arrow{color:var(--muted);font-size:.8rem}
+.dsp-btn:hover .arrow{color:var(--amber)}
+
+.buy-btn{
+  display:flex;align-items:center;justify-content:center;gap:.6rem;
+  width:100%;padding:.85rem 1rem;
+  background:var(--amber);color:var(--bg);
+  font:700 .85rem var(--mono);
+  margin-bottom:2rem;
+  transition:background .2s,box-shadow .2s;
+}
+.buy-btn:hover{background:var(--amber2);box-shadow:0 0 16px rgba(245,158,11,.35)}
+
+.release-notes{border-top:1px solid var(--line);padding-top:1.5rem;font-size:.85rem;color:var(--muted)}
+.release-notes p{margin-bottom:1rem}
+.credits{font:.75rem var(--mono);color:var(--muted);display:flex;flex-direction:column;gap:.35rem;margin-top:1.25rem}
+.credits strong{color:#fff;font-weight:600}
+
+.socials{display:flex;gap:.6rem;margin-top:1.5rem}
+.socials a{
+  width:2.25rem;height:2.25rem;display:grid;place-items:center;
+  border:1px solid var(--line2);background:var(--panel);color:var(--muted);
+  transition:border-color .2s,color .2s;
+}
+.socials a:hover{border-color:var(--amber);color:var(--amber)}
+.socials svg{width:1rem;height:1rem;fill:currentColor}
+
+/* Right Column: Tracklist & Embedded Player */
+.tracklist-header{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:.75rem;margin-bottom:.5rem}
+.tracklist-header h2{font-size:1.25rem;font-weight:700}
+.tracklist-header span{font:.75rem var(--mono);color:var(--muted)}
+
+.tracks{list-style:none;padding:0;margin:0 0 2.5rem}
+.track{
+  display:grid;grid-template-columns:2rem 1fr auto;gap:1rem;align-items:center;
+  padding:1rem .75rem;
+  border-bottom:1px solid var(--line);
+  transition:background .15s;
+}
+.track:hover{background:rgba(24,24,27,.85)}
+.track-num{font:.8rem var(--mono);color:var(--amber)}
+.track-title{font-weight:600;color:#fff;display:block;line-height:1.3}
+.track-sub{font:.75rem var(--mono);color:var(--muted)}
+.track-time{font:.85rem var(--mono);color:var(--muted)}
+
+.embed-box{background:var(--panel);border:1px solid var(--line);padding:1.25rem}
+.embed-box p{font:.75rem var(--mono);color:var(--amber);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.75rem}
+.embed-box iframe{display:block;border:0;width:100%;height:340px}
+
+/* Studio Production Callout */
+.hardware-note{
+  margin-top:2rem;padding:1.5rem;
+  background:rgba(24,24,27,.5);border:1px solid var(--line);
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;
+}
+.hardware-note p{font-size:.9rem;color:var(--muted);max-width:34rem}
+.hardware-note strong{color:#fff}
+
+footer{padding:2.5rem 0;font:.75rem var(--mono);color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
+footer a:hover{color:var(--amber)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Voltage &amp; Wave home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h4v-7h6v14h6v-7h4"/></svg>VOLTAGE &amp; WAVE
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="index.html#releases" style="color:var(--amber)">RELEASES</a>
+      <a href="index.html#books">BOOKS</a>
+      <a href="index.html#studio">STUDIO</a>
+      <a href="index.html#about">ABOUT</a>
+      <a href="index.html#contact">CONTACT</a>
+    </nav>
+    <details class="menu">
+      <summary>MENU</summary>
+      <div>
+        <a href="index.html#releases">RELEASES</a>
+        <a href="index.html#books">BOOKS</a>
+        <a href="index.html#studio">STUDIO</a>
+        <a href="index.html#about">ABOUT</a>
+        <a href="index.html#contact">CONTACT</a>
+      </div>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+  <!-- TOP SLEEVE HERO -->
+  <section class="release-hero">
+    <div class="wrap">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <a href="index.html">VOLTAGE &amp; WAVE</a>
+        <span>/</span>
+        <a href="index.html#releases">RELEASES</a>
+        <span>/</span>
+        <span style="color:var(--amber)">DOLORES (dB)</span>
+      </nav>
+
+      <div class="hero-grid">
+        <div class="sleeve">
+          <img src="https://f4.bcbits.com/img/a3645242366_10.jpg" width="700" height="700" alt="Dolores (dB) by Dolores Decibelios — pink centre label on white vinyl sleeve">
+        </div>
+
+        <div>
+          <div class="tags">
+            <span class="hot">EP · Out Now</span>
+            <span>2026</span>
+            <span>V&amp;W Production</span>
+          </div>
+          <h1>Dolores (dB)</h1>
+          <p class="artist">by <strong>Dolores Decibelios</strong></p>
+          <div class="hero-actions">
+            <a class="btn" href="https://doloresdecibel.bandcamp.com/album/dolores-db" target="_blank" rel="noopener">
+              Follow on Bandcamp
+            </a>
+            <button class="btn ghost" type="button" id="shareBtn">
+              Share release link
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN PROMO CONTENT -->
+  <section class="promo-body">
+    <div class="wrap">
+      <div class="promo-grid">
+
+        <!-- LEFT COLUMN: STREAMING LINKS & BIO -->
+        <aside>
+          <p class="sidebar-label">Get the music</p>
+          <nav class="dsp-list" aria-label="Streaming platforms">
+            <a class="dsp-btn" href="#" target="_blank" rel="noopener">
+              <span class="left">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.59 14.42a.62.62 0 0 1-.85.2c-2.34-1.43-5.29-1.75-8.76-.96a.62.62 0 1 1-.28-1.21c3.8-.87 7.06-.5 9.69 1.11.29.18.38.56.2.86zm1.22-2.72a.78.78 0 0 1-1.07.26c-2.68-1.65-6.76-2.12-9.93-1.16a.78.78 0 1 1-.45-1.49c3.62-1.1 8.12-.57 11.19 1.32.37.22.48.7.26 1.07zm.1-2.83C14.7 8.96 9.4 8.79 6.33 9.72a.94.94 0 1 1-.54-1.79c3.52-1.07 9.38-.86 13.08 1.34a.94.94 0 0 1-.96 1.6z"/></svg>
+                Spotify
+              </span>
+              <span class="arrow">↗</span>
+            </a>
+
+            <a class="dsp-btn" href="#" target="_blank" rel="noopener">
+              <span class="left">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.53 4.08zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
+                Apple Music
+              </span>
+              <span class="arrow">↗</span>
+            </a>
+
+            <a class="dsp-btn" href="#" target="_blank" rel="noopener">
+              <span class="left">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+                iTunes
+              </span>
+              <span class="arrow">↗</span>
+            </a>
+
+            <a class="dsp-btn" href="#" target="_blank" rel="noopener">
+              <span class="left">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.93 17.09c-.18.16-.43.17-.63.06-.89-.74-1.05-1.08-1.54-1.78-1.47 1.5-2.51 1.95-4.42 1.95-2.26 0-4.01-1.39-4.01-4.18 0-2.18 1.18-3.66 2.86-4.39 1.46-.64 3.5-.76 5.06-.93v-.35c0-.64.05-1.4-.33-1.95-.33-.5-.96-.71-1.51-.71-1.03 0-1.94.53-2.17 1.62-.05.24-.22.48-.47.49l-2.61-.28c-.22-.05-.46-.23-.4-.56C6.08 3.63 8.37 2.5 10.97 2.5c1.33 0 3.07.35 4.12 1.36 1.33 1.24 1.2 2.9 1.2 4.7v4.26c0 1.28.53 1.84 1.03 2.53.18.25.22.54-.01.73-.56.47-1.55 1.33-2.1 1.82l.72-.81zm-2.68-5.13v-.63c-1.15.09-2.46.23-3.44.74-.82.42-1.35 1.13-1.35 2.08 0 1.13.73 1.71 1.77 1.71.88 0 1.68-.47 2.26-1.26.64-.87.76-1.72.76-2.64z"/></svg>
+                Amazon Music
+              </span>
+              <span class="arrow">↗</span>
+            </a>
+
+            <a class="dsp-btn" href="#" target="_blank" rel="noopener">
+              <span class="left">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h7.5c4.14 0 7.5 3.13 7.5 7s-3.36 7-7.5 7H9v4H5V3zm4 4v6h3.5c1.93 0 3.5-1.34 3.5-3s-1.57-3-3.5-3H9z"/></svg>
+                Pandora
+              </span>
+              <span class="arrow">↗</span>
+            </a>
+
+            <a class="dsp-btn" href="#" target="_blank" rel="noopener">
+              <span class="left">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16h3v3H3v-3zm4.5 0h3v3h-3v-3zm4.5 0h3v3h-3v-3zm4.5 0h3v3h-3v-3zM12 12h3v3h-3v-3zm4.5 0h3v3h-3v-3zM16.5 8h3v3h-3V8zm-9 4h3v3h-3v-3z"/></svg>
+                Deezer
+              </span>
+              <span class="arrow">↗</span>
+            </a>
+          </nav>
+
+          <a class="buy-btn" href="https://doloresdecibel.bandcamp.com/album/dolores-db" target="_blank" rel="noopener">
+            Buy from Artist (Bandcamp)
+          </a>
+
+          <div class="release-notes">
+            <p>One to dance to. North London artist Dolores Decibelios pairs 1970s voltage-controlled synthesis and a theremin with custom Web Audio API instrumentation.</p>
+            <p>Recorded and mixed at Voltage &amp; Wave Studio, London.</p>
+            <div class="credits">
+              <span><strong>Released:</strong> 2026</span>
+              <span><strong>Label / Studio:</strong> Voltage &amp; Wave</span>
+              <span><strong>Runtime:</strong> 20:20 (6 tracks)</span>
+            </div>
+          </div>
+
+          <div class="socials" aria-label="Artist &amp; studio links">
+            <a href="https://doloresdecibel.bandcamp.com/" target="_blank" rel="noopener" aria-label="Bandcamp">
+              <svg viewBox="0 0 24 24"><path d="M2 18L7.5 6H22l-5.5 12H2z"/></svg>
+            </a>
+            <a href="https://github.com/josev2046/v-w-web-audio-tools" target="_blank" rel="noopener" aria-label="Web Audio Tools on GitHub">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.89-.01-1.74-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+            </a>
+            <a href="index.html" aria-label="Voltage &amp; Wave Home">
+              <svg viewBox="0 0 24 24"><path d="M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3z"/></svg>
+            </a>
+          </div>
+        </aside>
+
+        <!-- RIGHT COLUMN: TRACKLIST & PLAYER -->
+        <div>
+          <div class="tracklist-header">
+            <h2>Tracklist</h2>
+            <span>EP · 6 TRACKS</span>
+          </div>
+
+          <ol class="tracks">
+            <li class="track">
+              <span class="track-num">01</span>
+              <div>
+                <span class="track-title">Bahia Magnética</span>
+                <span class="track-sub">Dolores Decibelios</span>
+              </div>
+              <span class="track-time">4:02</span>
+            </li>
+            <li class="track">
+              <span class="track-num">02</span>
+              <div>
+                <span class="track-title">Jade</span>
+                <span class="track-sub">Dolores Decibelios</span>
+              </div>
+              <span class="track-time">3:17</span>
+            </li>
+            <li class="track">
+              <span class="track-num">03</span>
+              <div>
+                <span class="track-title">Noite no Pelô</span>
+                <span class="track-sub">Dolores Decibelios</span>
+              </div>
+              <span class="track-time">3:10</span>
+            </li>
+            <li class="track">
+              <span class="track-num">04</span>
+              <div>
+                <span class="track-title">Lagos</span>
+                <span class="track-sub">Dolores Decibelios</span>
+              </div>
+              <span class="track-time">3:24</span>
+            </li>
+            <li class="track">
+              <span class="track-num">05</span>
+              <div>
+                <span class="track-title">Ogun Acid</span>
+                <span class="track-sub">Dolores Decibelios</span>
+              </div>
+              <span class="track-time">3:07</span>
+            </li>
+            <li class="track">
+              <span class="track-num">06</span>
+              <div>
+                <span class="track-title">Bikini Atoll</span>
+                <span class="track-sub">Dolores Decibelios</span>
+              </div>
+              <span class="track-time">3:20</span>
+            </li>
+          </ol>
+
+          <div class="embed-box">
+            <p>Stream preview via Bandcamp</p>
+            <iframe title="Dolores (dB) by Dolores Decibelios" loading="lazy" src="https://bandcamp.com/EmbeddedPlayer/album=1011005189/size=large/bgcol=18181b/linkcol=f59e0b/artwork=none/transparent=true/"></iframe>
+          </div>
+
+          <div class="hardware-note">
+            <p><strong>Curious how these tracks were patched?</strong> Explore the studio workflow behind our 1978 Korg MS-10, SQ-10 and VC-10 in the <em>Hardware Capabilities Series</em>.</p>
+            <a class="btn ghost" href="index.html#books">Read the manuals</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Voltage &amp; Wave Studio | <a href="mailto:patch@voltageandwave.co.uk">patch@voltageandwave.co.uk</a> | <a href="https://reverb.com/uk/shop/voltageandwave" target="_blank" rel="noopener">Reverb shop</a></span>
+    <span>© <span id="year">2026</span> Voltage &amp; Wave. All rights reserved.</span>
+  </div>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+document.getElementById('shareBtn').addEventListener('click', function() {
+  var btn = this;
+  var url = window.location.href;
+  if (navigator.share) {
+    navigator.share({ title: 'Dolores (dB) — Dolores Decibelios', url: url }).catch(function(){});
+  } else if (navigator.clipboard) {
+    navigator.clipboard.writeText(url).then(function() {
+      var orig = btn.textContent;
+      btn.textContent = 'Link copied to clipboard';
+      btn.style.borderColor = 'var(--amber)';
+      btn.style.color = 'var(--amber)';
+      setTimeout(function() {
+        btn.textContent = orig;
+        btn.style.borderColor = '';
+        btn.style.color = '';
+      }, 2200);
+    });
+  }
+});
+</script>
+</body>
+</html>
