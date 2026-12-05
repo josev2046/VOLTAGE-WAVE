@@ -6,7 +6,7 @@
 <title>Dolores (dB) — Dolores Decibelios | Voltage &amp; Wave</title>
 <meta name="description" content="Dolores (dB) by Dolores Decibelios. 1970s voltage-controlled synthesis meets Web Audio. Produced at Voltage &amp; Wave.">
 <link rel="canonical" href="https://voltageandwave.co.uk/dolores-db.html">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f59e0b' stroke-width='2.5'%3E%3Cpath d='M2 12h4v-7h6v14h6v-7h4'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f472b6' stroke-width='2.5'%3E%3Cpath d='M2 12h4v-7h6v14h6v-7h4'/%3E%3C/svg%3E">
 <meta property="og:type" content="music.album">
 <meta property="og:title" content="Dolores (dB) by Dolores Decibelios">
 <meta property="og:description" content="Stream and download Dolores (dB). North London artist Dolores Decibelios pairs vintage Korg synthesis and theremin with custom Web Audio instrumentation.">
@@ -47,40 +47,71 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
+  /* Dark Theme (Default) — Vinyl Label Pink Accent */
   --bg:#09090b;
   --panel:#18181b;
+  --panel-hover:#202024;
+  --nav-bg:rgba(9,9,11,.92);
   --line:#27272a;
   --line2:#3f3f46;
+  --heading:#ffffff;
   --text:#d4d4d8;
   --muted:#a1a1aa;
-  --amber:#f59e0b;
-  --amber2:#fbbf24;
-  --pink:#e879a9;
+  --accent:#f472b6;
+  --accent2:#f9a8d4;
+  --accent-ink:#09090b;
+  --accent-tint:rgba(244,114,182,.12);
+  --accent-border:rgba(244,114,182,.45);
+  --accent-glow:rgba(244,114,182,.4);
+  --grid-line:rgba(244,114,182,.06);
+  --sleeve-shadow:0 24px 48px rgba(0,0,0,.85);
   --sans:'Inter',system-ui,sans-serif;
   --mono:'JetBrains Mono',ui-monospace,monospace;
 }
+
+/* Light Theme (Paper / Sleeve Canvas) — Deeper Rose Pink for WCAG Contrast */
+[data-theme="light"]{
+  --bg:#f4f4f5;
+  --panel:#ffffff;
+  --panel-hover:#fafafa;
+  --nav-bg:rgba(244,244,245,.92);
+  --line:#e4e4e7;
+  --line2:#d4d4d8;
+  --heading:#18181b;
+  --text:#27272a;
+  --muted:#52525b;
+  --accent:#db2777;
+  --accent2:#be185d;
+  --accent-ink:#ffffff;
+  --accent-tint:rgba(219,39,119,.08);
+  --accent-border:rgba(219,39,119,.4);
+  --accent-glow:rgba(219,39,119,.25);
+  --grid-line:rgba(219,39,119,.06);
+  --sleeve-shadow:0 18px 36px rgba(24,24,27,.12);
+}
+
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:5rem}
-body{background:var(--bg);color:var(--text);font:400 1rem/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--text);font:400 1rem/1.65 var(--sans);-webkit-font-smoothing:antialiased;transition:background .25s,color .25s}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%;height:auto}
-:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
-::selection{background:var(--amber);color:var(--bg)}
-.skip{position:absolute;left:-999px;top:0;background:var(--amber);color:var(--bg);padding:.5rem 1rem;z-index:100;font-family:var(--mono)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+::selection{background:var(--accent);color:var(--accent-ink)}
+.skip{position:absolute;left:-999px;top:0;background:var(--accent);color:var(--accent-ink);padding:.5rem 1rem;z-index:100;font-family:var(--mono)}
 .skip:focus{left:0}
 .wrap{max-width:72rem;margin:0 auto;padding:0 1.25rem}
 .mono{font-family:var(--mono)}
-h1,h2,h3{color:#fff;line-height:1.1;letter-spacing:-.02em}
+h1,h2,h3{color:var(--heading);line-height:1.1;letter-spacing:-.02em}
 
 /* Nav */
-.nav{position:fixed;inset:0 0 auto;z-index:40;background:rgba(9,9,11,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{position:fixed;inset:0 0 auto;z-index:40;background:var(--nav-bg);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;justify-content:space-between;align-items:center;height:4rem}
-.brand{display:flex;align-items:center;gap:.75rem;font:700 .95rem var(--mono);letter-spacing:.15em;color:#fff}
-.brand svg{width:1.5rem;height:1.5rem;stroke:var(--amber);fill:none;stroke-width:2.5}
+.brand{display:flex;align-items:center;gap:.75rem;font:700 .95rem var(--mono);letter-spacing:.15em;color:var(--heading)}
+.brand svg{width:1.5rem;height:1.5rem;stroke:var(--accent);fill:none;stroke-width:2.5}
 .links{display:none;gap:2rem;font:.85rem var(--mono);color:var(--muted)}
-.links a:hover{color:var(--amber)}
+.links a:hover{color:var(--accent)}
 .menu{position:relative;font:.85rem var(--mono)}
-.menu summary{list-style:none;cursor:pointer;padding:.5rem .75rem;border:1px solid var(--line2);color:#fff}
+.menu summary{list-style:none;cursor:pointer;padding:.5rem .75rem;border:1px solid var(--line2);color:var(--heading)}
 .menu summary::-webkit-details-marker{display:none}
 .menu div{position:absolute;right:0;top:calc(100% + .5rem);width:14rem;background:var(--bg);border:1px solid var(--line);padding:1rem;display:flex;flex-direction:column;gap:.9rem}
 @media(min-width:768px){.links{display:flex}.menu{display:none}}
@@ -90,13 +121,25 @@ h1,h2,h3{color:#fff;line-height:1.1;letter-spacing:-.02em}
   padding:7.5rem 0 3.5rem;
   border-bottom:1px solid var(--line);
   background:
-    radial-gradient(circle at 28% 50%, rgba(232,121,169,.16), transparent 55%),
-    linear-gradient(to right,rgba(245,158,11,.05) 1px,transparent 1px),
-    linear-gradient(to bottom,rgba(245,158,11,.05) 1px,transparent 1px);
+    radial-gradient(circle at 28% 50%, var(--accent-tint), transparent 55%),
+    linear-gradient(to right,var(--grid-line) 1px,transparent 1px),
+    linear-gradient(to bottom,var(--grid-line) 1px,transparent 1px);
   background-size:auto, 40px 40px, 40px 40px;
 }
-.crumb{font:.75rem var(--mono);color:var(--muted);margin-bottom:2rem;display:flex;align-items:center;gap:.5rem}
-.crumb a:hover{color:var(--amber)}
+.top-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:2rem}
+.crumb{font:.75rem var(--mono);color:var(--muted);display:flex;align-items:center;gap:.5rem}
+.crumb a:hover{color:var(--accent)}
+
+.theme-toggle{
+  font:.75rem var(--mono);
+  background:var(--panel);
+  color:var(--heading);
+  border:1px solid var(--line2);
+  padding:.35rem .75rem;
+  cursor:pointer;
+  transition:border-color .2s,color .2s;
+}
+.theme-toggle:hover{border-color:var(--accent);color:var(--accent)}
 
 .hero-grid{display:grid;gap:2.5rem;align-items:center}
 @media(min-width:768px){.hero-grid{grid-template-columns:280px 1fr}}
@@ -110,71 +153,66 @@ h1,h2,h3{color:#fff;line-height:1.1;letter-spacing:-.02em}
   margin:0 auto;
   background:var(--panel);
   padding:.5rem;
-  border:1px solid rgba(245,158,11,.45);
-  box-shadow:0 24px 48px rgba(0,0,0,.85);
+  border:1px solid var(--accent-border);
+  box-shadow:var(--sleeve-shadow);
 }
-.sleeve img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block;
-}
-.sleeve::before,.sleeve::after{content:"";position:absolute;width:1rem;height:1rem;border:2px solid var(--amber)}
+.sleeve img{width:100%;height:100%;object-fit:cover;display:block}
+.sleeve::before,.sleeve::after{content:"";position:absolute;width:1rem;height:1rem;border:2px solid var(--accent)}
 .sleeve::before{top:-.45rem;left:-.45rem;border-right:0;border-bottom:0}
 .sleeve::after{bottom:-.45rem;right:-.45rem;border-left:0;border-top:0}
 
 .tags{display:flex;flex-wrap:wrap;gap:.5rem;font:.7rem var(--mono);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1rem}
 .tags span{border:1px solid var(--line2);color:var(--muted);padding:.2rem .5rem}
-.tags .hot{border-color:rgba(245,158,11,.4);background:rgba(245,158,11,.1);color:var(--amber)}
+.tags .hot{border-color:var(--accent-border);background:var(--accent-tint);color:var(--accent)}
 
 .release-hero h1{font-size:clamp(2.25rem,5vw,3.5rem);font-weight:800;margin-bottom:.35rem}
 .artist{font:400 1.25rem var(--sans);color:var(--muted);margin-bottom:1.5rem}
-.artist strong{color:#fff;font-weight:600}
+.artist strong{color:var(--heading);font-weight:600}
 
 .hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.75rem 1.25rem;background:var(--amber);color:var(--bg);font:700 .8rem var(--mono);transition:background .2s,box-shadow .2s;cursor:pointer;border:0}
-.btn:hover{background:var(--amber2);box-shadow:0 0 16px rgba(245,158,11,.4)}
-.btn.ghost{background:rgba(24,24,27,.8);color:#fff;border:1px solid var(--line2);font-weight:400}
-.btn.ghost:hover{border-color:var(--amber);box-shadow:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.75rem 1.25rem;background:var(--accent);color:var(--accent-ink);font:700 .8rem var(--mono);transition:background .2s,box-shadow .2s;cursor:pointer;border:0}
+.btn:hover{background:var(--accent2);box-shadow:0 0 16px var(--accent-glow)}
+.btn.ghost{background:var(--panel);color:var(--heading);border:1px solid var(--line2);font-weight:400}
+.btn.ghost:hover{border-color:var(--accent);box-shadow:none}
 
 /* Main Promo Layout */
 .promo-body{padding:4rem 0 5rem;border-bottom:1px solid var(--line)}
 .promo-grid{display:grid;gap:3rem;align-items:start}
 @media(min-width:900px){.promo-grid{grid-template-columns:16rem 1fr;gap:4rem}}
 
-/* Left Column: Streaming Links & Credits */
-.sidebar-label{font:700 .75rem var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--amber);margin-bottom:1rem}
+/* Left Column */
+.sidebar-label{font:700 .75rem var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--accent);margin-bottom:1rem}
 .dsp-list{display:flex;flex-direction:column;gap:.6rem;margin-bottom:1.5rem}
 .dsp-btn{
   display:flex;align-items:center;justify-content:space-between;
   padding:.7rem 1rem;
   background:var(--panel);
   border:1px solid var(--line2);
-  color:#fff;
+  color:var(--heading);
   font:400 .85rem var(--mono);
   transition:border-color .2s,background .2s,transform .15s;
 }
-.dsp-btn:hover{border-color:var(--amber);background:#202024;transform:translateX(3px)}
+.dsp-btn:hover{border-color:var(--accent);background:var(--panel-hover);transform:translateX(3px)}
 .dsp-btn span.left{display:flex;align-items:center;gap:.75rem}
 .dsp-btn svg{width:1.1rem;height:1.1rem;fill:currentColor;color:var(--muted);flex-shrink:0}
-.dsp-btn:hover svg{color:var(--amber)}
+.dsp-btn:hover svg{color:var(--accent)}
 .dsp-btn .arrow{color:var(--muted);font-size:.8rem}
-.dsp-btn:hover .arrow{color:var(--amber)}
+.dsp-btn:hover .arrow{color:var(--accent)}
 
 .buy-btn{
   display:flex;align-items:center;justify-content:center;gap:.6rem;
   width:100%;padding:.85rem 1rem;
-  background:var(--amber);color:var(--bg);
+  background:var(--accent);color:var(--accent-ink);
   font:700 .85rem var(--mono);
   margin-bottom:2rem;
   transition:background .2s,box-shadow .2s;
 }
-.buy-btn:hover{background:var(--amber2);box-shadow:0 0 16px rgba(245,158,11,.35)}
+.buy-btn:hover{background:var(--accent2);box-shadow:0 0 16px var(--accent-glow)}
 
 .release-notes{border-top:1px solid var(--line);padding-top:1.5rem;font-size:.85rem;color:var(--muted)}
 .release-notes p{margin-bottom:1rem}
 .credits{font:.75rem var(--mono);color:var(--muted);display:flex;flex-direction:column;gap:.35rem;margin-top:1.25rem}
-.credits strong{color:#fff;font-weight:600}
+.credits strong{color:var(--heading);font-weight:600}
 
 .socials{display:flex;gap:.6rem;margin-top:1.5rem}
 .socials a{
@@ -182,10 +220,10 @@ h1,h2,h3{color:#fff;line-height:1.1;letter-spacing:-.02em}
   border:1px solid var(--line2);background:var(--panel);color:var(--muted);
   transition:border-color .2s,color .2s;
 }
-.socials a:hover{border-color:var(--amber);color:var(--amber)}
+.socials a:hover{border-color:var(--accent);color:var(--accent)}
 .socials svg{width:1rem;height:1rem;fill:currentColor}
 
-/* Right Column: Tracklist & Embedded Player */
+/* Right Column */
 .tracklist-header{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:.75rem;margin-bottom:.5rem}
 .tracklist-header h2{font-size:1.25rem;font-weight:700}
 .tracklist-header span{font:.75rem var(--mono);color:var(--muted)}
@@ -197,28 +235,27 @@ h1,h2,h3{color:#fff;line-height:1.1;letter-spacing:-.02em}
   border-bottom:1px solid var(--line);
   transition:background .15s;
 }
-.track:hover{background:rgba(24,24,27,.85)}
-.track-num{font:.8rem var(--mono);color:var(--amber)}
-.track-title{font-weight:600;color:#fff;display:block;line-height:1.3}
+.track:hover{background:var(--panel)}
+.track-num{font:.8rem var(--mono);color:var(--accent)}
+.track-title{font-weight:600;color:var(--heading);display:block;line-height:1.3}
 .track-sub{font:.75rem var(--mono);color:var(--muted)}
 .track-time{font:.85rem var(--mono);color:var(--muted)}
 
 .embed-box{background:var(--panel);border:1px solid var(--line);padding:1.25rem}
-.embed-box p{font:.75rem var(--mono);color:var(--amber);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.75rem}
+.embed-box p{font:.75rem var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.75rem}
 .embed-box iframe{display:block;border:0;width:100%;height:340px}
 
-/* Studio Production Callout */
 .hardware-note{
   margin-top:2rem;padding:1.5rem;
-  background:rgba(24,24,27,.5);border:1px solid var(--line);
+  background:var(--panel);border:1px solid var(--line);
   display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;
 }
 .hardware-note p{font-size:.9rem;color:var(--muted);max-width:34rem}
-.hardware-note strong{color:#fff}
+.hardware-note strong{color:var(--heading)}
 
 footer{padding:2.5rem 0;font:.75rem var(--mono);color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
-footer a:hover{color:var(--amber)}
+footer a:hover{color:var(--accent)}
 </style>
 </head>
 <body>
@@ -230,7 +267,7 @@ footer a:hover{color:var(--amber)}
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h4v-7h6v14h6v-7h4"/></svg>VOLTAGE &amp; WAVE
     </a>
     <nav class="links" aria-label="Main">
-      <a href="index.html#releases" style="color:var(--amber)">RELEASES</a>
+      <a href="index.html#releases" style="color:var(--accent)">RELEASES</a>
       <a href="index.html#books">BOOKS</a>
       <a href="index.html#studio">STUDIO</a>
       <a href="index.html#about">ABOUT</a>
@@ -253,13 +290,18 @@ footer a:hover{color:var(--amber)}
   <!-- TOP SLEEVE HERO -->
   <section class="release-hero">
     <div class="wrap">
-      <nav class="crumb" aria-label="Breadcrumb">
-        <a href="index.html">VOLTAGE &amp; WAVE</a>
-        <span>/</span>
-        <a href="index.html#releases">RELEASES</a>
-        <span>/</span>
-        <span style="color:var(--amber)">DOLORES (dB)</span>
-      </nav>
+      <div class="top-bar">
+        <nav class="crumb" aria-label="Breadcrumb">
+          <a href="index.html">VOLTAGE &amp; WAVE</a>
+          <span>/</span>
+          <a href="index.html#releases">RELEASES</a>
+          <span>/</span>
+          <span style="color:var(--accent)">DOLORES (dB)</span>
+        </nav>
+        <button class="theme-toggle" type="button" id="themeBtn" aria-label="Switch colour theme">
+          THEME: BLACK
+        </button>
+      </div>
 
       <div class="hero-grid">
         <div class="sleeve">
@@ -351,7 +393,7 @@ footer a:hover{color:var(--amber)}
 
           <div class="release-notes">
             <p>One to dance to. North London artist Dolores Decibelios pairs 1970s voltage-controlled synthesis and a theremin with custom Web Audio API instrumentation.</p>
-            <p>Recorded and mixed at Voltage &amp; Wave Studio, London.</p>
+            <p>Recorded and mixed through vintage Korg hardware at Voltage &amp; Wave Studio, London.</p>
             <div class="credits">
               <span><strong>Released:</strong> 2026</span>
               <span><strong>Label / Studio:</strong> Voltage &amp; Wave</span>
@@ -432,7 +474,7 @@ footer a:hover{color:var(--amber)}
 
           <div class="embed-box">
             <p>Stream preview via Bandcamp</p>
-            <iframe title="Dolores (dB) by Dolores Decibelios" loading="lazy" src="https://bandcamp.com/EmbeddedPlayer/album=1011005189/size=large/bgcol=18181b/linkcol=f59e0b/artwork=none/transparent=true/"></iframe>
+            <iframe id="bcFrame" title="Dolores (dB) by Dolores Decibelios" loading="lazy" src="https://bandcamp.com/EmbeddedPlayer/album=1011005189/size=large/bgcol=18181b/linkcol=f472b6/artwork=none/transparent=true/"></iframe>
           </div>
 
           <div class="hardware-note">
@@ -456,6 +498,26 @@ footer a:hover{color:var(--amber)}
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
 
+// Theme Switcher (Black vs White) + updates Bandcamp embed palette
+(function() {
+  var root = document.documentElement;
+  var btn = document.getElementById('themeBtn');
+  var frame = document.getElementById('bcFrame');
+
+  btn.addEventListener('click', function() {
+    var isLight = root.getAttribute('data-theme') === 'light';
+    if (isLight) {
+      root.removeAttribute('data-theme');
+      btn.textContent = 'THEME: BLACK';
+      frame.src = 'https://bandcamp.com/EmbeddedPlayer/album=1011005189/size=large/bgcol=18181b/linkcol=f472b6/artwork=none/transparent=true/';
+    } else {
+      root.setAttribute('data-theme', 'light');
+      btn.textContent = 'THEME: WHITE';
+      frame.src = 'https://bandcamp.com/EmbeddedPlayer/album=1011005189/size=large/bgcol=ffffff/linkcol=db2777/artwork=none/transparent=true/';
+    }
+  });
+})();
+
 document.getElementById('shareBtn').addEventListener('click', function() {
   var btn = this;
   var url = window.location.href;
@@ -465,8 +527,8 @@ document.getElementById('shareBtn').addEventListener('click', function() {
     navigator.clipboard.writeText(url).then(function() {
       var orig = btn.textContent;
       btn.textContent = 'Link copied to clipboard';
-      btn.style.borderColor = 'var(--amber)';
-      btn.style.color = 'var(--amber)';
+      btn.style.borderColor = 'var(--accent)';
+      btn.style.color = 'var(--accent)';
       setTimeout(function() {
         btn.textContent = orig;
         btn.style.borderColor = '';
