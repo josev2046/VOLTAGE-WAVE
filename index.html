@@ -37,7 +37,7 @@ a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%;height:auto}
 :focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 ::selection{background:var(--amber);color:var(--bg)}
-.skip{position:absolute;left:-999px;top:0;background:var(--amber);color:var(--bg);padding:.5rem 1rem;z-index:100;font-family:var(--mono)}
+.skip{position:absolute;left:-999px;top:0;background:var(--bg);color:var(--amber);padding:.5rem 1rem;z-index:100;font-family:var(--mono)}
 .skip:focus{left:0}
 .wrap{max-width:72rem;margin:0 auto;padding:0 1.25rem}
 section{padding:5rem 0;border-bottom:1px solid var(--line)}
@@ -60,24 +60,29 @@ h3{font-size:1.25rem;font-weight:700;margin-bottom:.5rem}
 .btn.ghost{background:transparent;color:#fff;border:1px solid var(--line2);font-weight:400}
 .btn.ghost:hover{border-color:var(--amber);box-shadow:none}
 /* nav */
-.nav{position:fixed;inset:0 0 auto;z-index:40;background:rgba(9,9,11,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{position:fixed;inset:0 0 auto;z-index:40;background:rgba(245,158,11,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(9,9,11,.15)}
 .nav .wrap{display:flex;justify-content:space-between;align-items:center;height:4rem}
-.brand{display:flex;align-items:center;gap:.75rem;font:700 .95rem var(--mono);letter-spacing:.15em;color:#fff}
-.brand svg{width:1.5rem;height:1.5rem;stroke:var(--amber);fill:none;stroke-width:2.5}
-.links{display:none;gap:2rem;font:.85rem var(--mono);color:var(--muted)}
-.links a:hover{color:var(--amber)}
+.brand{display:flex;align-items:center;gap:.75rem;font:700 .95rem var(--mono);letter-spacing:.15em;color:var(--bg)}
+.brand svg{width:1.5rem;height:1.5rem;stroke:var(--bg);fill:none;stroke-width:2.5}
+.links{display:none;gap:2rem;font:.85rem var(--mono);font-weight:700;color:rgba(9,9,11,.75)}
+.links a:hover{color:var(--bg)}
+.links a.nav-cta{color:var(--bg);text-decoration:underline;text-underline-offset:4px}
 .menu{position:relative;font:.85rem var(--mono)}
-.menu summary{list-style:none;cursor:pointer;padding:.5rem .75rem;border:1px solid var(--line2);color:#fff}
+.menu summary{list-style:none;cursor:pointer;padding:.5rem .75rem;border:1px solid var(--bg);color:var(--bg);font-weight:700}
 .menu summary::-webkit-details-marker{display:none}
-.menu div{position:absolute;right:0;top:calc(100% + .5rem);width:14rem;background:var(--bg);border:1px solid var(--line);padding:1rem;display:flex;flex-direction:column;gap:.9rem}
+.menu div{position:absolute;right:0;top:calc(100% + .5rem);width:14rem;background:var(--amber);border:1px solid var(--bg);padding:1rem;display:flex;flex-direction:column;gap:.9rem;color:var(--bg);font-weight:700}
 @media(min-width:768px){.links{display:flex}.menu{display:none}}
 /* hero */
-.hero{padding:9rem 0 5rem;position:relative;overflow:hidden;background:
-linear-gradient(to right,rgba(245,158,11,.06) 1px,transparent 1px),linear-gradient(to bottom,rgba(245,158,11,.06) 1px,transparent 1px);background-size:40px 40px;animation:pan 4s linear infinite}
+.hero{padding:9rem 0 5rem;position:relative;overflow:hidden;background-color:var(--amber);background-image:
+linear-gradient(to right,rgba(9,9,11,.08) 1px,transparent 1px),linear-gradient(to bottom,rgba(9,9,11,.08) 1px,transparent 1px);background-size:40px 40px;animation:pan 4s linear infinite;border-bottom-color:rgba(9,9,11,.2)}
 @keyframes pan{to{background-position:40px 40px}}
-.hero h1{font-size:clamp(2.5rem,7vw,4.5rem);font-weight:800;text-transform:uppercase;margin-bottom:1.5rem}
-.hero h1 span{display:block;color:var(--amber);text-shadow:0 0 12px rgba(245,158,11,.45)}
-.hero p{font-size:1.2rem;font-weight:300;color:var(--muted);max-width:38rem;margin-bottom:2.5rem}
+.hero h1{font-size:clamp(2.5rem,7vw,4.5rem);font-weight:800;text-transform:uppercase;margin-bottom:1.5rem;color:var(--bg)}
+.hero h1 span{display:block;color:#000;text-shadow:none}
+.hero p{font-size:1.2rem;font-weight:400;color:rgba(9,9,11,.85);max-width:38rem;margin-bottom:2.5rem}
+.hero .btn{background:var(--bg);color:var(--amber)}
+.hero .btn:hover{background:#18181b;box-shadow:0 6px 20px rgba(9,9,11,.25)}
+.hero .btn.ghost{background:transparent;color:var(--bg);border:1px solid var(--bg);font-weight:700}
+.hero .btn.ghost:hover{background:rgba(9,9,11,.08);border-color:var(--bg);box-shadow:none}
 /* feature rows */
 .feature{display:grid;gap:2.5rem;align-items:center}
 @media(min-width:1024px){.feature{grid-template-columns:5fr 7fr}.feature.cover{grid-template-columns:3fr 9fr}}
@@ -142,7 +147,7 @@ footer a:hover{color:var(--amber)}
     </a>
     <nav class="links" aria-label="Main">
       <a href="#releases">RELEASES</a><a href="#books">BOOKS</a><a href="#studio">STUDIO</a><a href="#about">ABOUT</a>
-      <a href="#contact" style="color:var(--amber)">CONTACT</a>
+      <a href="#contact" class="nav-cta">CONTACT</a>
     </nav>
     <details class="menu">
       <summary>MENU</summary>
@@ -155,7 +160,7 @@ footer a:hover{color:var(--amber)}
 <section class="hero" id="top">
   <div class="wrap">
     <h1>Authentic analogue <span>hardware processing</span></h1>
-    <p>Bring 1978 analogue warmth, grit and unquantised sequencing to your digital tracks. No plugins. No presets. Just voltage.</p>
+    <p>Bring 1978 analogue warmth, grit and unquantised sequencing to your digital tracks. No plugins. No presets. Just pure voltage.</p>
     <div class="btns">
       <a class="btn" href="#releases">Hear the latest release</a>
       <a class="btn ghost" href="#books">Read the manuals</a>
