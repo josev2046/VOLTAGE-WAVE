@@ -6,7 +6,7 @@
 <title>Dolores (dB) — Dolores Decibelios | Voltage &amp; Wave</title>
 <meta name="description" content="Dolores (dB) by Dolores Decibelios. 1970s voltage-controlled synthesis meets Web Audio. Produced at Voltage &amp; Wave.">
 <link rel="canonical" href="https://voltageandwave.co.uk/dolores-db.html">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23db2777' stroke-width='2.5'%3E%3Cpath d='M2 12h4v-7h6v14h6v-7h4'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 24'%3E%3Crect x='0' y='0' width='18' height='24' fill='%23db2777'/%3E%3Cpath d='M4 5.5L9 18.5L14 5.5' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='square'/%3E%3Crect x='18' y='1' width='19' height='22' fill='%23ffffff' stroke='%23db2777' stroke-width='2'/%3E%3Cpath d='M21 12c1.5-5.5 3.2-5.5 4.7 0s3.2 5.5 4.7 0 2.6-4.5 2.6-4.5' fill='none' stroke='%23db2777' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta property="og:type" content="music.album">
 <meta property="og:title" content="Dolores (dB) by Dolores Decibelios">
 <meta property="og:description" content="Stream and download Dolores (dB) on Bandcamp. North London artist Dolores Decibelios pairs vintage Korg synthesis and theremin with custom Web Audio instrumentation.">
@@ -89,8 +89,8 @@ h1,h2,h3{color:var(--heading);line-height:1.1;letter-spacing:-.02em}
 /* Nav */
 .nav{position:fixed;inset:0 0 auto;z-index:40;background:var(--nav-bg);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;justify-content:space-between;align-items:center;height:4rem}
-.brand{display:flex;align-items:center;gap:.75rem;font:700 .95rem var(--mono);letter-spacing:.15em;color:var(--heading)}
-.brand svg{width:1.5rem;height:1.5rem;stroke:var(--accent);fill:none;stroke-width:2.5}
+.brand{display:flex;align-items:center;gap:.85rem;font:700 .95rem var(--mono);letter-spacing:.15em;color:var(--heading)}
+.brand svg{height:1.65rem;width:auto;display:block;flex-shrink:0}
 .links{display:none;gap:2rem;font:.85rem var(--mono);color:var(--muted)}
 .links a:hover{color:var(--accent)}
 .menu{position:relative;font:.85rem var(--mono)}
@@ -230,7 +230,12 @@ footer a:hover{color:var(--accent)}
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="index.html" aria-label="Voltage &amp; Wave home">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h4v-7h6v14h6v-7h4"/></svg>VOLTAGE &amp; WAVE
+      <svg viewBox="0 0 38 24" aria-hidden="true">
+        <rect x="0" y="0" width="18" height="24" fill="var(--accent)"/>
+        <path d="M4 5.5L9 18.5L14 5.5" fill="none" stroke="var(--accent-ink)" stroke-width="2.4" stroke-linecap="square"/>
+        <rect x="18" y="1" width="19" height="22" fill="none" stroke="var(--accent)" stroke-width="2"/>
+        <path d="M21 12c1.5-5.5 3.2-5.5 4.7 0s3.2 5.5 4.7 0 2.6-4.5 2.6-4.5" fill="none" stroke="var(--accent)" stroke-width="2.3" stroke-linecap="round"/>
+      </svg>VOLTAGE &amp; WAVE
     </a>
     <nav class="links" aria-label="Main">
       <a href="index.html#releases" style="color:var(--accent);font-weight:700">RELEASES</a>
