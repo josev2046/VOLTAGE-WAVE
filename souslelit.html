@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sous le lit — Dolores Decibelios | Voltage &amp; Wave</title>
+<meta name="description" content="Sous le lit / Pris dans les flammes by Dolores Decibelios. A two-track dispatch to kick start 2027, recorded and mixed at Voltage &amp; Wave Studio, London.">
+<link rel="canonical" href="https://voltageandwave.co.uk/sous-le-lit.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 24'%3E%3Crect x='0' y='0' width='18' height='24' fill='%23d93848'/%3E%3Cpath d='M4 5.5L9 18.5L14 5.5' fill='none' stroke='%23f7f2e7' stroke-width='2.6' stroke-linecap='square'/%3E%3Crect x='18' y='1' width='19' height='22' fill='%23f7f2e7' stroke='%23d93848' stroke-width='2'/%3E%3Cpath d='M21 12c1.5-5.5 3.2-5.5 4.7 0s3.2 5.5 4.7 0 2.6-4.5 2.6-4.5' fill='none' stroke='%23d93848' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="music.album">
+<meta property="og:title" content="Sous le lit by Dolores Decibelios">
+<meta property="og:description" content="A two-track dispatch to kick start 2027, recorded and mixed at Voltage &amp; Wave Studio, London.">
+<meta property="og:image" content="Sous le lit.jpeg">
+<meta property="og:url" content="https://voltageandwave.co.uk/sous-le-lit.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="Sous le lit.jpeg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MusicAlbum",
+  "albumReleaseType": "https://schema.org/SingleRelease",
+  "name": "Sous le lit",
+  "image": "Sous le lit.jpeg",
+  "byArtist": {
+    "@type": "MusicGroup",
+    "name": "Dolores Decibelios"
+  },
+  "producer": {
+    "@type": "Organization",
+    "name": "Voltage & Wave",
+    "url": "https://voltageandwave.co.uk/"
+  },
+  "datePublished": "2027",
+  "numTracks": 2,
+  "url": "https://voltageandwave.co.uk/sous-le-lit.html",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://doloresdecibel.bandcamp.com/track/sous-le-lit-2",
+    "availability": "https://schema.org/InStock"
+  },
+  "track": [
+    {"@type": "MusicRecording", "name": "Pris dans les flammes", "duration": "PT2M02S"},
+    {"@type": "MusicRecording", "name": "Sous le lit", "duration": "PT3M03S"}
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#efe6d5 !important;
+  --panel:#f7f2e7 !important;
+  --panel-hover:#fcf9f2 !important;
+  --nav-bg:rgba(239,230,213,.94) !important;
+  --line:#dcd0bc !important;
+  --line2:#c7b79e !important;
+  --heading:#1c1917 !important;
+  --text:#292524 !important;
+  --muted:#57534e !important;
+  --accent:#d93848 !important;
+  --accent2:#b82837 !important;
+  --accent-ink:#f7f2e7 !important;
+  --accent-tint:rgba(217,56,72,.09) !important;
+  --accent-amber:rgba(232,184,56,.22) !important;
+  --accent-border:rgba(217,56,72,.45) !important;
+  --accent-glow:rgba(217,56,72,.22) !important;
+  --grid-line:rgba(28,25,23,.055) !important;
+  --sleeve-shadow:0 18px 36px rgba(28,25,23,.15) !important;
+  --sans:'Inter',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{background:var(--bg);color:var(--text);font:400 1rem/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+::selection{background:var(--accent);color:var(--accent-ink)}
+.skip{position:absolute;left:-999px;top:0;background:var(--accent);color:var(--accent-ink);padding:.5rem 1rem;z-index:100;font-family:var(--mono)}
+.skip:focus{left:0}
+.wrap{max-width:72rem;margin:0 auto;padding:0 1.25rem}
+.mono{font-family:var(--mono)}
+h1,h2,h3{color:var(--heading);line-height:1.1;letter-spacing:-.02em}
+
+/* Nav */
+.nav{position:fixed;inset:0 0 auto;z-index:40;background:var(--nav-bg);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;height:4rem}
+.brand{display:flex;align-items:center;gap:.85rem;font:700 .95rem var(--mono);letter-spacing:.15em;color:var(--heading)}
+.brand svg{height:1.65rem;width:auto;display:block;flex-shrink:0}
+.links{display:none;gap:2rem;font:.85rem var(--mono);color:var(--muted)}
+.links a:hover{color:var(--accent)}
+.menu{position:relative;font:.85rem var(--mono)}
+.menu summary{list-style:none;cursor:pointer;padding:.5rem .75rem;border:1px solid var(--line2);color:var(--heading)}
+.menu summary::-webkit-details-marker{display:none}
+.menu div{position:absolute;right:0;top:calc(100% + .5rem);width:14rem;background:var(--panel);border:1px solid var(--line);padding:1rem;display:flex;flex-direction:column;gap:.9rem;box-shadow:0 12px 24px rgba(28,25,23,.12)}
+@media(min-width:768px){.links{display:flex}.menu{display:none}}
+
+/* Release Banner */
+.release-hero{
+  padding:7.5rem 0 3.5rem;
+  border-bottom:1px solid var(--line);
+  background:
+    radial-gradient(circle at 24% 52%, var(--accent-amber), transparent 46%),
+    radial-gradient(circle at 32% 48%, var(--accent-tint), transparent 58%),
+    linear-gradient(to right,var(--grid-line) 1px,transparent 1px),
+    linear-gradient(to bottom,var(--grid-line) 1px,transparent 1px);
+  background-size:auto, auto, 40px 40px, 40px 40px;
+}
+.crumb{font:.75rem var(--mono);color:var(--muted);margin-bottom:2rem;display:flex;align-items:center;gap:.5rem}
+.crumb a:hover{color:var(--accent)}
+
+.hero-grid{display:grid;gap:2.5rem;align-items:center}
+@media(min-width:768px){.hero-grid{grid-template-columns:280px 1fr}}
+
+/* Vinyl Sleeve Frame */
+.sleeve{
+  position:relative;
+  aspect-ratio:1/1;
+  max-width:280px;
+  width:100%;
+  margin:0 auto;
+  background:var(--panel);
+  padding:.5rem;
+  border:1px solid var(--accent-border);
+  box-shadow:var(--sleeve-shadow);
+}
+.sleeve img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.sleeve img.is-hidden{
+  display:none;
+}
+.sleeve::before,.sleeve::after{content:"";position:absolute;width:1rem;height:1rem;border:2px solid var(--accent)}
+.sleeve::before{top:-.45rem;left:-.45rem;border-right:0;border-bottom:0}
+.sleeve::after{bottom:-.45rem;right:-.45rem;border-left:0;border-top:0}
+
+.side-switch{
+  display:flex;
+  justify-content:center;
+  gap:.4rem;
+  margin-top:.75rem;
+}
+.side-switch button{
+  font:700 .65rem var(--mono);
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  padding:.3rem .7rem;
+  border:1px solid var(--line2);
+  background:var(--panel);
+  color:var(--muted);
+  cursor:pointer;
+  transition:all .15s ease;
+}
+.side-switch button:hover{border-color:var(--accent);color:var(--accent)}
+.side-switch button.active{background:var(--heading);border-color:var(--heading);color:var(--accent-ink)}
+
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;font:.7rem var(--mono);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1rem}
+.tags span{border:1px solid var(--line2);background:var(--panel);color:var(--muted);padding:.2rem .5rem}
+.tags .hot{border-color:var(--accent-border);background:var(--accent-tint);color:var(--accent);font-weight:700}
+
+.release-hero h1{font-size:clamp(2.25rem,5vw,3.5rem);font-weight:800;margin-bottom:.35rem}
+.artist{font:400 1.25rem var(--sans);color:var(--muted);margin-bottom:1.5rem}
+.artist strong{color:var(--heading);font-weight:600}
+
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.75rem 1.25rem;background:var(--accent);color:var(--accent-ink);font:700 .8rem var(--mono);transition:background .2s,box-shadow .2s;cursor:pointer;border:0}
+.btn:hover{background:var(--accent2);box-shadow:0 4px 16px var(--accent-glow)}
+.btn.ghost{background:var(--panel);color:var(--heading);border:1px solid var(--line2);font-weight:400}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent);box-shadow:none}
+
+/* Main Promo Layout */
+.promo-body{padding:4rem 0 5rem;border-bottom:1px solid var(--line)}
+.promo-grid{display:grid;gap:3rem;align-items:start}
+@media(min-width:900px){.promo-grid{grid-template-columns:16rem 1fr;gap:4rem}}
+
+/* Left Column */
+.sidebar-label{font:700 .75rem var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--accent);margin-bottom:1rem}
+
+.buy-btn{
+  display:flex;align-items:center;justify-content:space-between;
+  width:100%;padding:.85rem 1rem;
+  background:var(--accent);color:var(--accent-ink);
+  font:700 .85rem var(--mono);
+  margin-bottom:.75rem;
+  transition:background .2s,box-shadow .2s;
+}
+.buy-btn:hover{background:var(--accent2);box-shadow:0 4px 16px var(--accent-glow)}
+.buy-btn span.left{display:flex;align-items:center;gap:.65rem}
+.buy-btn svg{width:1.1rem;height:1.1rem;fill:currentColor;flex-shrink:0}
+
+.dist-note{
+  font:.75rem var(--mono);
+  color:var(--muted);
+  background:var(--panel);
+  border:1px solid var(--line);
+  padding:.65rem .85rem;
+  margin-bottom:.75rem;
+}
+
+.follow-box{
+  background:var(--panel);
+  border:1px solid var(--line);
+  padding:.65rem .85rem .45rem;
+  margin-bottom:1.75rem;
+}
+.follow-box-label{
+  display:block;
+  font:700 .65rem var(--mono);
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  color:var(--muted);
+  margin-bottom:.35rem;
+}
+.follow-box iframe{
+  display:block;
+  border:0;
+  width:100%;
+  height:50px;
+}
+
+.release-notes{border-top:1px solid var(--line);padding-top:1.5rem;font-size:.85rem;color:var(--muted)}
+.release-notes p{margin-bottom:1rem}
+.credits{font:.75rem var(--mono);color:var(--muted);display:flex;flex-direction:column;gap:.35rem;margin-top:1.25rem}
+.credits strong{color:var(--heading);font-weight:600}
+
+.socials{display:flex;gap:.6rem;margin-top:1.5rem}
+.socials a{
+  width:2.25rem;height:2.25rem;display:grid;place-items:center;
+  border:1px solid var(--line2);background:var(--panel);color:var(--muted);
+  transition:border-color .2s,color .2s;
+}
+.socials a:hover{border-color:var(--accent);color:var(--accent)}
+.socials svg{width:1rem;height:1rem;fill:currentColor}
+
+/* Right Column: A/B Tracklist & Single Stream */
+.tracklist-header{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:.75rem;margin-bottom:.5rem}
+.tracklist-header h2{font-size:1.25rem;font-weight:700}
+.tracklist-header span{font:.75rem var(--mono);color:var(--muted)}
+
+.tracks{list-style:none;padding:0;margin:0 0 2.5rem}
+.track{
+  display:grid;grid-template-columns:2.5rem 1fr auto;gap:1rem;align-items:center;
+  padding:1rem .75rem;
+  border-bottom:1px solid var(--line);
+  transition:background .15s;
+  cursor:pointer;
+}
+.track:hover, .track.active{background:var(--panel)}
+.track-num{font:.8rem var(--mono);font-weight:700;color:var(--accent)}
+.track-title{font-weight:600;color:var(--heading);display:block;line-height:1.3}
+.track-sub{font:.75rem var(--mono);color:var(--muted)}
+.track-time{font:.85rem var(--mono);color:var(--muted);text-align:right}
+.status-pill{
+  display:inline-block;
+  font:.65rem var(--mono);
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  padding:.15rem .45rem;
+  border:1px solid var(--line2);
+  background:var(--bg);
+  color:var(--muted);
+  margin-left:.45rem;
+  vertical-align:middle;
+}
+.status-pill.live{
+  border-color:var(--accent-border);
+  background:var(--accent-tint);
+  color:var(--accent);
+  font-weight:700;
+}
+
+.player-stage{
+  display:grid;
+  gap:2rem;
+  align-items:center;
+  background:var(--panel);
+  border:1px solid var(--line);
+  padding:1.5rem;
+}
+@media(min-width:720px){
+  .player-stage{grid-template-columns:350px 1fr}
+}
+
+.bandcamp-slot{
+  width:100%;
+  max-width:350px;
+  margin:0 auto;
+}
+.bandcamp-slot iframe{
+  display:block;
+  border:0;
+  width:100%;
+  height:442px;
+}
+
+.sides-preview{
+  display:grid;
+  gap:1.25rem;
+}
+.side-card{
+  background:var(--bg);
+  border:1px solid var(--line);
+  padding:.85rem;
+  display:grid;
+  grid-template-columns:96px 1fr;
+  gap:1rem;
+  align-items:center;
+  cursor:pointer;
+  transition:border-color .15s ease;
+}
+.side-card:hover, .side-card.active{
+  border-color:var(--accent);
+}
+.side-card img{
+  width:96px;
+  height:96px;
+  object-fit:cover;
+  background:var(--panel);
+  border:1px solid var(--line2);
+}
+.side-card strong{
+  display:block;
+  font:700 .8rem var(--mono);
+  color:var(--heading);
+  margin-bottom:.2rem;
+}
+.side-card span{
+  display:block;
+  font:.75rem var(--mono);
+  color:var(--muted);
+}
+.side-card .side-status{
+  margin-top:.25rem;
+  font-size:.68rem;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+}
+.side-card .side-status.live{
+  color:var(--accent);
+  font-weight:700;
+}
+
+.hardware-note{
+  margin-top:2rem;padding:1.5rem;
+  background:var(--panel);border:1px solid var(--line);
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;
+}
+.hardware-note p{font-size:.9rem;color:var(--muted);max-width:34rem}
+.hardware-note strong{color:var(--heading)}
+
+footer{padding:2.5rem 0;font:.75rem var(--mono);color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
+footer a:hover{color:var(--accent)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Voltage &amp; Wave home">
+      <svg viewBox="0 0 38 24" aria-hidden="true">
+        <rect x="0" y="0" width="18" height="24" fill="var(--accent)"/>
+        <path d="M4 5.5L9 18.5L14 5.5" fill="none" stroke="var(--accent-ink)" stroke-width="2.4" stroke-linecap="square"/>
+        <rect x="18" y="1" width="19" height="22" fill="none" stroke="var(--accent)" stroke-width="2"/>
+        <path d="M21 12c1.5-5.5 3.2-5.5 4.7 0s3.2 5.5 4.7 0 2.6-4.5 2.6-4.5" fill="none" stroke="var(--accent)" stroke-width="2.3" stroke-linecap="round"/>
+      </svg>VOLTAGE &amp; WAVE
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="index.html#releases" style="color:var(--accent);font-weight:700">RELEASES</a>
+      <a href="index.html#books">BOOKS</a>
+      <a href="index.html#studio">STUDIO</a>
+      <a href="index.html#about">ABOUT</a>
+      <a href="index.html#contact">CONTACT</a>
+    </nav>
+    <details class="menu">
+      <summary>MENU</summary>
+      <div>
+        <a href="index.html#releases">RELEASES</a>
+        <a href="index.html#books">BOOKS</a>
+        <a href="index.html#studio">STUDIO</a>
+        <a href="index.html#about">ABOUT</a>
+        <a href="index.html#contact">CONTACT</a>
+      </div>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+  <!-- TOP SLEEVE HERO -->
+  <section class="release-hero">
+    <div class="wrap">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <a href="index.html">VOLTAGE &amp; WAVE</a>
+        <span>/</span>
+        <a href="index.html#releases">RELEASES</a>
+        <span>/</span>
+        <span style="color:var(--accent);font-weight:700">SOUS LE LIT</span>
+      </nav>
+
+      <div class="hero-grid">
+        <div>
+          <div class="sleeve">
+            <img id="sleeveImgA" class="is-hidden" src="Pris dans les flammes.jpg" width="700" height="700" alt="Side A — Pris dans les flammes sleeve artwork">
+            <img id="sleeveImgB" src="Sous le lit.jpeg" width="700" height="700" alt="Side B — Sous le lit sleeve artwork">
+          </div>
+          <div class="side-switch" role="group" aria-label="Select single side artwork">
+            <button type="button" id="btnSideA">Side A</button>
+            <button type="button" id="btnSideB" class="active">Side B</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="tags">
+            <span class="hot">Side B Streaming · Side A 2027</span>
+            <span>2027</span>
+            <span>V&amp;W Production</span>
+          </div>
+          <h1>Sous le lit</h1>
+          <p class="artist">by <strong>Dolores Decibelios</strong></p>
+          <div class="hero-actions">
+            <a class="btn" href="https://doloresdecibel.bandcamp.com/track/sous-le-lit-2" target="_blank" rel="noopener">
+              Listen &amp; buy on Bandcamp
+            </a>
+            <button class="btn ghost" type="button" id="shareBtn">
+              Share single link
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN PROMO CONTENT -->
+  <section class="promo-body">
+    <div class="wrap">
+      <div class="promo-grid">
+
+        <!-- LEFT COLUMN: BANDCAMP LINK & LINER NOTES -->
+        <aside>
+          <p class="sidebar-label">Get the music</p>
+
+          <a class="buy-btn" href="https://doloresdecibel.bandcamp.com/track/sous-le-lit-2" target="_blank" rel="noopener">
+            <span class="left">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18L7.5 6H22l-5.5 12H2z"/></svg>
+              Bandcamp
+            </span>
+            <span>↗</span>
+          </a>
+
+          <p class="dist-note">Side B streaming now on Bandcamp. Side A follows in 2027.</p>
+
+          <div class="follow-box">
+            <span class="follow-box-label">Artist updates</span>
+            <iframe
+              title="Follow Dolores Decibelios on Bandcamp"
+              loading="lazy"
+              scrolling="no"
+              src="https://bandcamp.com/band_follow_button_deluxe/471401306">
+            </iframe>
+          </div>
+
+          <div class="release-notes">
+            <p>A two-track dispatch to kick start 2027, recorded and mixed at Voltage &amp; Wave Studio, London.</p>
+            <div class="credits">
+              <span><strong>Format:</strong> 2-Track Single</span>
+              <span><strong>Label / Studio:</strong> Voltage &amp; Wave</span>
+              <span><strong>Runtime:</strong> 05:05 (A / B)</span>
+              <span><strong>Previous:</strong> <a href="dolores-db.html" style="text-decoration:underline">Dolores (dB) EP</a></span>
+            </div>
+          </div>
+
+          <div class="socials" aria-label="Artist &amp; studio links">
+            <a href="https://doloresdecibel.bandcamp.com/" target="_blank" rel="noopener" aria-label="Bandcamp">
+              <svg viewBox="0 0 24 24"><path d="M2 18L7.5 6H22l-5.5 12H2z"/></svg>
+            </a>
+            <a href="https://github.com/josev2046/v-w-web-audio-tools" target="_blank" rel="noopener" aria-label="Web Audio Tools on GitHub">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.89-.01-1.74-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+            </a>
+            <a href="index.html" aria-label="Voltage &amp; Wave Home">
+              <svg viewBox="0 0 24 24"><path d="M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3z"/></svg>
+            </a>
+          </div>
+        </aside>
+
+        <!-- RIGHT COLUMN: A/B TRACKLIST & PLAYER -->
+        <div>
+          <div class="tracklist-header">
+            <h2>Tracklist</h2>
+            <span>SINGLE · A / B SIDES</span>
+          </div>
+
+          <ol class="tracks">
+            <li class="track" id="trackRowA" tabindex="0">
+              <span class="track-num">A1</span>
+              <div>
+                <span class="track-title">Pris dans les flammes <span class="status-pill">2027</span></span>
+                <span class="track-sub">Dolores Decibelios</span>
+              </div>
+              <span class="track-time">2:02</span>
+            </li>
+            <li class="track active" id="trackRowB" tabindex="0">
+              <span class="track-num">B1</span>
+              <div>
+                <span class="track-title">Sous le lit <span class="status-pill live">Out now</span></span>
+                <span class="track-sub">Dolores Decibelios</span>
+              </div>
+              <span class="track-time">3:03</span>
+            </li>
+          </ol>
+
+          <div class="player-stage">
+            <div class="bandcamp-slot">
+              <iframe
+                style="border: 0; width: 350px; height: 442px;"
+                src="https://bandcamp.com/EmbeddedPlayer/track=2165493650/size=large/bgcol=f7f2e7/linkcol=d93848/tracklist=false/transparent=true/"
+                title="Sous le lit by Dolores Decibelios"
+                loading="lazy"
+                seamless>
+                <a href="https://doloresdecibel.bandcamp.com/track/sous-le-lit-2">Sous le lit by Dolores Decibelios</a>
+              </iframe>
+            </div>
+
+            <div class="sides-preview">
+              <div class="side-card" id="cardSideA" tabindex="0" role="button">
+                <img src="Pris dans les flammes.jpg" width="200" height="200" alt="Side A — Pris dans les flammes artwork">
+                <div>
+                  <strong>SIDE A</strong>
+                  <span>Pris dans les flammes</span>
+                  <span>02:02</span>
+                  <span class="side-status">Releases 2027</span>
+                </div>
+              </div>
+
+              <div class="side-card active" id="cardSideB" tabindex="0" role="button">
+                <img src="Sous le lit.jpeg" width="200" height="200" alt="Side B — Sous le lit artwork">
+                <div>
+                  <strong>SIDE B</strong>
+                  <span>Sous le lit</span>
+                  <span>03:03</span>
+                  <span class="side-status live">Streaming now</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hardware-note">
+            <p><strong>Missed the debut EP?</strong> Stream all six tracks from <em>Dolores (dB)</em> in the Voltage &amp; Wave catalogue.</p>
+            <a class="btn ghost" href="dolores-db.html">View Dolores (dB)</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Voltage &amp; Wave Studio | <a href="mailto:patch@voltageandwave.co.uk">patch@voltageandwave.co.uk</a> | <a href="https://reverb.com/uk/shop/voltageandwave" target="_blank" rel="noopener">Reverb shop</a></span>
+    <span>© <span id="year">2027</span> Voltage &amp; Wave. All rights reserved.</span>
+  </div>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+var sleeveImgA = document.getElementById('sleeveImgA');
+var sleeveImgB = document.getElementById('sleeveImgB');
+var btnSideA = document.getElementById('btnSideA');
+var btnSideB = document.getElementById('btnSideB');
+var trackRowA = document.getElementById('trackRowA');
+var trackRowB = document.getElementById('trackRowB');
+var cardSideA = document.getElementById('cardSideA');
+var cardSideB = document.getElementById('cardSideB');
+
+function showSide(side) {
+  var isA = (side === 'A');
+  sleeveImgA.classList.toggle('is-hidden', !isA);
+  sleeveImgB.classList.toggle('is-hidden', isA);
+  btnSideA.classList.toggle('active', isA);
+  btnSideB.classList.toggle('active', !isA);
+  trackRowA.classList.toggle('active', isA);
+  trackRowB.classList.toggle('active', !isA);
+  cardSideA.classList.toggle('active', isA);
+  cardSideB.classList.toggle('active', !isA);
+}
+
+[btnSideA, trackRowA, cardSideA].forEach(function(el) {
+  el.addEventListener('click', function() { showSide('A'); });
+});
+
+[btnSideB, trackRowB, cardSideB].forEach(function(el) {
+  el.addEventListener('click', function() { showSide('B'); });
+});
+
+document.getElementById('shareBtn').addEventListener('click', function() {
+  var btn = this;
+  var url = window.location.href;
+  if (navigator.share) {
+    navigator.share({ title: 'Sous le lit — Dolores Decibelios', url: url }).catch(function(){});
+  } else if (navigator.clipboard) {
+    navigator.clipboard.writeText(url).then(function() {
+      var orig = btn.textContent;
+      btn.textContent = 'Link copied to clipboard';
+      btn.style.borderColor = 'var(--accent)';
+      btn.style.color = 'var(--accent)';
+      setTimeout(function() {
+        btn.textContent = orig;
+        btn.style.borderColor = '';
+        btn.style.color = '';
+      }, 2200);
+    });
+  }
+});
+</script>
+</body>
+</html>
