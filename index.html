@@ -17,6 +17,7 @@
 {"@context":"https://schema.org","@graph":[
 {"@type":"Organization","@id":"https://voltageandwave.co.uk/#org","name":"Voltage & Wave","url":"https://voltageandwave.co.uk/","email":"patch@voltageandwave.co.uk"},
 {"@type":"WebSite","url":"https://voltageandwave.co.uk/","name":"Voltage & Wave","publisher":{"@id":"https://voltageandwave.co.uk/#org"},"inLanguage":"en-GB"},
+{"@type":"MusicAlbum","albumReleaseType":"https://schema.org/SingleRelease","name":"Sous le lit","byArtist":{"@type":"MusicGroup","name":"Dolores Decibelios"},"producer":{"@id":"https://voltageandwave.co.uk/#org"},"datePublished":"2027-01-01","numTracks":2,"url":"https://voltageandwave.co.uk/souslelit.html"},
 {"@type":"MusicAlbum","name":"Dolores (dB)","byArtist":{"@type":"MusicGroup","name":"Dolores Decibelios"},"producer":{"@id":"https://voltageandwave.co.uk/#org"},"url":"https://doloresdecibel.bandcamp.com/album/dolores-db"},
 {"@type":"Book","name":"Omnibus Expanded: Voltage, Sequence & Speech (Vols 01–03)","author":{"@type":"Person","name":"José Velázquez, MA"},"publisher":{"@id":"https://voltageandwave.co.uk/#org"},"isbn":"9798165763465","bookFormat":"https://schema.org/Hardcover","inLanguage":"en-GB","datePublished":"2026-10-28","image":"https://voltageandwave.co.uk/book5-cover.png","offers":{"@type":"Offer","url":"https://www.amazon.co.uk/dp/B0HPK17CKW"}},
 {"@type":"Book","name":"03 Korg VC-10: Voces Ex Machina","author":{"@type":"Person","name":"José Velázquez, MA"},"publisher":{"@id":"https://voltageandwave.co.uk/#org"},"isbn":"9798165429125","bookFormat":"https://schema.org/EBook","inLanguage":"en-GB","datePublished":"2026-10","image":"https://voltageandwave.co.uk/book4-cover.jpg","offers":{"@type":"Offer","url":"https://www.amazon.co.uk/dp/B0HPBMTJNZ"}},
@@ -83,6 +84,23 @@ linear-gradient(to right,rgba(9,9,11,.08) 1px,transparent 1px),linear-gradient(t
 .hero .btn:hover{background:#18181b;box-shadow:0 6px 20px rgba(9,9,11,.25)}
 .hero .btn.ghost{background:transparent;color:var(--bg);border:1px solid var(--bg);font-weight:700}
 .hero .btn.ghost:hover{background:rgba(9,9,11,.08);border-color:var(--bg);box-shadow:none}
+/* releases carousel */
+.rel-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;padding-bottom:1.25rem;margin-bottom:2.25rem;border-bottom:1px solid var(--line)}
+.rel-tabs{display:flex;flex-wrap:wrap;gap:.5rem}
+.rel-tab{font:700 .75rem var(--mono);text-transform:uppercase;letter-spacing:.08em;padding:.45rem .85rem;border:1px solid var(--line2);background:transparent;color:var(--muted);cursor:pointer;transition:border-color .15s,color .15s,background .15s}
+.rel-tab:hover{border-color:var(--amber);color:#fff}
+.rel-tab.is-active{background:var(--amber);border-color:var(--amber);color:var(--bg)}
+.rel-arrows{display:flex;gap:.4rem}
+.rel-arrow{width:2.25rem;height:2.25rem;display:inline-grid;place-items:center;border:1px solid var(--line2);background:transparent;color:var(--text);font:700 .95rem var(--mono);cursor:pointer;transition:border-color .15s,color .15s}
+.rel-arrow:hover{border-color:var(--amber);color:var(--amber)}
+.rel-slides{display:grid;align-items:center}
+.rel-slide{grid-area:1/1;opacity:0;visibility:hidden;transform:translateX(12px);transition:opacity .35s ease,transform .35s cubic-bezier(.16,1,.3,1),visibility 0s .35s}
+.rel-slide.is-active{opacity:1;visibility:visible;transform:translateX(0);transition:opacity .35s ease,transform .35s cubic-bezier(.16,1,.3,1),visibility 0s}
+.sleeve-frame{position:relative;padding:.75rem;background:var(--panel);border:1px solid rgba(245,158,11,.3);max-width:350px;width:100%}
+.sleeve-frame img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+.sleeve-frame::before,.sleeve-frame::after{content:"";position:absolute;width:1rem;height:1rem;border:2px solid var(--amber)}
+.sleeve-frame::before{top:-.5rem;left:-.5rem;border-right:0;border-bottom:0}
+.sleeve-frame::after{bottom:-.5rem;right:-.5rem;border-left:0;border-top:0}
 /* feature rows */
 .feature{display:grid;gap:2.5rem;align-items:center}
 @media(min-width:1024px){.feature{grid-template-columns:5fr 7fr}.feature.cover{grid-template-columns:3fr 9fr}}
@@ -174,24 +192,64 @@ footer a:hover{color:var(--amber)}
 </section>
 
 <!-- RELEASES -->
-<section id="releases">
-  <div class="wrap">
-    <div class="feature reveal">
-      <div class="player">
-        <iframe title="Dolores (dB) by Dolores Decibelios" loading="lazy" src="https://bandcamp.com/EmbeddedPlayer/album=1011005189/size=large/bgcol=333333/linkcol=e99708/tracklist=false/transparent=true/"></iframe>
+<section id="releases" aria-roledescription="carousel" aria-label="Studio releases">
+  <div class="wrap reveal">
+    <div class="rel-bar">
+      <div class="rel-tabs" role="tablist" aria-label="Select release">
+        <button type="button" class="rel-tab is-active" role="tab" aria-selected="true" data-rel="0">01 · Sous le lit (2027 Single)</button>
+        <button type="button" class="rel-tab" role="tab" aria-selected="false" data-rel="1">02 · Dolores (dB) (Album)</button>
       </div>
-      <div>
-        <div class="tags"><span class="hot">Studio production</span><span>Out now</span></div>
-        <h2>Dolores (dB)</h2>
-        <p class="kicker">1970s voltage-controlled synthesis meets Web Audio</p>
-        <p class="lede" style="margin-bottom:0">One to dance to. North London artist Dolores Decibelios pairs vintage synthesis and a theremin with custom Web Audio API instrumentation. Proudly produced at Voltage &amp; Wave.</p>
-        <!-- TODO: add one or two lines on which tracks went through the MS-10, SQ-10 or VC-10; it ties the record to the books and services. -->
-        <dl class="meta">
-          <div><dt>Artist</dt><dd>Dolores Decibelios</dd></div>
-          <div><dt>Producer</dt><dd>Voltage &amp; Wave</dd></div>
-          <div><dt>Format</dt><dd>Album</dd></div>
-        </dl>
-        <div class="btns"><a class="btn" href="https://doloresdecibel.bandcamp.com/album/dolores-db" target="_blank" rel="noopener">Listen on Bandcamp</a></div>
+      <div class="rel-arrows">
+        <button type="button" class="rel-arrow" id="relPrev" aria-label="Previous release">←</button>
+        <button type="button" class="rel-arrow" id="relNext" aria-label="Next release">→</button>
+      </div>
+    </div>
+
+    <div class="rel-slides">
+      <!-- SLIDE 1: SOUS LE LIT ANNOUNCEMENT -->
+      <div class="rel-slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 2: Sous le lit">
+        <div class="feature">
+          <a class="sleeve-frame" href="souslelit.html" aria-label="View Sous le lit single page">
+            <img src="Sous le lit.jpeg" width="350" height="350" alt="Sous le lit — Dolores Decibelios single artwork">
+          </a>
+          <div>
+            <div class="tags"><span class="hot">Single announcement</span><span>Side B streaming now</span></div>
+            <h2>Sous le lit</h2>
+            <p class="kicker">Dolores Decibelios · A / B Double Dispatch</p>
+            <p class="lede" style="margin-bottom:0">New year, new sound. A two-track dispatch to kick start 2027, recorded and mixed at Voltage &amp; Wave Studio, London.</p>
+            <dl class="meta">
+              <div><dt>Release Date</dt><dd>1 January 2027</dd></div>
+              <div><dt>Format</dt><dd>2-Track Single</dd></div>
+              <div><dt>Studio</dt><dd>Voltage &amp; Wave</dd></div>
+            </dl>
+            <div class="btns">
+              <a class="btn" href="souslelit.html">View single &amp; stream Side B</a>
+              <a class="btn ghost" href="https://doloresdecibel.bandcamp.com/track/sous-le-lit-2" target="_blank" rel="noopener">Listen on Bandcamp</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 2: DOLORES (dB) -->
+      <div class="rel-slide" role="group" aria-roledescription="slide" aria-label="2 of 2: Dolores (dB)" aria-hidden="true">
+        <div class="feature">
+          <div class="player">
+            <iframe title="Dolores (dB) by Dolores Decibelios" loading="lazy" src="https://bandcamp.com/EmbeddedPlayer/album=1011005189/size=large/bgcol=333333/linkcol=e99708/tracklist=false/transparent=true/"></iframe>
+          </div>
+          <div>
+            <div class="tags"><span class="hot">Studio production</span><span>Out now</span></div>
+            <h2>Dolores (dB)</h2>
+            <p class="kicker">1970s voltage-controlled synthesis meets Web Audio</p>
+            <p class="lede" style="margin-bottom:0">One to dance to. North London artist Dolores Decibelios pairs vintage synthesis and a theremin with custom Web Audio API instrumentation. Proudly produced at Voltage &amp; Wave.</p>
+            <!-- TODO: add one or two lines on which tracks went through the MS-10, SQ-10 or VC-10; it ties the record to the books and services. -->
+            <dl class="meta">
+              <div><dt>Artist</dt><dd>Dolores Decibelios</dd></div>
+              <div><dt>Producer</dt><dd>Voltage &amp; Wave</dd></div>
+              <div><dt>Format</dt><dd>Album</dd></div>
+            </dl>
+            <div class="btns"><a class="btn" href="https://doloresdecibel.bandcamp.com/album/dolores-db" target="_blank" rel="noopener">Listen on Bandcamp</a></div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -366,6 +424,40 @@ footer a:hover{color:var(--amber)}
 
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
+
+(function(){
+  var sec=document.getElementById('releases');
+  var slides=Array.prototype.slice.call(sec.querySelectorAll('.rel-slide'));
+  var tabs=Array.prototype.slice.call(sec.querySelectorAll('.rel-tab'));
+  var prev=document.getElementById('relPrev');
+  var next=document.getElementById('relNext');
+  var idx=0;
+
+  function go(n){
+    idx=(n+slides.length)%slides.length;
+    slides.forEach(function(s,i){
+      var on=(i===idx);
+      s.classList.toggle('is-active',on);
+      s.setAttribute('aria-hidden',on?'false':'true');
+    });
+    tabs.forEach(function(t,i){
+      var on=(i===idx);
+      t.classList.toggle('is-active',on);
+      t.setAttribute('aria-selected',on?'true':'false');
+    });
+  }
+
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){go(Number(t.dataset.rel))});
+  });
+  prev.addEventListener('click',function(){go(idx-1)});
+  next.addEventListener('click',function(){go(idx+1)});
+  sec.addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft')go(idx-1);
+    if(e.key==='ArrowRight')go(idx+1);
+  });
+})();
+
 (function(){
   var els=document.querySelectorAll('.reveal');
   if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});return}
