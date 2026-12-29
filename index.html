@@ -19,6 +19,7 @@
 {"@type":"WebSite","url":"https://voltageandwave.co.uk/","name":"Voltage & Wave","publisher":{"@id":"https://voltageandwave.co.uk/#org"},"inLanguage":"en-GB"},
 {"@type":"MusicAlbum","albumReleaseType":"https://schema.org/SingleRelease","name":"Sous le lit","byArtist":{"@type":"MusicGroup","name":"Dolores Decibelios"},"producer":{"@id":"https://voltageandwave.co.uk/#org"},"datePublished":"2027-01-01","numTracks":2,"url":"https://voltageandwave.co.uk/souslelit.html"},
 {"@type":"MusicAlbum","name":"Dolores (dB)","byArtist":{"@type":"MusicGroup","name":"Dolores Decibelios"},"producer":{"@id":"https://voltageandwave.co.uk/#org"},"url":"https://doloresdecibel.bandcamp.com/album/dolores-db"},
+{"@type":"ScholarlyArticle","name":"Browser-Based Modular Synthesis: A Practical Manual for the Web Audio API","author":{"@type":"Person","name":"José Velázquez, MA"},"publisher":{"@id":"https://voltageandwave.co.uk/#org"},"identifier":"https://doi.org/10.5281/zenodo.25752109","url":"https://doi.org/10.5281/zenodo.25752109","inLanguage":"en-GB","datePublished":"2026-12-29"},
 {"@type":"Book","name":"Omnibus Expanded: Voltage, Sequence & Speech (Vols 01–03)","author":{"@type":"Person","name":"José Velázquez, MA"},"publisher":{"@id":"https://voltageandwave.co.uk/#org"},"isbn":"9798165763465","bookFormat":"https://schema.org/Hardcover","inLanguage":"en-GB","datePublished":"2026-10-28","image":"https://voltageandwave.co.uk/book5-cover.png","offers":{"@type":"Offer","url":"https://www.amazon.co.uk/dp/B0HPK17CKW"}},
 {"@type":"Book","name":"03 Korg VC-10: Voces Ex Machina","author":{"@type":"Person","name":"José Velázquez, MA"},"publisher":{"@id":"https://voltageandwave.co.uk/#org"},"isbn":"9798165429125","bookFormat":"https://schema.org/EBook","inLanguage":"en-GB","datePublished":"2026-10","image":"https://voltageandwave.co.uk/book4-cover.jpg","offers":{"@type":"Offer","url":"https://www.amazon.co.uk/dp/B0HPBMTJNZ"}},
 {"@type":"Book","name":"Omnibus: Analogue Re-Amping & CV Sequencing (Vols 01–02)","author":{"@type":"Person","name":"José Velázquez, MA"},"publisher":{"@id":"https://voltageandwave.co.uk/#org"},"isbn":"9798160617909","bookFormat":"https://schema.org/Hardcover","inLanguage":"en-GB","datePublished":"2026-10-09","image":"https://voltageandwave.co.uk/book3-cover.jpg","offers":{"@type":"Offer","url":"https://www.amazon.co.uk/dp/B0HMG35T7V/"}},
@@ -98,6 +99,7 @@ linear-gradient(to right,rgba(9,9,11,.08) 1px,transparent 1px),linear-gradient(t
 .rel-slide.is-active{opacity:1;visibility:visible;transform:translateX(0);transition:opacity .35s ease,transform .35s cubic-bezier(.16,1,.3,1),visibility 0s}
 /* feature rows */
 .feature{display:grid;gap:2.5rem;align-items:center}
+.feature>*{min-width:0}
 @media(min-width:1024px){.feature{grid-template-columns:5fr 7fr}.feature.cover{grid-template-columns:3fr 9fr}}
 .player{position:relative;padding:1rem;background:var(--panel);border:1px solid rgba(245,158,11,.3);max-width:100%;width:fit-content}
 .player iframe{display:block;border:0;width:350px;max-width:100%;height:470px}
@@ -332,6 +334,52 @@ footer a:hover{color:var(--amber)}
         </ul></details>
         <div class="btns"><a class="btn" href="https://www.amazon.co.uk/dp/B0HLQ2524M" target="_blank" rel="noopener">Amazon</a><a class="btn ghost" href="https://voltageandwave.co.uk/analogue_grinder.html">Audio</a></div>
       </article>
+    </div>
+
+    <!-- WORKING PAPER -->
+    <div class="feature cover" style="margin-top:4rem">
+      <a href="https://doi.org/10.5281/zenodo.25752109" target="_blank" rel="noopener" aria-label="View Browser-Based Modular Synthesis on Zenodo">
+        <svg viewBox="0 0 400 600" role="img" aria-label="Cover of Browser-Based Modular Synthesis: patched VCO, VCF and VCA modules" style="display:block;width:100%;max-width:14rem;height:auto;margin:0 auto;border:1px solid rgba(245,158,11,.3);box-shadow:0 20px 40px #000">
+        <rect width="400" height="600" fill="#09090b"/>
+        <rect width="400" height="12" fill="#f59e0b"/>
+        <g font-family="'JetBrains Mono',ui-monospace,monospace">
+          <text x="32" y="52" fill="#f59e0b" font-size="14" font-weight="700" letter-spacing="3">VOLTAGE &amp; WAVE</text>
+          <g font-family="Inter,system-ui,sans-serif" font-size="38" font-weight="800" fill="#fff">
+            <text x="32" y="112">Browser-Based</text>
+            <text x="32" y="156">Modular</text>
+            <text x="32" y="200">Synthesis</text>
+          </g>
+          <text x="32" y="232" fill="#a1a1aa" font-size="14">A Web Audio API manual</text>
+          <path d="M200 312V342M200 392V422M200 472V498" stroke="#f59e0b" stroke-width="3"/>
+          <rect x="120" y="262" width="160" height="50" fill="#18181b" stroke="#f59e0b" stroke-width="2"/>
+          <text x="140" y="293" fill="#fff" font-size="17" font-weight="700">VCO</text>
+          <circle cx="258" cy="287" r="9" fill="none" stroke="#f59e0b" stroke-width="2"/>
+          <rect x="120" y="342" width="160" height="50" fill="#18181b" stroke="#f59e0b" stroke-width="2"/>
+          <text x="140" y="373" fill="#fff" font-size="17" font-weight="700">VCF</text>
+          <circle cx="258" cy="367" r="9" fill="none" stroke="#f59e0b" stroke-width="2"/>
+          <rect x="120" y="422" width="160" height="50" fill="#18181b" stroke="#f59e0b" stroke-width="2"/>
+          <text x="140" y="453" fill="#fff" font-size="17" font-weight="700">VCA</text>
+          <circle cx="258" cy="447" r="9" fill="none" stroke="#f59e0b" stroke-width="2"/>
+          <path d="M40 512q20-30 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+          <text x="32" y="568" fill="#d4d4d8" font-size="15">José Velázquez, MA</text>
+        </g>
+      </svg>
+      </a>
+      <div style="min-width:0">
+        <div class="tags"><span class="hot">Working paper</span><span>Digital companion</span></div>
+        <h3 style="font-size:clamp(1.5rem,3vw,2rem);font-weight:800">Browser-Based Modular Synthesis</h3>
+        <p class="kicker">A Practical Manual for the Web Audio API</p>
+        <p style="max-width:40rem;color:var(--muted)">A technical reference for building custom software synthesisers, algorithmic sequencers and hybrid analogue–digital signal chains directly in the web browser using JavaScript and the native Web Audio API.</p>
+        <dl class="meta" style="overflow-wrap:anywhere">
+          <div><dt>Author</dt><dd>José Velázquez, MA</dd></div>
+          <div><dt>Published</dt><dd>29 December 2026</dd></div>
+          <div><dt>DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.25752109" target="_blank" rel="noopener">10.5281/zenodo.25752109</a></dd></div>
+        </dl>
+        <div class="btns">
+          <a class="btn" href="https://doi.org/10.5281/zenodo.25752109" target="_blank" rel="noopener">View on Zenodo</a>
+          <a class="btn ghost" href="https://github.com/josev2046/Browser-Based-Modular-Synthesis" target="_blank" rel="noopener">Read on GitHub</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
