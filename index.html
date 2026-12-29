@@ -339,31 +339,38 @@ footer a:hover{color:var(--amber)}
     <!-- WORKING PAPER -->
     <div class="feature cover" style="margin-top:4rem">
       <a href="https://doi.org/10.5281/zenodo.25752109" target="_blank" rel="noopener" aria-label="View Browser-Based Modular Synthesis on Zenodo">
-        <svg viewBox="0 0 400 600" role="img" aria-label="Cover of Browser-Based Modular Synthesis: patched VCO, VCF and VCA modules" style="display:block;width:100%;max-width:14rem;height:auto;margin:0 auto;border:1px solid rgba(245,158,11,.3);box-shadow:0 20px 40px #000">
-        <rect width="400" height="600" fill="#09090b"/>
-        <rect width="400" height="12" fill="#f59e0b"/>
-        <g font-family="'JetBrains Mono',ui-monospace,monospace">
-          <text x="32" y="52" fill="#f59e0b" font-size="14" font-weight="700" letter-spacing="3">VOLTAGE &amp; WAVE</text>
-          <g font-family="Inter,system-ui,sans-serif" font-size="38" font-weight="800" fill="#fff">
-            <text x="32" y="112">Browser-Based</text>
-            <text x="32" y="156">Modular</text>
-            <text x="32" y="200">Synthesis</text>
+        <svg viewBox="0 0 400 600" role="img" aria-label="Cover of Browser-Based Modular Synthesis: Web Audio API signal graph" style="display:block;width:100%;max-width:14rem;height:auto;margin:0 auto;border:1px solid #3f3f46;box-shadow:0 20px 40px #000">
+          <rect width="400" height="600" fill="#09090b"/>
+          <g stroke="#18181b" stroke-width="1">
+            <path d="M40 0V600M200 0V600M360 0V600M0 104H400M0 296H400M0 516H400"/>
           </g>
-          <text x="32" y="232" fill="#a1a1aa" font-size="14">A Web Audio API manual</text>
-          <path d="M200 312V342M200 392V422M200 472V498" stroke="#f59e0b" stroke-width="3"/>
-          <rect x="120" y="262" width="160" height="50" fill="#18181b" stroke="#f59e0b" stroke-width="2"/>
-          <text x="140" y="293" fill="#fff" font-size="17" font-weight="700">VCO</text>
-          <circle cx="258" cy="287" r="9" fill="none" stroke="#f59e0b" stroke-width="2"/>
-          <rect x="120" y="342" width="160" height="50" fill="#18181b" stroke="#f59e0b" stroke-width="2"/>
-          <text x="140" y="373" fill="#fff" font-size="17" font-weight="700">VCF</text>
-          <circle cx="258" cy="367" r="9" fill="none" stroke="#f59e0b" stroke-width="2"/>
-          <rect x="120" y="422" width="160" height="50" fill="#18181b" stroke="#f59e0b" stroke-width="2"/>
-          <text x="140" y="453" fill="#fff" font-size="17" font-weight="700">VCA</text>
-          <circle cx="258" cy="447" r="9" fill="none" stroke="#f59e0b" stroke-width="2"/>
-          <path d="M40 512q20-30 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
-          <text x="32" y="568" fill="#d4d4d8" font-size="15">José Velázquez, MA</text>
-        </g>
-      </svg>
+          <rect x="40" y="40" width="320" height="2" fill="#f59e0b"/>
+          <text x="40" y="76" fill="#a1a1aa" font-family="'JetBrains Mono',ui-monospace,monospace" font-size="11" font-weight="700" letter-spacing="2.5">VOLTAGE &amp; WAVE · WP-01</text>
+          <g font-family="Inter,system-ui,sans-serif" font-size="33" font-weight="800" fill="#fff" letter-spacing="-0.6">
+            <text x="40" y="144">Browser-Based</text>
+            <text x="40" y="182">Modular</text>
+            <text x="40" y="220">Synthesis</text>
+          </g>
+          <text x="40" y="256" fill="#a1a1aa" font-family="Inter,system-ui,sans-serif" font-size="13.5">A Practical Manual for the Web Audio API</text>
+          <line x1="40" y1="296" x2="360" y2="296" stroke="#27272a" stroke-width="1"/>
+          <g font-family="'JetBrains Mono',ui-monospace,monospace" font-size="10.5" fill="#d4d4d8">
+            <line x1="120" y1="330" x2="120" y2="480" stroke="#3f3f46" stroke-width="1"/>
+            <circle cx="120" cy="340" r="3" fill="#f59e0b"/>
+            <text x="142" y="344">OscillatorNode</text>
+            <text x="360" y="344" text-anchor="end" fill="#71717a">440 Hz</text>
+            <circle cx="120" cy="385" r="3" fill="#a1a1aa"/>
+            <text x="142" y="389">BiquadFilterNode</text>
+            <text x="360" y="389" text-anchor="end" fill="#71717a">LPF</text>
+            <circle cx="120" cy="430" r="3" fill="#a1a1aa"/>
+            <text x="142" y="434">GainNode</text>
+            <text x="360" y="434" text-anchor="end" fill="#71717a">0.8</text>
+            <circle cx="120" cy="475" r="3" fill="#fff"/>
+            <text x="142" y="479" fill="#71717a">AudioDestinationNode</text>
+          </g>
+          <line x1="40" y1="516" x2="360" y2="516" stroke="#27272a" stroke-width="1"/>
+          <text x="40" y="544" fill="#d4d4d8" font-family="Inter,system-ui,sans-serif" font-size="13.5" font-weight="600">José Velázquez, MA</text>
+          <text x="40" y="564" fill="#71717a" font-family="'JetBrains Mono',ui-monospace,monospace" font-size="10">DOI 10.5281/zenodo.25752109</text>
+        </svg>
       </a>
       <div style="min-width:0">
         <div class="tags"><span class="hot">Working paper</span><span>Digital companion</span></div>
