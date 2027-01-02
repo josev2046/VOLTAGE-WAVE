@@ -22,7 +22,7 @@ body{background:var(--bg) linear-gradient(to right,rgba(9,9,11,.08) 1px,transpar
 a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .skip{position:absolute;left:-999rem}.skip:focus{left:1rem;top:1rem;z-index:10;background:var(--paper);padding:.6rem 1rem}
-.wrap{max-width:52rem;margin:0 auto;padding:0 1.25rem}h1,h2{line-height:1.1}
+.wrap{max-width:72rem;margin:0 auto;padding:0 1.25rem}h1,h2{line-height:1.1}
 .nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--ink)}
 .nav .wrap{display:flex;justify-content:space-between;align-items:center;height:4rem}
 .brand{display:flex;align-items:center;gap:.85rem;font:700 .95rem var(--mono);letter-spacing:.15em}.brand svg{height:1.65rem}
@@ -61,6 +61,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
 .nav,.dark{--bg:#09090b;--ink:#f59e0b;--paper:#18181b;color:var(--ink)}
 .dark{background:var(--bg) linear-gradient(to right,rgba(245,158,11,.08) 1px,transparent 1px);background-image:linear-gradient(to right,rgba(245,158,11,.08) 1px,transparent 1px),linear-gradient(to bottom,rgba(245,158,11,.08) 1px,transparent 1px);background-size:40px 40px}
 #tracks{border-top:0}
+@media(min-width:1024px){
+.split{display:grid;grid-template-columns:5fr 7fr;gap:2.5rem;align-items:start}
+.split>*{min-width:0}
+.split .player.album{height:100%;min-height:340px;margin:0}
+.split .terms,.split form{max-width:none;margin:0}
+.split.ep{align-items:stretch}
+}
 </style>
 </head>
 <body>
@@ -91,6 +98,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
 </ul>
 
 <h3>Dolores (dB) (EP)</h3>
+<div class="split ep">
 <iframe class="player album" src="https://bandcamp.com/EmbeddedPlayer/album=1011005189/size=large/artwork=small/tracklist=true/bgcol=fffbeb/linkcol=09090b/transparent=true/" title="Play Dolores (dB)" loading="lazy"></iframe>
 <ul class="tracks">
 <li><div><strong>Bahia Magnética</strong><small>4:02 · 118 BPM · Sun-bleached, modern exotica</small></div><a class="btn" href="#intake" data-track="DD-00 A1: Bahia Magnética" aria-label="License Bahia Magnética">License</a></li>
@@ -100,10 +108,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
 <li><div><strong>Ogun Acid</strong><small>3:07 · 128 BPM · Raw acid dance</small></div><a class="btn" href="#intake" data-track="DD-00 B2: Ogun Acid" aria-label="License Ogun Acid">License</a></li>
 <li><div><strong>Bikini Atoll</strong><small>3:20 · 116 BPM · Atmospheric, retro-futurist</small></div><a class="btn" href="#intake" data-track="DD-00 B3: Bikini Atoll" aria-label="License Bikini Atoll">License</a></li>
 </ul>
+</div>
 </div></section>
 
 <section class="block" id="intake"><div class="wrap">
 <h2>Licensing</h2>
+<div class="split">
 <div class="terms">
 <p><strong>Sync:</strong> from £150. You pay once to use a track in one project. The licence is non-exclusive, so others can license the track too. You get the full mix and instrumental (24-bit/48kHz WAV).</p>
 <p><strong>Stems (optional):</strong> £100 per track on top of the sync fee. You can use them to edit or rebalance the music for your licensed project. They don't cover remixes, sampling or new releases.</p>
@@ -137,6 +147,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
 <p id="status" role="status"></p>
 <p>Your email app will open. If nothing happens, copy the enquiry and send it to <a href="mailto:patch@voltageandwave.co.uk"><u>patch@voltageandwave.co.uk</u></a>.</p>
 </form>
+</div>
 </div></section>
 </main>
 
