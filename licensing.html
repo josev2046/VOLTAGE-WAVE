@@ -8,22 +8,21 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="License music by Dolores Decibelios">
 <meta property="og:description" content="For film, TV, ads, games and podcasts, direct from Voltage &amp; Wave.">
-<meta name="theme-color" content="#f974ab">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 24'%3E%3Crect width='18' height='24' fill='%23121011'/%3E%3Cpath d='M4 5.5L9 18.5L14 5.5' fill='none' stroke='%23f974ab' stroke-width='2.6'/%3E%3Crect x='18' y='1' width='19' height='22' fill='%23f974ab' stroke='%23121011' stroke-width='2'/%3E%3Cpath d='M21 12c1.5-5.5 3.2-5.5 4.7 0s3.2 5.5 4.7 0 2.6-4.5 2.6-4.5' fill='none' stroke='%23121011' stroke-width='2.5'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#09090b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 24'%3E%3Crect width='18' height='24' fill='%2309090b'/%3E%3Cpath d='M4 5.5L9 18.5L14 5.5' fill='none' stroke='%23f59e0b' stroke-width='2.6'/%3E%3Crect x='18' y='1' width='19' height='22' fill='%23f59e0b' stroke='%2309090b' stroke-width='2'/%3E%3Cpath d='M21 12c1.5-5.5 3.2-5.5 4.7 0s3.2 5.5 4.7 0 2.6-4.5 2.6-4.5' fill='none' stroke='%2309090b' stroke-width='2.5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f974ab;--line:rgba(18,16,17,.22);--ink:#121011;--muted:#3d1626;--paper:#fff5f9;--cyan:#00e5ff;--red:#ff1e42;--sans:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',monospace}
+:root{--bg:#f59e0b;--line:rgba(9,9,11,.18);--ink:#09090b;--muted:#3f3f46;--paper:#fffbeb;--sans:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',monospace}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-padding-top:4.5rem}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-body{background:var(--bg);color:var(--ink);font:400 1rem/1.6 var(--sans)}
+body{background:var(--bg) linear-gradient(to right,rgba(9,9,11,.08) 1px,transparent 1px) 0 0/40px 40px;background-image:linear-gradient(to right,rgba(9,9,11,.08) 1px,transparent 1px),linear-gradient(to bottom,rgba(9,9,11,.08) 1px,transparent 1px);color:var(--ink);font:400 1rem/1.6 var(--sans)}
 a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .skip{position:absolute;left:-999rem}.skip:focus{left:1rem;top:1rem;z-index:10;background:var(--paper);padding:.6rem 1rem}
 .wrap{max-width:52rem;margin:0 auto;padding:0 1.25rem}h1,h2{line-height:1.1}
-.anaglyph{text-shadow:-2px 0 0 var(--cyan),2px 0 0 var(--red)}
 .nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--ink)}
 .nav .wrap{display:flex;justify-content:space-between;align-items:center;height:4rem}
 .brand{display:flex;align-items:center;gap:.85rem;font:700 .95rem var(--mono);letter-spacing:.15em}.brand svg{height:1.65rem}
@@ -59,6 +58,9 @@ textarea{resize:vertical}
 #status{font-weight:600;min-height:1.6em}
 footer{padding:2rem 0;border-top:1px solid var(--ink);font:.75rem var(--mono)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}footer a{text-decoration:underline}
+.nav,.dark{--bg:#09090b;--ink:#f59e0b;--paper:#18181b;color:var(--ink)}
+.dark{background:var(--bg) linear-gradient(to right,rgba(245,158,11,.08) 1px,transparent 1px);background-image:linear-gradient(to right,rgba(245,158,11,.08) 1px,transparent 1px),linear-gradient(to bottom,rgba(245,158,11,.08) 1px,transparent 1px);background-size:40px 40px}
+#tracks{border-top:0}
 </style>
 </head>
 <body>
@@ -71,22 +73,25 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
 </div></header>
 
 <main id="main">
+<div class="dark">
 <div class="wrap hero">
-<h1 class="anaglyph">License music by Dolores Decibelios</h1>
+<h1>License music by Dolores Decibelios</h1>
 <p>Music for your film, TV, ad, game or podcast. Voltage &amp; Wave controls both the recording and the song, so you can clear both with one sync licence, direct from us.</p>
 <div class="actions"><a class="btn" href="#tracks">Listen to the tracks</a><a class="btn ghost" href="#intake">Make an enquiry</a></div>
+</div>
+
 </div>
 
 <section class="block" id="tracks"><div class="wrap">
 <h2>Tracks</h2>
 <h3>Sous le lit (single)</h3>
 <ul class="tracks">
-<li><div><strong>Sous le lit</strong><small>Shadowy, tense, hypnotic</small><iframe class="player track" src="https://bandcamp.com/EmbeddedPlayer/track=2165493650/size=small/bgcol=fff5f9/linkcol=121011/transparent=true/" title="Play Sous le lit" loading="lazy"></iframe></div><a class="btn" href="#intake" data-track="DD-01 A: Sous le lit" aria-label="License Sous le lit">License</a></li>
-<li><div><strong>Pris dans les flammes</strong><small>Urgent, brooding, kinetic</small><iframe class="player track" src="https://bandcamp.com/EmbeddedPlayer/track=4195055198/size=small/bgcol=fff5f9/linkcol=121011/transparent=true/" title="Play Pris dans les flammes" loading="lazy"></iframe></div><a class="btn" href="#intake" data-track="DD-01 B: Pris dans les flammes" aria-label="License Pris dans les flammes">License</a></li>
+<li><div><strong>Sous le lit</strong><small>Shadowy, tense, hypnotic</small><iframe class="player track" src="https://bandcamp.com/EmbeddedPlayer/track=2165493650/size=small/bgcol=fffbeb/linkcol=09090b/transparent=true/" title="Play Sous le lit" loading="lazy"></iframe></div><a class="btn" href="#intake" data-track="DD-01 A: Sous le lit" aria-label="License Sous le lit">License</a></li>
+<li><div><strong>Pris dans les flammes</strong><small>Urgent, brooding, kinetic</small><iframe class="player track" src="https://bandcamp.com/EmbeddedPlayer/track=4195055198/size=small/bgcol=fffbeb/linkcol=09090b/transparent=true/" title="Play Pris dans les flammes" loading="lazy"></iframe></div><a class="btn" href="#intake" data-track="DD-01 B: Pris dans les flammes" aria-label="License Pris dans les flammes">License</a></li>
 </ul>
 
 <h3>Dolores (dB) (EP)</h3>
-<iframe class="player album" src="https://bandcamp.com/EmbeddedPlayer/album=1011005189/size=large/artwork=small/tracklist=true/bgcol=fff5f9/linkcol=121011/transparent=true/" title="Play Dolores (dB)" loading="lazy"></iframe>
+<iframe class="player album" src="https://bandcamp.com/EmbeddedPlayer/album=1011005189/size=large/artwork=small/tracklist=true/bgcol=fffbeb/linkcol=09090b/transparent=true/" title="Play Dolores (dB)" loading="lazy"></iframe>
 <ul class="tracks">
 <li><div><strong>Bahia Magnética</strong><small>4:02 · 118 BPM · Sun-bleached, modern exotica</small></div><a class="btn" href="#intake" data-track="DD-00 A1: Bahia Magnética" aria-label="License Bahia Magnética">License</a></li>
 <li><div><strong>Jade</strong><small>3:17 · 114 BPM · Shimmering, nocturnal</small></div><a class="btn" href="#intake" data-track="DD-00 A2: Jade" aria-label="License Jade">License</a></li>
