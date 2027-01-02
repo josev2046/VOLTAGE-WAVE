@@ -114,19 +114,19 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
 <form id="f">
 <div class="row">
 <label>What do you need?<select id="type"><option>Sync licence</option><option>Sync licence with stems</option><option>Remix or sample licence</option></select></label>
-<label>Track (optional)<input id="track" list="track-list"></label>
+<label>Track<input id="track" list="track-list" placeholder="Choose a track, or type Not sure" required></label>
 </div>
 <datalist id="track-list"></datalist>
 <div class="row">
 <label>Your name<input id="name" autocomplete="name" required></label>
-<label>Company (optional)<input id="company" autocomplete="organization"></label>
+<label>Company<input id="company" autocomplete="organization" placeholder="Or type Individual" required></label>
 </div>
 <label>About your project<textarea id="notes" rows="4" placeholder="What is it, and how will the music be used?" required></textarea></label>
 <div class="row">
-<label>Where will it be shown? (optional)<input id="territory" placeholder="e.g. UK only, worldwide online"></label>
-<label>For how long? (optional)<input id="term" placeholder="e.g. 1 year, in perpetuity"></label>
-<label>Deadline (optional)<input id="deadline" type="date"></label>
-<label>Budget (optional)<input id="budget" placeholder="e.g. £500"></label>
+<label>Where will it be shown?<input id="territory" placeholder="e.g. UK only, worldwide online" required></label>
+<label>For how long?<input id="term" placeholder="e.g. 1 year, in perpetuity" required></label>
+<label>Deadline<input id="deadline" type="date" required></label>
+<label>Budget<input id="budget" placeholder="e.g. £500, or Not sure" required></label>
 </div>
 <div class="actions"><button class="btn" type="submit">Email your enquiry</button><button class="btn ghost" type="button" id="copy">Copy enquiry</button></div>
 <p id="status" role="status"></p>
